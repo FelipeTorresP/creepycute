@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="CreepyCute twilight lantern cottage illustration">
+  <defs>
+    <!-- Sky and Twilight Atmosphere -->
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07050A"/>
+      <stop offset="38%" stop-color="#0E0914"/>
+      <stop offset="72%" stop-color="#1E132B"/>
+      <stop offset="100%" stop-color="#120B1B"/>
+    </linearGradient>
+
+    <radialGradient id="moonGlow" cx="76%" cy="22%" r="34%">
+      <stop offset="0%" stop-color="#F9DFB8" stop-opacity="0.34"/>
+      <stop offset="32%" stop-color="#F4A7C3" stop-opacity="0.14"/>
+      <stop offset="70%" stop-color="#5B3468" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0B090E" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="roseMist" cx="72%" cy="68%" r="42%">
+      <stop offset="0%" stop-color="#F4A7C3" stop-opacity="0.22"/>
+      <stop offset="48%" stop-color="#8A4369" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0B090E" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="candleCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7E4"/>
+      <stop offset="35%" stop-color="#F9DFB8" stop-opacity="0.92"/>
+      <stop offset="70%" stop-color="#F4A7C3" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#F4A7C3" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="windowGlow" cx="50%" cy="55%" r="60%">
+      <stop offset="0%" stop-color="#FFF6DF"/>
+      <stop offset="48%" stop-color="#F9DFB8"/>
+      <stop offset="85%" stop-color="#E89A78"/>
+      <stop offset="100%" stop-color="#C96D68"/>
+    </radialGradient>
+
+    <radialGradient id="doorGlow" cx="50%" cy="70%" r="68%">
+      <stop offset="0%" stop-color="#FCE8C5" stop-opacity="0.95"/>
+      <stop offset="46%" stop-color="#F4A7C3" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1E1329" stop-opacity="0.9"/>
+    </radialGradient>
+
+    <!-- Landscape and Cottage Materials -->
+    <linearGradient id="hillFar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#221730"/>
+      <stop offset="100%" stop-color="#0E0A14"/>
+    </linearGradient>
+
+    <linearGradient id="hillMid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B1226"/>
+      <stop offset="100%" stop-color="#0B0810"/>
+    </linearGradient>
+
+    <linearGradient id="cottageWall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#352645"/>
+      <stop offset="52%" stop-color="#231930"/>
+      <stop offset="100%" stop-color="#150F1E"/>
+    </linearGradient>
+
+    <linearGradient id="roofGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3E2A4D"/>
+      <stop offset="45%" stop-color="#261933"/>
+      <stop offset="100%" stop-color="#130D1B"/>
+    </linearGradient>
+
+    <linearGradient id="roofRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F4A7C3" stop-opacity="0.05"/>
+      <stop offset="55%" stop-color="#F4A7C3" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F9DFB8" stop-opacity="0.65"/>
+    </linearGradient>
+
+    <linearGradient id="leftMask" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B090E" stop-opacity="0.98"/>
+      <stop offset="30%" stop-color="#0B090E" stop-opacity="0.88"/>
+      <stop offset="56%" stop-color="#0B090E" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B090E" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="bottomMist" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F4A7C3" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#F4A7C3" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0B090E" stop-opacity="0.88"/>
+    </linearGradient>
+
+    <linearGradient id="spiritBody" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9F2"/>
+      <stop offset="68%" stop-color="#F2E4EB"/>
+      <stop offset="100%" stop-color="#D7B8CA"/>
+    </linearGradient>
+
+    <linearGradient id="treeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A1224"/>
+      <stop offset="100%" stop-color="#09060D"/>
+    </linearGradient>
+
+    <filter id="blurSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="blurMed" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="glowTiny" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base Twilight Sky -->
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#moonGlow)"/>
+  <rect width="1600" height="900" fill="url(#roseMist)"/>
+
+  <!-- Delicate Starfield (weighted to right two-thirds) -->
+  <g fill="#F9DFB8" opacity="0.65">
+    <circle cx="680" cy="110" r="1.3" opacity="0.45"/>
+    <circle cx="755" cy="74" r="1.1" opacity="0.55"/>
+    <circle cx="842" cy="148" r="1.6" opacity="0.6"/>
+    <circle cx="918" cy="86" r="1.2" opacity="0.5"/>
+    <circle cx="990" cy="176" r="1.4" opacity="0.65"/>
+    <circle cx="1055" cy="112" r="1.0" opacity="0.4"/>
+    <circle cx="1142" cy="68" r="1.5" opacity="0.7"/>
+    <circle cx="1310" cy="96" r="1.3" opacity="0.5"/>
+    <circle cx="1396" cy="152" r="1.7" opacity="0.72"/>
+    <circle cx="1478" cy="88" r="1.1" opacity="0.55"/>
+    <circle cx="1528" cy="214" r="1.4" opacity="0.6"/>
+    <circle cx="1430" cy="296" r="1.2" opacity="0.45"/>
+    <circle cx="888" cy="252" r="1.2" opacity="0.42"/>
+    <circle cx="1028" cy="264" r="1.0" opacity="0.4"/>
+    <circle cx="1296" cy="288" r="1.5" opacity="0.52"/>
+  </g>
+  <!-- Four-point sparkle stars -->
+  <g fill="#F4A7C3" opacity="0.72" filter="url(#glowTiny)">
+    <path d="M936 146 l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+    <path d="M1372 224 l1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z" fill="#F9DFB8"/>
+    <path d="M790 218 l1.4 4.2 4.2 1.4-4.2 1.4-1.4 4.2-1.4-4.2-4.2-1.4 4.2-1.4z" opacity="0.65"/>
+  </g>
+
+  <!-- Crescent Moon -->
+  <g transform="translate(1224 196)">
+    <circle cx="0" cy="0" r="110" fill="url(#candleCore)" opacity="0.22" filter="url(#blurSoft)"/>
+    <path d="M22 -58 A62 62 0 1 0 58 32 A49 49 0 1 1 22 -58 Z" fill="#F9DFB8" opacity="0.92"/>
+    <path d="M22 -58 A62 62 0 1 0 58 32 A49 49 0 1 1 22 -58 Z" fill="none" stroke="#FFF9EE" stroke-width="1.2" opacity="0.55"/>
+  </g>
+
+  <!-- Distant Wispy Clouds -->
+  <g opacity="0.22" filter="url(#blurSoft)">
+    <ellipse cx="1090" cy="290" rx="220" ry="34" fill="#F4A7C3"/>
+    <ellipse cx="1360" cy="360" rx="260" ry="42" fill="#8B5A8E"/>
+    <ellipse cx="830" cy="400" rx="190" ry="30" fill="#5D3D70"/>
+  </g>
+
+  <!-- Far Rolling Velvet Hills -->
+  <path d="M0 640 C280 570 540 600 800 540 C1040 482 1280 520 1600 470 L1600 900 L0 900 Z" fill="url(#hillFar)"/>
+
+  <!-- Background Silhouette Trees -->
+  <g fill="#150E20" opacity="0.88">
+    <path d="M775 565 C772 520 760 470 738 435 C762 455 776 472 782 488 C786 452 794 422 814 398 C806 432 802 465 804 495 C818 474 834 458 852 444 C832 478 818 518 814 570 Z"/>
+    <path d="M1412 520 C1408 468 1396 420 1372 380 C1402 406 1418 426 1424 446 C1428 408 1438 370 1462 342 C1450 382 1446 420 1448 456 C1468 430 1488 412 1512 396 C1484 434 1468 478 1464 532 Z"/>
+    <path d="M1496 540 C1494 500 1486 462 1470 434 C1492 452 1504 468 1510 484 C1516 452 1528 428 1546 408 C1536 440 1532 468 1534 494 C1548 476 1564 460 1582 448 C1560 478 1548 512 1544 552 Z"/>
+  </g>
+
+  <!-- Rose Mist Band Behind Cottage -->
+  <ellipse cx="1110" cy="610" rx="460" ry="150" fill="#F4A7C3" opacity="0.12" filter="url(#blurSoft)"/>
+
+  <!-- Mossy Knoll / Mound Supporting the Cottage -->
+  <path d="M620 790 C700 660 880 610 1090 612 C1290 614 1465 655 1600 760 L1600 900 L560 900 Z" fill="url(#hillMid)"/>
+
+  <!-- Gnarled Ancient Roots Under Cottage -->
+  <g fill="#160F1F" stroke="rgba(244,167,195,0.14)" stroke-width="1">
+    <path d="M975 612 C948 648 906 672 864 706 C842 724 824 756 808 796 C830 760 860 732 894 714 C934 694 976 668 1006 626 Z"/>
+    <path d="M1046 618 C1022 664 1004 708 996 768 C1014 720 1038 682 1068 648 C1082 632 1086 622 1080 616 Z"/>
+    <path d="M1196 616 C1224 654 1266 686 1312 716 C1338 732 1356 756 1370 790 C1344 758 1314 736 1278 720 C1232 698 1192 668 1168 626 Z"/>
+    <path d="M1142 620 C1154 666 1162 714 1170 764 C1156 720 1138 680 1118 644 Z"/>
+  </g>
+
+  <!-- Soft Ambient Glow Radiating from Cottage -->
+  <ellipse cx="1096" cy="540" rx="250" ry="185" fill="#F9DFB8" opacity="0.16" filter="url(#blurSoft)"/>
+
+  <!-- WHIMSICAL GOTHIC LANTERN COTTAGE -->
+  <g id="cottage" transform="translate(888 262)">
+    <!-- Crooked Chimney with Gentle Smoke -->
+    <g>
+      <path d="M294 112 L308 32 L346 38 L336 126 Z" fill="#231930" stroke="#130C1C" stroke-width="2"/>
+      <path d="M300 32 L352 40 L350 52 L298 44 Z" fill="#322343"/>
+      <!-- Soft pastel chimney wisps -->
+      <path d="M328 24 C324 -4 352 -24 344 -56 C338 -82 364 -102 360 -130" fill="none" stroke="#F4A7C3" stroke-width="18" stroke-linecap="round" opacity="0.12" filter="url(#blurMed)"/>
+      <path d="M332 22 C338 -12 360 -28 368 -66" fill="none" stroke="#F9DFB8" stroke-width="10" stroke-linecap="round" opacity="0.1" filter="url(#blurMed)"/>
+    </g>
+
+    <!-- Side Turret / Cozy Alcove -->
+    <path d="M46 232 L138 228 L138 362 L38 358 Z" fill="#1F162B" stroke="#120C1A" stroke-width="2"/>
+    <path d="M24 240 Q88 188 148 236 L142 246 Q88 206 30 248 Z" fill="url(#roofGrad)"/>
+    <path d="M24 240 Q88 188 148 236" fill="none" stroke="url(#roofRim)" stroke-width="2.2"/>
+
+    <!-- Side Round Illuminated Window -->
+    <g transform="translate(92 288)">
+      <circle cx="0" cy="0" r="34" fill="#F9DFB8" opacity="0.22" filter="url(#blurMed)"/>
+      <circle cx="0" cy="0" r="22" fill="url(#windowGlow)" stroke="#171020" stroke-width="4"/>
+      <path d="M-21 0 H21 M0 -21 V21" stroke="#1B1225" stroke-width="2.8"/>
+    </g>
+
+    <!-- Main Cottage Body (slightly whimsical tilt) -->
+    <path d="M126 198 L302 192 L322 364 L108 368 Z" fill="url(#cottageWall)" stroke="#120C1A" stroke-width="2.5"/>
+    <!-- Subtle plaster and board lines -->
+    <path d="M138 220 L306 214 M130 264 L312 258 M120 314 L318 308" stroke="rgba(244,167,195,0.06)" stroke-width="1.5"/>
+
+    <!-- Stone Foundation Steps -->
+    <path d="M98 358 C164 352 258 352 332 360 L338 380 C252 388 160 388 94 378 Z" fill="#1C1427"/>
+    <ellipse cx="212" cy="378" rx="44" ry="9" fill="#2A1E38"/>
+    <ellipse cx="212" cy="390" rx="54" ry="10" fill="#21172D"/>
+
+    <!-- Upper Attic Gable Window -->
+    <g transform="translate(212 162)">
+      <circle cx="0" cy="0" r="38" fill="#F9DFB8" opacity="0.26" filter="url(#blurMed)"/>
+      <path d="M-22 24 V-6 A22 22 0 0 1 22 -6 V24 Z" fill="url(#windowGlow)" stroke="#150E1E" stroke-width="4"/>
+      <path d="M-21 4 H21 M0 -27 V24" stroke="#1C1327" stroke-width="2.6"/>
+      <path d="M-28 24 H28" stroke="#362646" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Main Steep Whimsical Witch-Hat Roof -->
+    <path d="M72 224 Q146 132 198 48 Q208 26 226 10 Q236 42 260 96 Q302 174 356 214 Q310 222 214 218 Q126 226 72 224 Z" fill="url(#roofGrad)" stroke="#100A16" stroke-width="2.5"/>
+    <!-- Curved roof shingles accent -->
+    <path d="M126 184 Q214 176 306 180 M154 140 Q216 134 276 138 M178 96 Q218 92 252 96" fill="none" stroke="rgba(244,167,195,0.1)" stroke-width="1.6"/>
+    <!-- Rose moonlight rim along roof -->
+    <path d="M226 10 Q236 42 260 96 Q302 174 356 214" fill="none" stroke="url(#roofRim)" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M72 224 Q146 132 198 48 Q208 26 226 10" fill="none" stroke="#F4A7C3" stroke-width="1.4" opacity="0.28"/>
+
+    <!-- Tiny crescent finial on roof peak -->
+    <g transform="translate(226 -4)">
+      <path d="M0 16 V-8" stroke="#F9DFB8" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M2 -20 A11 11 0 1 0 11 -3 A8.6 8.6 0 1 1 2 -20 Z" fill="#F9DFB8" filter="url(#glowTiny)"/>
+    </g>
+
+    <!-- Warm Arched Doorway -->
+    <g transform="translate(212 310)">
+      <ellipse cx="0" cy="48" rx="68" ry="22" fill="#F9DFB8" opacity="0.22" filter="url(#blurMed)"/>
+      <!-- Outer stone arch frame -->
+      <path d="M-40 50 V-8 A40 42 0 0 1 40 -8 V50 Z" fill="#2A1F38" stroke="#120C1A" stroke-width="2.5"/>
+      <!-- Warm interior glow -->
+      <path d="M-30 50 V-6 A30 32 0 0 1 30 -6 V50 Z" fill="url(#doorGlow)"/>
+      <!-- Slightly ajar wooden door -->
+      <path d="M-30 50 V-6 A30 32 0 0 1 1 -38 V50 Z" fill="#22172E" opacity="0.88"/>
+      <circle cx="-6" cy="14" r="3" fill="#F9DFB8"/>
+
+      <!-- Charming Stitched Ghost-Bunny Figurine Peeking from Doorway -->
+      <g transform="translate(10 18)">
+        <!-- Cute drooping bunny ears -->
+        <path d="M-9 -18 C-14 -34 -18 -40 -12 -44 C-6 -46 -2 -34 -1 -20 Z" fill="url(#spiritBody)"/>
+        <path d="M5 -19 C11 -34 19 -38 22 -32 C24 -26 16 -18 11 -12 Z" fill="url(#spiritBody)"/>
+        <path d="M-9 -22 C-12 -31 -13 -37 -10 -39 C-7 -40 -4 -31 -3 -22 Z" fill="#F4A7C3" opacity="0.55"/>
+        <!-- Rounded porcelain ghost body -->
+        <path d="M-18 32 V-2 A18 18 0 0 1 18 -2 V32 L11 26 L4 32 L-4 26 L-11 32 Z" fill="url(#spiritBody)"/>
+        <!-- Button eyes -->
+        <circle cx="-6.5" cy="-1" r="3.4" fill="#120D19"/>
+        <path d="M-8.1 -2.6 L-4.9 0.6 M-4.9 -2.6 L-8.1 0.6" stroke="#F4A7C3" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="7.5" cy="-1" r="3.4" fill="#120D19"/>
+        <circle cx="8.6" cy="-2.2" r="1.1" fill="#F9DFB8"/>
+        <!-- Soft blush and smile -->
+        <ellipse cx="-11.5" cy="4.2" rx="2.4" ry="1.3" fill="#F4A7C3" opacity="0.65"/>
+        <ellipse cx="12" cy="4.2" rx="2.4" ry="1.3" fill="#F4A7C3" opacity="0.65"/>
+        <path d="M-2.2 5.2 Q0.5 7.4 3.2 5.2" fill="none" stroke="#1E1629" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Hanging Iron Porch Lantern -->
+    <g transform="translate(274 252)">
+      <path d="M-12 -22 H12 L8 14 H-8 Z" fill="none"/>
+      <path d="M-18 -8 Q0 -14 14 -6 V6" fill="none" stroke="#181122" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="14" cy="22" r="36" fill="url(#candleCore)" opacity="0.62" filter="url(#blurMed)"/>
+      <path d="M6 12 H22 L20 30 H8 Z" fill="#FFF2D2" stroke="#191224" stroke-width="2.4"/>
+      <path d="M3 12 Q14 4 25 12 Z" fill="#1E1529"/>
+      <path d="M7 30 H21" stroke="#1E1529" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Tiny Right-Side Arch Window -->
+    <g transform="translate(282 316)">
+      <circle cx="0" cy="0" r="24" fill="#F9DFB8" opacity="0.2" filter="url(#blurMed)"/>
+      <path d="M-12 18 V-4 A12 12 0 0 1 12 -4 V18 Z" fill="url(#windowGlow)" stroke="#150E1E" stroke-width="3.2"/>
+      <path d="M0 -15 V18" stroke="#1D1428" stroke-width="2.2"/>
+    </g>
+  </g>
+
+  <!-- Foreground Twisted Tree Frame on Far Right -->
+  <g fill="url(#treeGrad)">
+    <path d="M1600 900 L1600 40 C1554 118 1528 214 1522 330 C1488 282 1456 248 1406 218 C1448 272 1484 328 1506 398 C1516 518 1510 664 1446 900 Z"/>
+    <path d="M1532 232 C1488 188 1432 162 1368 154 C1424 180 1474 214 1516 262 Z"/>
+    <path d="M1516 420 C1468 386 1422 372 1372 374 C1422 396 1468 418 1508 456 Z"/>
+  </g>
+
+  <!-- Hanging Blush Botanical Lantern Pods on Right Branch -->
+  <g transform="translate(1418 176)" filter="url(#glowTiny)">
+    <line x1="0" y1="0" x2="0" y2="34" stroke="#3E2A4A" stroke-width="1.2"/>
+    <circle cx="0" cy="40" r="8" fill="#F9DFB8" opacity="0.88"/>
+    <circle cx="0" cy="40" r="16" fill="#F4A7C3" opacity="0.22"/>
+  </g>
+  <g transform="translate(1466 202)" filter="url(#glowTiny)">
+    <line x1="0" y1="0" x2="0" y2="26" stroke="#3E2A4A" stroke-width="1.2"/>
+    <circle cx="0" cy="31" r="6" fill="#F4A7C3" opacity="0.82"/>
+  </g>
+
+  <!-- Foreground Nocturnal Botanicals and Mushrooms -->
+  <g fill="#120C1A">
+    <path d="M740 900 C756 838 784 794 824 762 C798 814 786 854 782 900 Z"/>
+    <path d="M780 900 C802 850 834 812 874 792 C846 834 826 868 816 900 Z"/>
+    <path d="M1320 900 C1304 828 1280 778 1244 742 C1274 798 1288 848 1292 900 Z"/>
+    <path d="M1376 900 C1356 836 1326 788 1288 756 C1318 806 1336 854 1344 900 Z"/>
+  </g>
+
+  <!-- Tiny Glowing Blush Mushrooms -->
+  <g transform="translate(918 756)" filter="url(#glowTiny)">
+    <path d="M-3 18 C-4 8 -2 2 0 0 C2 2 4 8 3 18 Z" fill="#EBD8DF"/>
+    <path d="M-16 4 C-14 -12 14 -12 16 4 C8 8 -8 8 -16 4 Z" fill="#F4A7C3"/>
+    <circle cx="-5" cy="-2" r="2.2" fill="#FFF7EE" opacity="0.85"/>
+    <circle cx="6" cy="0" r="1.7" fill="#FFF7EE" opacity="0.75"/>
+  </g>
+  <g transform="translate(944 770) scale(0.7)" filter="url(#glowTiny)">
+    <path d="M-3 18 C-4 8 -2 2 0 0 C2 2 4 8 3 18 Z" fill="#EBD8DF"/>
+    <path d="M-16 4 C-14 -12 14 -12 16 4 C8 8 -8 8 -16 4 Z" fill="#F9DFB8"/>
+  </g>
+  <g transform="translate(1284 742) scale(0.85)" filter="url(#glowTiny)">
+    <path d="M-3 18 C-4 8 -2 2 0 0 C2 2 4 8 3 18 Z" fill="#EBD8DF"/>
+    <path d="M-16 4 C-14 -12 14 -12 16 4 C8 8 -8 8 -16 4 Z" fill="#F4A7C3"/>
+    <circle cx="4" cy="-3" r="2" fill="#FFF7EE" opacity="0.85"/>
+  </g>
+
+  <!-- Floating Fireflies / Twilight Motes -->
+  <g filter="url(#glowTiny)">
+    <circle cx="812" cy="548" r="3.4" fill="#F9DFB8" opacity="0.85"/>
+    <circle cx="856" cy="638" r="2.4" fill="#F4A7C3" opacity="0.8"/>
+    <circle cx="964" cy="492" r="2.8" fill="#F9DFB8" opacity="0.76"/>
+    <circle cx="1012" cy="686" r="2.2" fill="#F4A7C3" opacity="0.75"/>
+    <circle cx="1224" cy="662" r="3.0" fill="#F9DFB8" opacity="0.82"/>
+    <circle cx="1312" cy="518" r="2.6" fill="#F4A7C3" opacity="0.8"/>
+    <circle cx="1346" cy="614" r="3.2" fill="#F9DFB8" opacity="0.88"/>
+    <circle cx="718" cy="628" r="2.0" fill="#F4A7C3" opacity="0.58"/>
+  </g>
+
+  <!-- Bottom Velvet Mist Fade -->
+  <rect x="0" y="690" width="1600" height="210" fill="url(#bottomMist)"/>
+
+  <!-- Clean Dark Left Third Overlay for Crisp Headline Legibility -->
+  <rect width="1600" height="900" fill="url(#leftMask)"/>
+</svg>

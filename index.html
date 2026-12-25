@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CreepyCute — Independent Game Studio &amp; Original Dark-Whimsical IP</title>
+  <meta name="description" content="CreepyCute is an independent game studio building original dark-whimsical universes for global PC and console audiences. Investor overview, thesis, and pitch deck access.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B090E">
+
+  <!-- Open Graph / Social Link Preview (Investor Email & LinkedIn Cards) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CreepyCute Studio">
+  <meta property="og:title" content="CreepyCute — Where the Uncanny Feels Like Home">
+  <meta property="og:description" content="Independent game studio crafting original dark-whimsical IP designed to endure beyond a single release. Investor overview and private deck access.">
+  <meta property="og:url" content="https://felipetorresp.github.io/creepycute/">
+  <meta property="og:image" content="https://felipetorresp.github.io/creepycute/assets/hero-art.svg">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CreepyCute — Independent Game Studio">
+  <meta name="twitter:description" content="Original dark-whimsical IP built for global PC and console audiences. Request our investor pitch deck.">
+  <meta name="twitter:image" content="https://felipetorresp.github.io/creepycute/assets/hero-art.svg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="CreepyCute Studio Home">
+        <svg class="brand__mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+          <defs>
+            <radialGradient id="hdrGlow" cx="50%" cy="42%" r="58%">
+              <stop offset="0%" stop-color="#261B33"/>
+              <stop offset="100%" stop-color="#0B090E"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#hdrGlow)"/>
+          <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="rgba(244,167,195,0.3)" stroke-width="1.5"/>
+          <path d="M18 46.5V30.5c0-4.2 1.2-7.8 3.2-10.4L19.4 13.8a1.4 1.4 0 0 1 2.2-1.5l6.2 4.3a15.8 15.8 0 0 1 8.4 0l6.2-4.3a1.4 1.4 0 0 1 2.2 1.5l-1.8 6.3c2 2.6 3.2 6.2 3.2 10.4v16c0 1.4-1.6 2.1-2.6 1.2l-3.2-2.7a2 2 0 0 0-2.6 0l-3.3 2.8a2 2 0 0 1-2.6 0l-3.3-2.8a2 2 0 0 0-2.6 0l-3.2 2.7c-1 .9-2.6.2-2.6-1.2Z" fill="#F7F1EB"/>
+          <path d="M22.2 17.4 25.3 19.6l-2.4 2.2Z" fill="#F4A7C3" opacity="0.88"/>
+          <path d="M41.8 17.4 38.7 19.6l2.4 2.2Z" fill="#F4A7C3" opacity="0.88"/>
+          <circle cx="25.5" cy="31.5" r="3.5" fill="#0B090E"/>
+          <path d="M24.2 30.2 26.8 32.8M26.8 30.2 24.2 32.8" stroke="#F4A7C3" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="38.5" cy="31.5" r="3.5" fill="#0B090E"/>
+          <circle cx="39.6" cy="30.2" r="1.1" fill="#F9DFB8"/>
+          <ellipse cx="21.5" cy="36.2" rx="2.3" ry="1.2" fill="#F4A7C3" opacity="0.55"/>
+          <ellipse cx="42.5" cy="36.2" rx="2.3" ry="1.2" fill="#F4A7C3" opacity="0.55"/>
+          <path d="M29.4 36.8q1.3 1.4 2.6 0 1.3 1.4 2.6 0" fill="none" stroke="#191423" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__wordmark">Creepy<em>Cute</em></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#vision">Vision</a>
+        <a href="#thesis">Thesis</a>
+        <a href="#studio">Studio Model</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#team">Team</a>
+        <a href="#investors">Investors</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--primary btn--sm" data-open-deck-modal>
+          Request Pitch Deck
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <nav class="mobile-nav__links" aria-label="Mobile navigation">
+      <a href="#vision">Vision</a>
+      <a href="#thesis">Market Thesis</a>
+      <a href="#studio">Studio Model</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#team">Leadership</a>
+      <a href="#investors">Investor Relations</a>
+    </nav>
+    <div class="mobile-nav__footer">
+      <button type="button" class="btn btn--primary btn--full" data-open-deck-modal>
+        Request Pitch Deck
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+      <p class="mobile-nav__meta">Direct: investors@creepycute.studio</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ================================================================
+         HERO SECTION
+         ================================================================ -->
+    <section class="hero" id="top">
+      <div class="hero__media" aria-hidden="true">
+        <img
+          src="assets/hero-art.svg"
+          alt=""
+          class="hero__image"
+          width="1600"
+          height="900"
+          loading="eager"
+          decoding="async"
+        >
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <canvas class="hero__motes" id="hero-motes" aria-hidden="true"></canvas>
+
+      <div class="container">
+        <div class="hero__content" data-reveal>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Independent Game Studio &bull; Original IP &bull; Seed Stage</span>
+          </div>
+
+          <h1 class="hero__title">
+            Where the Uncanny<br>
+            Feels Like <em>Home.</em>
+          </h1>
+
+          <p class="hero__subtitle">
+            CreepyCute is an independent game studio crafting original dark-whimsical universes built for global PC and console audiences&mdash;and designed to endure beyond a single release.
+          </p>
+
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary" data-open-deck-modal>
+              Request Investor Deck
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <a href="#thesis" class="btn btn--secondary">
+              Read Our Thesis
+            </a>
+          </div>
+
+          <p class="hero__confidential-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Public investor overview &mdash; project materials, financials, and creative bible are shared privately.</span>
+          </p>
+        </div>
+
+        <!-- Studio Snapshot Strip -->
+        <div class="snapshot-strip" data-reveal data-reveal-delay="1" aria-label="Studio snapshot">
+          <div class="snapshot-item">
+            <div class="snapshot-label">Creative Focus</div>
+            <div class="snapshot-value">Original Dark-Whimsical IP</div>
+          </div>
+          <div class="snapshot-item">
+            <div class="snapshot-label">Core Platforms</div>
+            <div class="snapshot-value">PC &amp; Console First</div>
+          </div>
+          <div class="snapshot-item">
+            <div class="snapshot-label">Ownership</div>
+            <div class="snapshot-value">100% Studio-Owned Universes</div>
+          </div>
+          <div class="snapshot-item">
+            <div class="snapshot-label">Current Stage</div>
+            <div class="snapshot-value">Investor &amp; Partner Outreach</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STUDIO VISION
+         ================================================================ -->
+    <section class="section" id="vision">
+      <div class="container">
+        <div class="split-grid">
+          <div class="art-frame" data-reveal>
+            <img
+              src="assets/pillar-aesthetic.svg"
+              alt="Handcrafted ceramic spirit-cat figurine holding a tiny glowing crescent lantern surrounded by dark velvet botanicals"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="art-frame__caption">
+              <span>Visual Direction Study</span>
+              <span>CreepyCute DNA</span>
+            </div>
+          </div>
+
+          <div data-reveal data-reveal-delay="1">
+            <div class="eyebrow">The CreepyCute Signature</div>
+            <h2 class="section-title">
+              Haunting charm, built with <em>commercial clarity.</em>
+            </h2>
+            <p class="section-lead">
+              We sit at the intersection of warmth and unease&mdash;crafting tactile, storybook worlds that disarm players visually and linger emotionally. Every visual, narrative, and brand choice is made to stand out immediately in a crowded global storefront.
+            </p>
+
+            <div class="pillar-list">
+              <article class="pillar-item">
+                <div class="pillar-index">01</div>
+                <div>
+                  <h3>Unmistakable Visual DNA</h3>
+                  <p>
+                    Iconic silhouettes and cozy-macabre charm engineered to stop the scroll, spark instant recognition, and support high organic wishlist conversion.
+                  </p>
+                </div>
+              </article>
+
+              <article class="pillar-item">
+                <div class="pillar-index">02</div>
+                <div>
+                  <h3>Emotional Crossover Appeal</h3>
+                  <p>
+                    By bridging gentle storytelling and atmospheric gothic intrigue, our brand connects two fiercely loyal, high-retention player communities at once.
+                  </p>
+                </div>
+              </article>
+
+              <article class="pillar-item">
+                <div class="pillar-index">03</div>
+                <div>
+                  <h3>Transmedia-Ready Worldbuilding</h3>
+                  <p>
+                    Original characters and lore conceived from day one for longevity across sequels, artbooks, physical collectibles, vinyl soundtracks, and licensing.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MARKET THESIS
+         ================================================================ -->
+    <section class="section section--alt" id="thesis">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <div class="eyebrow">Market Thesis</div>
+          <h2 class="section-title">
+            Why <em>dark-whimsical</em> wins.
+          </h2>
+          <p class="section-lead">
+            Audiences increasingly reward authorship, atmosphere, and unmistakable identity over generic scale. CreepyCute is structured around four durable advantages tailored to modern independent publishing.
+          </p>
+        </div>
+
+        <div class="thesis-grid">
+          <article class="thesis-card" data-reveal>
+            <div class="thesis-card__top">
+              <div class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+              </div>
+              <span class="thesis-tag">Audience Fit</span>
+            </div>
+            <h3>High-Affinity Niche, Mainstream Reach</h3>
+            <p>
+              Stylized eerie-cozy properties attract deeply invested fans across demographics&mdash;driving lasting word-of-mouth, strong community advocacy, and resilient long-tail interest well after launch windows close.
+            </p>
+          </article>
+
+          <article class="thesis-card" data-reveal data-reveal-delay="1">
+            <div class="thesis-card__top">
+              <div class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <span class="thesis-tag">Discovery</span>
+            </div>
+            <h3>Organic Discovery Economics</h3>
+            <p>
+              Strong visual contrast&mdash;adorable juxtaposed with uncanny&mdash;naturally earns shares, fan art, and creator interest. That organic shareability lowers reliance on unsustainable paid user acquisition.
+            </p>
+          </article>
+
+          <article class="thesis-card" data-reveal>
+            <div class="thesis-card__top">
+              <div class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              </div>
+              <span class="thesis-tag">Capital Efficiency</span>
+            </div>
+            <h3>Stylization Over Production Bloat</h3>
+            <p>
+              Cohesive art direction ages gracefully and commands attention without chasing costly photorealism. We prioritize disciplined scope and handcrafted polish over bloated team headcount.
+            </p>
+          </article>
+
+          <article class="thesis-card" data-reveal data-reveal-delay="1">
+            <div class="thesis-card__top">
+              <div class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </div>
+              <span class="thesis-tag">IP Upside</span>
+            </div>
+            <h3>Multi-Channel Franchise Potential</h3>
+            <p>
+              Memorable creature and character ecosystems give investors asymmetric upside beyond core software sales&mdash;creating natural extensions into collectibles, apparel, soundtracks, print, and brand collaborations.
+            </p>
+          </article>
+        </div>
+
+        <div class="thesis-footnote" data-reveal>
+          <p>
+            <strong>Detailed market comparables &amp; unit-economics model:</strong> Our private investor deck includes curated genre benchmarks, target audience sizing, and scenario modeling prepared for institutional review.
+          </p>
+          <button type="button" class="btn btn--ghost" data-open-deck-modal>
+            Request full deck
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STUDIO MODEL & CONFIDENTIAL SLATE
+         ================================================================ -->
+    <section class="section" id="studio">
+      <div class="container">
+        <div class="split-grid split-grid--reverse">
+          <div data-reveal>
+            <div class="eyebrow">Studio Model</div>
+            <h2 class="section-title">
+              Craft meets <em>capital discipline.</em>
+            </h2>
+            <p class="section-lead">
+              We build independent games the way enduring creative houses are built: with a focused core team, transparent milestone gates, and full ownership of the intellectual property we create.
+            </p>
+
+            <div class="principles-list">
+              <div class="principle-row">
+                <span class="principle-marker" aria-hidden="true"></span>
+                <div>
+                  <h3>Milestone-Gated Execution</h3>
+                  <p>
+                    Capital is deployed against concrete, reviewable deliverables so partners maintain full visibility into creative quality, schedule health, and burn discipline.
+                  </p>
+                </div>
+              </div>
+
+              <div class="principle-row">
+                <span class="principle-marker" aria-hidden="true"></span>
+                <div>
+                  <h3>Lean Senior-Led Core</h3>
+                  <p>
+                    A compact leadership nucleus sets artistic and technical direction while flexible specialist collaborators scale smoothly for peak production phases.
+                  </p>
+                </div>
+              </div>
+
+              <div class="principle-row">
+                <span class="principle-marker" aria-hidden="true"></span>
+                <div>
+                  <h3>Full IP Retention</h3>
+                  <p>
+                    We protect long-term enterprise value by retaining creative and ownership rights to our universes, positioning CreepyCute as an IP-first studio.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Confidential Unannounced Slate Card (Public Overview Only) -->
+            <div class="slate-card">
+              <div class="slate-card__meta">
+                <span class="slate-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  Project 01 &bull; Unannounced
+                </span>
+                <span class="lock-pill">Confidential</span>
+              </div>
+              <h3>Codename: Lullaby</h3>
+              <div class="slate-card__specs">
+                Original IP &nbsp;&bull;&nbsp; PC &amp; Console &nbsp;&bull;&nbsp; Concept &amp; Pre-Production Phase
+              </div>
+              <p>
+                To preserve our reveal strategy, no public details or media are disclosed on this page. Visual targets, creative bible, production budget, and milestone schedule are shared privately during investor briefings.
+              </p>
+              <button type="button" class="btn btn--ghost" data-open-deck-modal>
+                Request Private Briefing
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="art-frame" data-reveal data-reveal-delay="1">
+            <img
+              src="assets/studio-atmosphere.svg"
+              alt="Candlelit art director desk with miniature sculpted clay maquettes, brass tools, blush-rose ribbon, and sketchbook studies"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="art-frame__caption">
+              <span>Worldbuilding Craft</span>
+              <span>Concept &amp; Pre-Production</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STRATEGIC ROADMAP
+         ================================================================ -->
+    <section class="section section--alt" id="roadmap">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="eyebrow">Strategic Roadmap</div>
+          <h2 class="section-title">
+            A disciplined path from <em>seed to franchise.</em>
+          </h2>
+          <p class="section-lead">
+            Each phase is designed to de-risk execution, validate audience appetite early, and compound brand equity before scaling production spend.
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card roadmap-card--current" data-reveal>
+            <div class="roadmap-phase">
+              <span class="phase-num">Phase 01</span>
+              <span class="phase-status">Active</span>
+            </div>
+            <h3>Foundation &amp; Capitalization</h3>
+            <p>
+              Establishing core studio infrastructure, locking the creative foundation, and securing aligned early-stage partners.
+            </p>
+            <ul class="roadmap-list">
+              <li>Studio &amp; governance setup</li>
+              <li>Original IP bible finalization</li>
+              <li>Seed financing &amp; scope lock</li>
+            </ul>
+          </article>
+
+          <article class="roadmap-card" data-reveal data-reveal-delay="1">
+            <div class="roadmap-phase">
+              <span class="phase-num">Phase 02</span>
+              <span class="phase-status">Upcoming</span>
+            </div>
+            <h3>Proof of Craft &amp; Validation</h3>
+            <p>
+              Validating production pipelines, visual benchmarks, and schedule predictability through private milestone reviews.
+            </p>
+            <ul class="roadmap-list">
+              <li>Art &amp; production pipeline lock</li>
+              <li>Internal quality gate reviews</li>
+              <li>Private partner briefings</li>
+            </ul>
+          </article>
+
+          <article class="roadmap-card" data-reveal data-reveal-delay="2">
+            <div class="roadmap-phase">
+              <span class="phase-num">Phase 03</span>
+              <span class="phase-status">Planned</span>
+            </div>
+            <h3>Brand Reveal &amp; Community</h3>
+            <p>
+              Introducing CreepyCute to the world with cohesive storytelling, storefront presence, and strategic publishing evaluation.
+            </p>
+            <ul class="roadmap-list">
+              <li>Public studio &amp; IP debut</li>
+              <li>Storefront &amp; audience growth</li>
+              <li>Co-publishing optionality</li>
+            </ul>
+          </article>
+
+          <article class="roadmap-card" data-reveal data-reveal-delay="3">
+            <div class="roadmap-phase">
+              <span class="phase-num">Phase 04</span>
+              <span class="phase-status">Planned</span>
+            </div>
+            <h3>Full Production &amp; Launch</h3>
+            <p>
+              Scaled execution toward global multi-platform release, followed by measured brand expansion and licensing initiatives.
+            </p>
+            <ul class="roadmap-list">
+              <li>Full production &amp; QA cycles</li>
+              <li>Global launch &amp; certification</li>
+              <li>Franchise &amp; IP extensions</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         LEADERSHIP / TEAM
+         EDITABLE: Replace placeholder names, monograms, bios, and LinkedIn URLs
+         before sending your investor outreach email.
+         ================================================================ -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <div class="eyebrow">Studio Leadership</div>
+          <h2 class="section-title">
+            The people behind the <em>universe.</em>
+          </h2>
+          <p class="section-lead">
+            A focused founding team uniting distinct visual direction, disciplined studio operations, and long-term IP stewardship. Full biographies and track records are included in the investor deck.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <!-- EDITABLE CARD 1 -->
+          <article class="team-card" data-reveal>
+            <div class="team-monogram" aria-hidden="true">CD</div>
+            <div class="team-role">Co-Founder &amp; Creative Director</div>
+            <h3>[Founder Name]</h3>
+            <p>
+              Leads original IP creation, narrative tone, and cohesive brand identity&mdash;ensuring every touchpoint carries the unmistakable CreepyCute signature.
+            </p>
+            <div class="team-links">
+              <span>Core Founding Team</span>
+              <a href="#investors">Connect &rarr;</a>
+            </div>
+          </article>
+
+          <!-- EDITABLE CARD 2 -->
+          <article class="team-card" data-reveal data-reveal-delay="1">
+            <div class="team-monogram" aria-hidden="true">SD</div>
+            <div class="team-role">Co-Founder &amp; Studio Director</div>
+            <h3>[Founder Name]</h3>
+            <p>
+              Oversees studio strategy, milestone governance, investor relations, and partner negotiations to balance creative ambition with capital efficiency.
+            </p>
+            <div class="team-links">
+              <span>Operations &amp; Finance</span>
+              <a href="#investors">Connect &rarr;</a>
+            </div>
+          </article>
+
+          <!-- EDITABLE CARD 3 -->
+          <article class="team-card" data-reveal data-reveal-delay="2">
+            <div class="team-monogram" aria-hidden="true">AD</div>
+            <div class="team-role">Art Direction &amp; Worldbuilding Lead</div>
+            <h3>[Lead Name / Advisory]</h3>
+            <p>
+              Shapes the handcrafted visual language, character silhouettes, and aesthetic pipeline across concept art, environments, and franchise collectibles.
+            </p>
+            <div class="team-links">
+              <span>Art &amp; IP Pipeline</span>
+              <a href="#investors">Connect &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         INVESTOR RELATIONS & CONTACT
+         ================================================================ -->
+    <section class="section section--alt" id="investors">
+      <div class="container">
+        <div class="investor-grid">
+          <div data-reveal>
+            <div class="eyebrow">Investor Relations</div>
+            <h2 class="section-title">
+              Partner with <em>CreepyCute.</em>
+            </h2>
+            <p class="section-lead">
+              We are speaking with angel investors, venture funds, and strategic publishing partners who share our conviction in original, high-identity IP.
+            </p>
+
+            <div class="checklist-card">
+              <h3>Available Upon Request</h3>
+              <ul class="checklist">
+                <li>
+                  <span class="check-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>
+                    Executive Pitch Deck (PDF)
+                    <span class="sub">Company overview, market thesis, and studio positioning</span>
+                  </span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>
+                    18-Month Milestone &amp; Use-of-Funds Model
+                    <span class="sub">Capital allocation, hiring plan, and key validation gates</span>
+                  </span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>
+                    IP Vision &amp; Art Direction Bible
+                    <span class="sub">Private lookbook showcasing brand world and character DNA</span>
+                  </span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>
+                    30-Minute Founder Intro Call
+                    <span class="sub">Direct conversation on vision, roadmap, and alignment</span>
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- EDITABLE: Direct Studio Email -->
+            <div class="direct-email-card">
+              <div>
+                <div class="direct-email-label">Direct Investor Desk</div>
+                <a class="direct-email-address" href="mailto:investors@creepycute.studio" id="studio-email-link">
+                  investors@creepycute.studio
+                </a>
+              </div>
+              <button type="button" class="btn btn--secondary btn--sm" data-copy-email="investors@creepycute.studio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                Copy Email
+              </button>
+            </div>
+          </div>
+
+          <div class="form-panel" data-reveal data-reveal-delay="1">
+            <h3>Start a Conversation</h3>
+            <p class="form-panel__subtitle">
+              Request our pitch deck, financial materials, or a brief introductory call. We typically respond within one business day.
+            </p>
+
+            <form id="investor-form" data-inquiry-form novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="inv-name">Full Name <span class="req">*</span></label>
+                  <input type="text" id="inv-name" name="name" placeholder="Alex Mercer" autocomplete="name" required>
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="inv-firm">Firm / Fund</label>
+                  <input type="text" id="inv-firm" name="firm" placeholder="Northstar Ventures" autocomplete="organization">
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="inv-email">Work Email <span class="req">*</span></label>
+                  <input type="email" id="inv-email" name="email" placeholder="alex@firm.com" autocomplete="email" required>
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="inv-role">Organization Type <span class="req">*</span></label>
+                  <select id="inv-role" name="role" required>
+                    <option value="">Select one...</option>
+                    <option value="Venture Capital">Venture Capital</option>
+                    <option value="Angel Investor">Angel Investor</option>
+                    <option value="Game Publisher">Game Publisher</option>
+                    <option value="Strategic Partner">Strategic Partner</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inv-message">Message <span class="req">*</span></label>
+                <textarea id="inv-message" name="message" placeholder="Let us know which materials you would like to review or suggest a time for an introductory call." required></textarea>
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--full">
+                Request Materials &amp; Briefing
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+
+              <p class="form-note">
+                Confidentiality respected. All inquiries are handled directly by the founding team.
+              </p>
+            </form>
+
+            <div class="form-confirmation" id="investor-form-confirmation" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#top" class="brand" aria-label="CreepyCute Studio">
+            <svg class="brand__mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#171122"/>
+              <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="rgba(244,167,195,0.28)" stroke-width="1.5"/>
+              <path d="M18 46.5V30.5c0-4.2 1.2-7.8 3.2-10.4L19.4 13.8a1.4 1.4 0 0 1 2.2-1.5l6.2 4.3a15.8 15.8 0 0 1 8.4 0l6.2-4.3a1.4 1.4 0 0 1 2.2 1.5l-1.8 6.3c2 2.6 3.2 6.2 3.2 10.4v16c0 1.4-1.6 2.1-2.6 1.2l-3.2-2.7a2 2 0 0 0-2.6 0l-3.3 2.8a2 2 0 0 1-2.6 0l-3.3-2.8a2 2 0 0 0-2.6 0l-3.2 2.7c-1 .9-2.6.2-2.6-1.2Z" fill="#F7F1EB"/>
+              <circle cx="25.5" cy="31.5" r="3.4" fill="#0B090E"/>
+              <path d="M24.2 30.2 26.8 32.8M26.8 30.2 24.2 32.8" stroke="#F4A7C3" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="38.5" cy="31.5" r="3.4" fill="#0B090E"/>
+              <circle cx="39.6" cy="30.2" r="1.05" fill="#F9DFB8"/>
+            </svg>
+            <span class="brand__wordmark">Creepy<em>Cute</em></span>
+          </a>
+          <p>
+            An independent game studio crafting original dark-whimsical universes built to endure across games and culture.
+          </p>
+        </div>
+
+        <div class="footer-nav">
+          <div class="footer-col">
+            <h4>Studio</h4>
+            <ul>
+              <li><a href="#vision">Vision</a></li>
+              <li><a href="#thesis">Market Thesis</a></li>
+              <li><a href="#studio">Studio Model</a></li>
+              <li><a href="#roadmap">Roadmap</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Investors</h4>
+            <ul>
+              <li><a href="#team">Leadership</a></li>
+              <li><a href="#investors">Contact Desk</a></li>
+              <li><a href="#" data-open-deck-modal>Request Pitch Deck</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Direct</h4>
+            <ul>
+              <li><a href="mailto:investors@creepycute.studio">investors@creepycute.studio</a></li>
+              <!-- EDITABLE: Replace with real LinkedIn / X / press links -->
+              <li><a href="#investors">LinkedIn (Coming Soon)</a></li>
+              <li><a href="#investors">Press &amp; Inquiries</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 CreepyCute Studio. All rights reserved.</p>
+        <p class="footer-disclaimer">
+          This website is for informational and introductory purposes only and does not constitute a public offer or solicitation to sell any securities. All creative concepts remain confidential studio property.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       MODAL: REQUEST PITCH DECK
+       ================================================================ -->
+  <div
+    class="modal"
+    id="deck-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="deck-modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal__backdrop" data-close-deck-modal></div>
+    <div class="modal__dialog" tabindex="-1">
+      <button type="button" class="modal__close" data-close-deck-modal aria-label="Close modal">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+
+      <div class="modal__eyebrow">Private Investor Access</div>
+      <h2 id="deck-modal-title">Request the Pitch Deck</h2>
+      <p class="modal__lead">
+        Share your details below to receive the executive deck, milestone overview, and an invitation to speak directly with the founding team.
+      </p>
+
+      <form id="modal-deck-form" data-inquiry-form novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="mod-name">Full Name <span class="req">*</span></label>
+            <input type="text" id="mod-name" name="name" placeholder="Alex Mercer" required>
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="mod-firm">Firm / Fund</label>
+            <input type="text" id="mod-firm" name="firm" placeholder="Northstar Ventures">
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mod-email">Work Email <span class="req">*</span></label>
+          <input type="email" id="mod-email" name="email" placeholder="alex@firm.com" required>
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="mod-role">Organization Type <span class="req">*</span></label>
+          <select id="mod-role" name="role" required>
+            <option value="">Select one...</option>
+            <option value="Venture Capital">Venture Capital</option>
+            <option value="Angel Investor">Angel Investor</option>
+            <option value="Game Publisher">Game Publisher</option>
+            <option value="Strategic Partner">Strategic Partner</option>
+            <option value="Other">Other</option>
+          </select>
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="mod-message">Optional Note</label>
+          <textarea id="mod-message" name="message" rows="3" placeholder="Any specific focus areas (round details, timeline, publishing, etc.)?"></textarea>
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full">
+          Send Deck Request
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </form>
+
+      <div class="form-confirmation" id="modal-deck-confirmation" hidden></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-text">Copied to clipboard</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Local notes and internal customization guide
+CUSTOMIZE.md
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
