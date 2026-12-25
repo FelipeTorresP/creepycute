@@ -11,7 +11,7 @@
 
 const CONFIG = {
   studioName: "CreepyCute Studio",
-  studioEmail: "investors@creepycute.studio",
+  studioEmail: "investors@creepycute.games",
   // Optional: paste a Formspree URL like "https://formspree.io/f/xxxxxxxx"
   formspreeEndpoint: ""
 };

@@ -4,7 +4,7 @@ Interactive 16-bit pixel-art investor experience for **CreepyCute**, a two-perso
 
 ## Live Site
 
-- **GitHub Pages:** https://felipetorresp.github.io/creepycute/
+- **Live Site:** https://creepycute.games/ (GitHub Pages)
 
 ## Interactive Rooms (Public Overview — No Financial Figures or Spoilers)
 
