@@ -1,43 +1,209 @@
 /**
- * CreepyCute Studio — Investor Landing Page Interactions
- * Zero backend required out of the box.
- * To enable direct silent form submission (e.g. Formspree), paste your endpoint below.
+ * CreepyCute Studio — Interactive Investor Experience Controller
+ * - Optional Web Audio API soft 8-bit music-box chimes (muted by default)
+ * - Live Mood Switcher (twilight / bloodmoon / ghosthour)
+ * - Studio Explorer Curiosity Tracker (0/5 -> Honorary Spirit Scout badge)
+ * - Scope Cartridge Console (4 transmedia horizons)
+ * - Wax-Sealed Vault interaction
+ * - Overworld Roadmap hopping spirit-cat
+ * - Investor Inquiry Forms + Pitch Deck Modal (zero backend required)
  */
 
 const CONFIG = {
   studioName: "CreepyCute Studio",
   studioEmail: "investors@creepycute.studio",
-  // Optional: Paste a Formspree URL like "https://formspree.io/f/xxxxxxxx"
-  // Leave empty to use the built-in instant email client (mailto) + copy summary fallback.
+  // Optional: paste a Formspree URL like "https://formspree.io/f/xxxxxxxx"
   formspreeEndpoint: ""
 };
 
-(function initCreepyCute() {
+(function initApp() {
   "use strict";
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     Toast Feedback
+     Toast Notification
      ------------------------------------------------------------------------ */
   const toastEl = document.getElementById("toast");
-  const toastTextEl = document.getElementById("toast-text");
   let toastTimer = null;
 
   function showToast(message) {
-    if (!toastEl || !toastTextEl) return;
-    toastTextEl.textContent = message;
+    if (!toastEl) return;
+    toastEl.textContent = message;
     toastEl.classList.add("is-visible");
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
       toastEl.classList.remove("is-visible");
-    }, 2800);
+    }, 2600);
   }
+
+  /* ------------------------------------------------------------------------
+     Soft 8-Bit Music-Box Web Audio Engine (MUTED BY DEFAULT)
+     ------------------------------------------------------------------------ */
+  let sfxEnabled = false;
+  let audioCtx = null;
+
+  function ensureAudio() {
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function tone(freq, duration, type = "triangle", gainAmt = 0.045, delay = 0) {
+    if (!sfxEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(gainAmt, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function playSfx(name) {
+    if (!sfxEnabled) return;
+    switch (name) {
+      case "purr":
+        tone(523.25, 0.11, "triangle", 0.045, 0);
+        tone(659.25, 0.13, "triangle", 0.04, 0.07);
+        tone(783.99, 0.18, "sine", 0.04, 0.14);
+        break;
+      case "lamp":
+        tone(440, 0.09, "square", 0.022, 0);
+        tone(660, 0.14, "triangle", 0.04, 0.06);
+        break;
+      case "spark":
+        tone(880, 0.09, "sine", 0.03, 0);
+        tone(1174.66, 0.12, "sine", 0.025, 0.05);
+        break;
+      case "tick":
+        tone(587.33, 0.06, "triangle", 0.03, 0);
+        break;
+      case "cart":
+        tone(392, 0.08, "square", 0.022, 0);
+        tone(523.25, 0.12, "triangle", 0.04, 0.06);
+        break;
+      case "crack":
+        tone(220, 0.1, "sawtooth", 0.03, 0);
+        tone(330, 0.12, "triangle", 0.04, 0.08);
+        tone(523.25, 0.2, "triangle", 0.045, 0.16);
+        tone(659.25, 0.28, "sine", 0.04, 0.24);
+        break;
+      case "hop":
+        tone(349.23, 0.08, "triangle", 0.04, 0);
+        tone(523.25, 0.12, "triangle", 0.04, 0.05);
+        break;
+      case "badge":
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+          tone(n, 0.26, "triangle", 0.045, i * 0.09);
+        });
+        break;
+      case "chime":
+      default:
+        tone(659.25, 0.11, "triangle", 0.035, 0);
+        tone(880, 0.16, "sine", 0.035, 0.07);
+        break;
+    }
+  }
+
+  const sfxBtn = document.getElementById("sfx-toggle");
+  if (sfxBtn) {
+    sfxBtn.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      sfxBtn.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
+      sfxBtn.setAttribute("aria-pressed", String(sfxEnabled));
+      sfxBtn.classList.toggle("is-on", sfxEnabled);
+      if (sfxEnabled) {
+        ensureAudio();
+        playSfx("chime");
+        showToast("Soft 8-bit chimes enabled");
+      } else {
+        showToast("Sound muted");
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Explorer Curiosity Tracker (0/5 -> Honorary Spirit Scout!)
+     ------------------------------------------------------------------------ */
+  const TOTAL_CURIOSITIES = 5;
+  const found = new Set();
+  const countEl = document.getElementById("explorer-count");
+  let scoutShown = false;
+
+  const scoutModal = document.getElementById("scout-modal");
+  function openScoutModal() {
+    if (!scoutModal) return;
+    scoutModal.classList.add("is-open");
+    scoutModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+  }
+  function closeScoutModal() {
+    if (!scoutModal) return;
+    scoutModal.classList.remove("is-open");
+    scoutModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+  }
+  document.querySelectorAll("[data-close-scout-modal]").forEach((el) => {
+    el.addEventListener("click", closeScoutModal);
+  });
+
+  function unlockCuriosity(id) {
+    if (found.has(id)) return;
+    found.add(id);
+    const pip = document.querySelector(`[data-pip="${id}"]`);
+    if (pip) pip.classList.add("is-found");
+    if (countEl) countEl.textContent = `${found.size}/${TOTAL_CURIOSITIES} CURIOSITIES`;
+
+    if (found.size === TOTAL_CURIOSITIES && !scoutShown) {
+      scoutShown = true;
+      playSfx("badge");
+      showToast("5/5! Honorary Spirit Scout unlocked!");
+      window.setTimeout(openScoutModal, 550);
+    }
+  }
+
+  // Expose tiny safe bridge for pixel-art.js
+  window.CreepyCuteApp = { playSfx, unlockCuriosity };
+
+  /* ------------------------------------------------------------------------
+     Live Lighting Mood Switcher (twilight / bloodmoon / ghosthour)
+     ------------------------------------------------------------------------ */
+  const moodBtns = Array.from(document.querySelectorAll("[data-mood-btn]"));
+  const MOOD_NAMES = {
+    twilight: "Twilight Rose",
+    bloodmoon: "Blood Moon",
+    ghosthour: "Ghost Hour"
+  };
+
+  moodBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mood = btn.getAttribute("data-mood-btn");
+      if (!mood) return;
+      document.documentElement.setAttribute("data-mood", mood);
+      moodBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      document.dispatchEvent(new CustomEvent("creepycute:mood", { detail: { mood } }));
+      playSfx("lamp");
+      showToast(`Mood: ${MOOD_NAMES[mood] || mood}`);
+    });
+  });
 
   /* ------------------------------------------------------------------------
      Clipboard Helper
      ------------------------------------------------------------------------ */
-  async function copyText(text, successMessage) {
+  async function copyText(text, msg) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
@@ -52,9 +218,10 @@ const CONFIG = {
         document.execCommand("copy");
         temp.remove();
       }
-      showToast(successMessage);
+      playSfx("chime");
+      showToast(msg);
     } catch {
-      showToast("Copy unavailable — please select manually");
+      showToast("Copy unavailable — select email manually");
     }
   }
 
@@ -66,27 +233,26 @@ const CONFIG = {
   });
 
   /* ------------------------------------------------------------------------
-     Sticky Header & Active Nav Link Highlighting
+     Sticky Header, Active Nav & Current Room Label
      ------------------------------------------------------------------------ */
   const header = document.getElementById("site-header");
   const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
+  const roomSections = Array.from(document.querySelectorAll("[data-room-label]"));
+  const roomLabelEl = document.getElementById("explorer-room");
 
-  function updateHeaderState() {
-    if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 24);
+  function onScroll() {
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
   }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 
-  updateHeaderState();
-  window.addEventListener("scroll", updateHeaderState, { passive: true });
-
-  if ("IntersectionObserver" in window && sections.length) {
-    const navObserver = new IntersectionObserver(
+  if ("IntersectionObserver" in window && roomSections.length) {
+    const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            const label = entry.target.getAttribute("data-room-label");
+            if (roomLabelEl && label) roomLabelEl.textContent = label;
             const id = `#${entry.target.id}`;
             navLinks.forEach((link) => {
               link.classList.toggle("is-active", link.getAttribute("href") === id);
@@ -94,9 +260,9 @@ const CONFIG = {
           }
         });
       },
-      { rootMargin: "-42% 0px -48% 0px", threshold: 0 }
+      { rootMargin: "-40% 0px -48% 0px", threshold: 0 }
     );
-    sections.forEach((sec) => navObserver.observe(sec));
+    roomSections.forEach((sec) => obs.observe(sec));
   }
 
   /* ------------------------------------------------------------------------
@@ -115,23 +281,224 @@ const CONFIG = {
 
   if (menuToggle && mobileNav) {
     menuToggle.addEventListener("click", () => {
-      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-      setMobileMenu(!isOpen);
+      setMobileMenu(menuToggle.getAttribute("aria-expanded") !== "true");
     });
-
-    mobileNav.querySelectorAll("a, button[data-open-deck-modal]").forEach((el) => {
+    mobileNav.querySelectorAll("a, button").forEach((el) => {
       el.addEventListener("click", () => setMobileMenu(false));
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Room 03: Scope Cartridge Console (Studio Reach)
+     ------------------------------------------------------------------------ */
+  const CARTRIDGES = {
+    games: {
+      code: "LOADED // CARTRIDGE 01 OF 04",
+      horizon: "CORE REVENUE",
+      title: "Flagship PC & Console IP",
+      desc: "Disciplined, stylized original releases designed to age gracefully and command premium attention without competing on unsustainable photorealistic budgets. Full ownership stays inside the studio.",
+      bars: [
+        { label: "Capital Efficiency", val: 92 },
+        { label: "IP Retention", val: 100 },
+        { label: "Long-Tail Durability", val: 88 }
+      ],
+      note: "Benchmark comparables & unit economics available inside the investor deck."
+    },
+    merch: {
+      code: "LOADED // CARTRIDGE 02 OF 04",
+      horizon: "HIGH-MARGIN EXPANSION",
+      title: "Collectibles, Plush & Apparel",
+      desc: "Iconic creature silhouettes designed from day one to translate seamlessly into stitched plushies, vinyl figurines, enamel pins, and capsule apparel collaborations.",
+      bars: [
+        { label: "Silhouette Memorability", val: 96 },
+        { label: "Merch Translatability", val: 94 },
+        { label: "Licensing Flexibility", val: 85 }
+      ],
+      note: "Physical touchpoints deepen fandom while adding non-dilutive brand revenue."
+    },
+    audio: {
+      code: "LOADED // CARTRIDGE 03 OF 04",
+      horizon: "WORLD EXTENSION",
+      title: "Soundtracks, Artbooks & Lore",
+      desc: "Handcrafted dark-whimsical aesthetics naturally support collector vinyl pressings, hardcover illustration books, seasonal zines, and narrative companions across mediums.",
+      bars: [
+        { label: "Collector Appeal", val: 90 },
+        { label: "Cross-Media Readiness", val: 93 },
+        { label: "Brand Prestige", val: 95 }
+      ],
+      note: "Every universe is architected to outlive a single release window."
+    },
+    community: {
+      code: "LOADED // CARTRIDGE 04 OF 04",
+      horizon: "DISCOVERY ENGINE",
+      title: "Organic Creator & Fan Momentum",
+      desc: "Visual contrast—cute juxtaposed with uncanny—earns organic shares, fan art, and creator curiosity, dramatically reducing dependence on costly paid acquisition.",
+      bars: [
+        { label: "Scroll-Stop Contrast", val: 97 },
+        { label: "Fan-Art Potential", val: 95 },
+        { label: "Crossover Audience", val: 91 }
+      ],
+      note: "Bridges cozy-community loyalty with atmospheric gothic intrigue."
+    }
+  };
+
+  const cartBtns = Array.from(document.querySelectorAll("[data-cartridge]"));
+  cartBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-cartridge");
+      const data = CARTRIDGES[key];
+      if (!data) return;
+
+      cartBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+
+      document.getElementById("scope-code").textContent = data.code;
+      document.getElementById("scope-horizon").textContent = data.horizon;
+      document.getElementById("scope-title").textContent = data.title;
+      document.getElementById("scope-desc").textContent = data.desc;
+      document.getElementById("scope-note").textContent = data.note;
+
+      data.bars.forEach((b, i) => {
+        const idx = i + 1;
+        document.getElementById(`bar-label-${idx}`).textContent = b.label;
+        document.getElementById(`bar-val-${idx}`).textContent = `${b.val}%`;
+        document.getElementById(`bar-fill-${idx}`).style.width = `${b.val}%`;
+      });
+
+      playSfx("cart");
+      unlockCuriosity("scope");
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     Room 04: Wax-Sealed Vault (Confidential Slate)
+     ------------------------------------------------------------------------ */
+  const vaultCover = document.getElementById("vault-cover");
+  const vaultDossier = document.getElementById("vault-dossier");
+  const breakSealBtn = document.getElementById("break-seal-btn");
+  const breakSealCta = document.getElementById("break-seal-cta");
+  const resealBtn = document.getElementById("reseal-btn");
+
+  function openVault() {
+    if (!vaultCover || !vaultDossier) return;
+    playSfx("crack");
+    unlockCuriosity("vault");
+    if (breakSealBtn) breakSealBtn.classList.add("is-cracking");
+    window.setTimeout(() => {
+      vaultCover.hidden = true;
+      vaultDossier.hidden = false;
+      if (breakSealBtn) breakSealBtn.classList.remove("is-cracking");
+    }, prefersReducedMotion ? 0 : 320);
+  }
+
+  if (breakSealBtn) breakSealBtn.addEventListener("click", openVault);
+  if (breakSealCta) breakSealCta.addEventListener("click", openVault);
+  if (resealBtn) {
+    resealBtn.addEventListener("click", () => {
+      vaultDossier.hidden = true;
+      vaultCover.hidden = false;
+      playSfx("tick");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Room 05: Interactive Pixel Overworld Roadmap
+     ------------------------------------------------------------------------ */
+  const PHASES = [
+    {
+      status: "PHASE 01 // ACTIVE NOW",
+      title: "Foundation & Capitalization",
+      desc: "Establishing core studio infrastructure, locking the creative bible, and welcoming aligned early-stage investors who share our long-term IP conviction.",
+      bullets: ["Studio governance setup", "Original IP bible lock", "Seed financing round"]
+    },
+    {
+      status: "PHASE 02 // UPCOMING",
+      title: "Proof of Craft & Validation",
+      desc: "Locking our stylized art and production pipelines while demonstrating schedule predictability through private milestone reviews with partners.",
+      bullets: ["Pipeline & art target lock", "Internal quality gates", "Private partner briefings"]
+    },
+    {
+      status: "PHASE 03 // PLANNED",
+      title: "Brand Reveal & Community",
+      desc: "Introducing CreepyCute to global audiences through cohesive visual storytelling, storefront presence, and strategic co-publishing evaluation.",
+      bullets: ["Public studio debut", "Audience & wishlist engine", "Co-publishing optionality"]
+    },
+    {
+      status: "PHASE 04 // PLANNED",
+      title: "Full Production & Franchise",
+      desc: "Scaling disciplined production toward multi-platform global launch, followed by measured collectibles, audio, print, and sequel expansion.",
+      bullets: ["Full production & QA", "Global launch campaign", "Transmedia IP extensions"]
+    }
+  ];
+
+  const mapNodes = Array.from(document.querySelectorAll("[data-phase]"));
+  const catRunner = document.getElementById("map-cat-runner");
+  let activePhase = 0;
+
+  function setPhase(index, fromUser = true) {
+    activePhase = (index + PHASES.length) % PHASES.length;
+    const p = PHASES[activePhase];
+    mapNodes.forEach((node, i) => {
+      const isAct = i === activePhase;
+      node.classList.toggle("is-active", isAct);
+      node.setAttribute("aria-selected", String(isAct));
+    });
+    if (catRunner) {
+      const positions = ["12.5%", "37.5%", "62.5%", "87.5%"];
+      catRunner.style.left = positions[activePhase];
+    }
+    document.getElementById("road-status").textContent = p.status;
+    document.getElementById("road-title").textContent = p.title;
+    document.getElementById("road-desc").textContent = p.desc;
+    const bulletsEl = document.getElementById("road-bullets");
+    if (bulletsEl) {
+      bulletsEl.innerHTML = p.bullets.map((b) => `<li>${b}</li>`).join("");
+    }
+    if (fromUser) {
+      playSfx("hop");
+      unlockCuriosity("roadmap");
+    }
+  }
+
+  mapNodes.forEach((node) => {
+    node.addEventListener("click", () => {
+      setPhase(Number(node.getAttribute("data-phase")), true);
+    });
+  });
+
+  const roadPrev = document.getElementById("road-prev");
+  const roadNext = document.getElementById("road-next");
+  if (roadPrev) roadPrev.addEventListener("click", () => setPhase(activePhase - 1, true));
+  if (roadNext) roadNext.addEventListener("click", () => setPhase(activePhase + 1, true));
+
+  /* ------------------------------------------------------------------------
+     Subtle Collectible Tilt on Founder Cards
+     ------------------------------------------------------------------------ */
+  if (!prefersReducedMotion) {
+    document.querySelectorAll(".founder-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const dx = (e.clientX - r.left) / r.width - 0.5;
+        const dy = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(600px) rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg) translateY(-4px)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
     });
   }
 
   /* ------------------------------------------------------------------------
      Scroll Reveal Observer
      ------------------------------------------------------------------------ */
-  const revealEls = document.querySelectorAll("[data-reveal]");
+  const reveals = document.querySelectorAll("[data-reveal]");
   if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
+    reveals.forEach((el) => el.classList.add("is-visible"));
   } else {
-    const revealObserver = new IntersectionObserver(
+    const revObs = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -140,122 +507,70 @@ const CONFIG = {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.12 }
     );
-    revealEls.forEach((el) => revealObserver.observe(el));
+    reveals.forEach((el) => revObs.observe(el));
   }
 
   /* ------------------------------------------------------------------------
-     Accessible "Request Pitch Deck" Modal
+     Pitch Deck Request Modal
      ------------------------------------------------------------------------ */
-  const modal = document.getElementById("deck-modal");
-  const modalDialog = modal ? modal.querySelector(".modal__dialog") : null;
-  let lastFocusedTrigger = null;
+  const deckModal = document.getElementById("deck-modal");
+  let lastTrigger = null;
 
-  function openModal(triggerEl) {
-    if (!modal) return;
-    lastFocusedTrigger = triggerEl || document.activeElement;
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
+  function openDeckModal(trigger) {
+    if (!deckModal) return;
+    lastTrigger = trigger || document.activeElement;
+    deckModal.classList.add("is-open");
+    deckModal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
-
+    playSfx("chime");
     window.setTimeout(() => {
-      const firstInput = modal.querySelector("input:not([hidden])");
-      if (firstInput) firstInput.focus();
-      else if (modalDialog) modalDialog.focus();
+      const inp = deckModal.querySelector("input");
+      if (inp) inp.focus();
     }, 60);
   }
 
-  function closeModal() {
-    if (!modal || !modal.classList.contains("is-open")) return;
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
+  function closeDeckModal() {
+    if (!deckModal) return;
+    deckModal.classList.remove("is-open");
+    deckModal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
-
-    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
-      lastFocusedTrigger.focus();
-    }
+    if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
   }
 
-  document.querySelectorAll("[data-open-deck-modal]").forEach((trigger) => {
-    trigger.addEventListener("click", (event) => {
-      event.preventDefault();
-      openModal(trigger);
+  document.querySelectorAll("[data-open-deck-modal]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openDeckModal(btn);
     });
   });
 
-  document.querySelectorAll("[data-close-deck-modal]").forEach((closer) => {
-    closer.addEventListener("click", closeModal);
+  document.querySelectorAll("[data-close-deck-modal]").forEach((btn) => {
+    btn.addEventListener("click", closeDeckModal);
   });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      if (modal && modal.classList.contains("is-open")) {
-        closeModal();
-      } else if (mobileNav && mobileNav.classList.contains("is-open")) {
-        setMobileMenu(false);
-      }
-    }
+  const scoutOpenDeck = document.getElementById("scout-open-deck");
+  if (scoutOpenDeck) {
+    scoutOpenDeck.addEventListener("click", () => {
+      closeScoutModal();
+      openDeckModal(scoutOpenDeck);
+    });
+  }
 
-    // Focus trap while modal is open
-    if (event.key === "Tab" && modal && modal.classList.contains("is-open")) {
-      const focusable = Array.from(
-        modal.querySelectorAll(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )
-      ).filter((el) => el.offsetParent !== null);
-
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (deckModal && deckModal.classList.contains("is-open")) closeDeckModal();
+      else if (scoutModal && scoutModal.classList.contains("is-open")) closeScoutModal();
+      else if (mobileNav && mobileNav.classList.contains("is-open")) setMobileMenu(false);
     }
   });
 
   /* ------------------------------------------------------------------------
-     Investor Inquiry & Deck Request Form Handling
+     Investor Inquiry & Deck Form Handling
      ------------------------------------------------------------------------ */
-  function isValidEmail(value) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
-  }
-
-  function clearFieldError(input) {
-    const field = input.closest(".field");
-    if (!field) return;
-    field.classList.remove("has-error");
-    const err = field.querySelector(".field-error");
-    if (err) err.textContent = "";
-  }
-
-  function setFieldError(input, message) {
-    const field = input.closest(".field");
-    if (!field) return;
-    field.classList.add("has-error");
-    const err = field.querySelector(".field-error");
-    if (err) err.textContent = message;
-  }
-
-  function buildInquirySummary(data) {
-    const lines = [
-      `Hello CreepyCute Team,`,
-      ``,
-      `I would like to request access to the investor pitch deck and schedule an introductory briefing.`,
-      ``,
-      `Name: ${data.name}`,
-      data.firm ? `Firm / Fund: ${data.firm}` : null,
-      `Email: ${data.email}`,
-      `Organization Type: ${data.role}`,
-      data.message ? `Message: ${data.message}` : null
-    ].filter((line) => line !== null);
-
-    return lines.join("\n");
+  function isValidEmail(val) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim());
   }
 
   function escapeHtml(str) {
@@ -264,45 +579,65 @@ const CONFIG = {
     return div.innerHTML;
   }
 
-  function renderConfirmation(container, form, data, mode) {
+  function clearErr(input) {
+    const field = input.closest(".field");
+    if (!field) return;
+    field.classList.remove("has-error");
+    const err = field.querySelector(".field-error");
+    if (err) err.textContent = "";
+  }
+
+  function setErr(input, msg) {
+    const field = input.closest(".field");
+    if (!field) return;
+    field.classList.add("has-error");
+    const err = field.querySelector(".field-error");
+    if (err) err.textContent = msg;
+  }
+
+  function renderConfirm(container, form, data, mode) {
     const subject = encodeURIComponent(
       `[Investor Inquiry] ${data.name}${data.firm ? ` — ${data.firm}` : ""}`
     );
-    const summaryText = buildInquirySummary(data);
-    const mailtoHref = `mailto:${CONFIG.studioEmail}?subject=${subject}&body=${encodeURIComponent(summaryText)}`;
+    const bodyText = [
+      "Hello CreepyCute Team,",
+      "",
+      "I explored the interactive CreepyCute studio dossier and would like to request the investor pitch deck.",
+      "",
+      `Name: ${data.name}`,
+      data.firm ? `Firm / Fund: ${data.firm}` : null,
+      `Email: ${data.email}`,
+      `Organization Type: ${data.role}`,
+      data.message ? `Message: ${data.message}` : null
+    ].filter((l) => l !== null).join("\n");
 
-    if (mode === "sent") {
-      container.innerHTML = `
-        <div class="form-confirmation__badge">&#9679; Request Received</div>
-        <h4>Thank you, ${escapeHtml(data.name)}.</h4>
-        <p>
-          Your request for the ${escapeHtml(CONFIG.studioName)} pitch deck has been sent to our founding team. We typically follow up at <strong>${escapeHtml(data.email)}</strong> within one business day.
-        </p>
-        <div class="confirmation-actions">
-          <a href="${mailtoHref}" class="btn btn--secondary btn--sm">Open Email Copy</a>
-        </div>
-        <button type="button" class="confirmation-reset">Send another inquiry</button>
-      `;
-    } else {
-      container.innerHTML = `
-        <div class="form-confirmation__badge">&#9679; Ready to Send</div>
-        <h4>Inquiry prepared for ${escapeHtml(data.name)}.</h4>
-        <p>
-          Click below to send this pre-filled request directly from your email client to <strong>${escapeHtml(CONFIG.studioEmail)}</strong>, or copy the formatted message.
-        </p>
-        <div class="confirmation-actions">
-          <a href="${mailtoHref}" class="btn btn--primary btn--sm">Open in Email Client</a>
-          <button type="button" class="btn btn--secondary btn--sm" data-copy-summary>Copy Inquiry Text</button>
-        </div>
-        <button type="button" class="confirmation-reset">Edit details</button>
-      `;
+    const mailto = `mailto:${CONFIG.studioEmail}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
 
-      const copyBtn = container.querySelector("[data-copy-summary]");
-      if (copyBtn) {
-        copyBtn.addEventListener("click", () => {
-          copyText(summaryText, "Inquiry text copied to clipboard");
-        });
-      }
+    container.innerHTML =
+      mode === "sent"
+        ? `
+          <div class="form-confirmation__badge">&#9679; REQUEST RECEIVED</div>
+          <h4>Thank you, ${escapeHtml(data.name)}.</h4>
+          <p>Your deck request has been sent. We typically reply to <strong>${escapeHtml(data.email)}</strong> within one business day.</p>
+          <div class="confirmation-actions">
+            <a href="${mailto}" class="px-btn px-btn--secondary px-btn--sm">Open Email Copy</a>
+          </div>
+          <button type="button" class="confirmation-reset">Send another inquiry</button>
+        `
+        : `
+          <div class="form-confirmation__badge">&#9679; READY TO SEND</div>
+          <h4>Post prepared for ${escapeHtml(data.name)}.</h4>
+          <p>Open your email client below to deliver this directly to <strong>${escapeHtml(CONFIG.studioEmail)}</strong>, or copy the message text.</p>
+          <div class="confirmation-actions">
+            <a href="${mailto}" class="px-btn px-btn--primary px-btn--sm">Open Email Client</a>
+            <button type="button" class="px-btn px-btn--secondary px-btn--sm" data-copy-summary>Copy Message</button>
+          </div>
+          <button type="button" class="confirmation-reset">Edit details</button>
+        `;
+
+    const copyBtn = container.querySelector("[data-copy-summary]");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => copyText(bodyText, "Inquiry text copied!"));
     }
 
     const resetBtn = container.querySelector(".confirmation-reset");
@@ -320,190 +655,70 @@ const CONFIG = {
   }
 
   document.querySelectorAll("[data-inquiry-form]").forEach((form) => {
-    const confirmationEl =
+    const confirmEl =
       form.id === "modal-deck-form"
         ? document.getElementById("modal-deck-confirmation")
         : document.getElementById("investor-form-confirmation");
 
-    form.querySelectorAll("input, select, textarea").forEach((control) => {
-      control.addEventListener("input", () => clearFieldError(control));
-      control.addEventListener("change", () => clearFieldError(control));
+    form.querySelectorAll("input, select, textarea").forEach((c) => {
+      c.addEventListener("input", () => clearErr(c));
+      c.addEventListener("change", () => clearErr(c));
     });
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-
-      const nameInput = form.querySelector("[name='name']");
-      const firmInput = form.querySelector("[name='firm']");
-      const emailInput = form.querySelector("[name='email']");
-      const roleInput = form.querySelector("[name='role']");
-      const messageInput = form.querySelector("[name='message']");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameIn = form.querySelector("[name='name']");
+      const firmIn = form.querySelector("[name='firm']");
+      const emailIn = form.querySelector("[name='email']");
+      const roleIn = form.querySelector("[name='role']");
+      const msgIn = form.querySelector("[name='message']");
       const submitBtn = form.querySelector("button[type='submit']");
 
-      let isValid = true;
-
-      if (!nameInput.value.trim()) {
-        setFieldError(nameInput, "Please enter your name.");
-        isValid = false;
+      let ok = true;
+      if (!nameIn.value.trim()) { setErr(nameIn, "Please enter your name."); ok = false; }
+      if (!emailIn.value.trim()) { setErr(emailIn, "Please enter your email."); ok = false; }
+      else if (!isValidEmail(emailIn.value)) { setErr(emailIn, "Invalid email address."); ok = false; }
+      if (!roleIn.value) { setErr(roleIn, "Select an organization type."); ok = false; }
+      if (msgIn && msgIn.hasAttribute("required") && !msgIn.value.trim()) {
+        setErr(msgIn, "Please include a short note.");
+        ok = false;
       }
-
-      if (!emailInput.value.trim()) {
-        setFieldError(emailInput, "Please enter your email address.");
-        isValid = false;
-      } else if (!isValidEmail(emailInput.value)) {
-        setFieldError(emailInput, "Please enter a valid email address.");
-        isValid = false;
-      }
-
-      if (!roleInput.value) {
-        setFieldError(roleInput, "Please select your organization type.");
-        isValid = false;
-      }
-
-      if (messageInput && messageInput.hasAttribute("required") && !messageInput.value.trim()) {
-        setFieldError(messageInput, "Please include a short message.");
-        isValid = false;
-      }
-
-      if (!isValid) {
-        const firstInvalid = form.querySelector(".has-error input, .has-error select, .has-error textarea");
-        if (firstInvalid) firstInvalid.focus();
-        return;
-      }
+      if (!ok) return;
 
       const data = {
-        name: nameInput.value.trim(),
-        firm: firmInput ? firmInput.value.trim() : "",
-        email: emailInput.value.trim(),
-        role: roleInput.value,
-        message: messageInput ? messageInput.value.trim() : ""
+        name: nameIn.value.trim(),
+        firm: firmIn ? firmIn.value.trim() : "",
+        email: emailIn.value.trim(),
+        role: roleIn.value,
+        message: msgIn ? msgIn.value.trim() : ""
       };
 
-      // If Formspree endpoint is configured, attempt real POST submission
       if (CONFIG.formspreeEndpoint) {
-        const originalLabel = submitBtn ? submitBtn.innerHTML : "";
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = "Sending...";
-        }
-
+        const prev = submitBtn ? submitBtn.textContent : "";
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending..."; }
         try {
-          const response = await fetch(CONFIG.formspreeEndpoint, {
+          const res = await fetch(CONFIG.formspreeEndpoint, {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify({
-              ...data,
-              _subject: `[CreepyCute Investor Inquiry] ${data.name}`
-            })
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ ...data, _subject: `[CreepyCute Investor] ${data.name}` })
           });
-
-          if (!response.ok) throw new Error("Form endpoint returned non-OK status");
-          showToast("Deck request sent successfully");
-          if (confirmationEl) renderConfirmation(confirmationEl, form, data, "sent");
+          if (!res.ok) throw new Error("Endpoint error");
+          playSfx("badge");
+          showToast("Deck request sent!");
+          if (confirmEl) renderConfirm(confirmEl, form, data, "sent");
         } catch {
-          showToast("Fallback ready — open email client to send");
-          if (confirmationEl) renderConfirmation(confirmationEl, form, data, "fallback");
+          playSfx("chime");
+          showToast("Email client fallback ready");
+          if (confirmEl) renderConfirm(confirmEl, form, data, "fallback");
         } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalLabel;
-          }
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prev; }
         }
         return;
       }
 
-      // Default zero-backend mode: polished confirmation with mailto + copy summary
+      playSfx("chime");
       showToast("Investor inquiry ready to send");
-      if (confirmationEl) renderConfirmation(confirmationEl, form, data, "fallback");
+      if (confirmEl) renderConfirm(confirmEl, form, data, "fallback");
     });
   });
-
-  /* ------------------------------------------------------------------------
-     Subtle Ambient Twilight Motes on Hero Canvas
-     ------------------------------------------------------------------------ */
-  const canvas = document.getElementById("hero-motes");
-  if (canvas && !prefersReducedMotion) {
-    const ctx = canvas.getContext("2d");
-    let width = 0;
-    let height = 0;
-    let rafId = null;
-
-    const palette = [
-      "rgba(249, 223, 184, 0.55)",
-      "rgba(244, 167, 195, 0.5)",
-      "rgba(247, 241, 235, 0.35)"
-    ];
-
-    const motes = [];
-    const MOTE_COUNT = 26;
-
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function createMote() {
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: 0.9 + Math.random() * 2.1,
-        vx: (Math.random() - 0.5) * 0.16,
-        vy: -0.08 - Math.random() * 0.18,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.008 + Math.random() * 0.012,
-        color: palette[Math.floor(Math.random() * palette.length)]
-      };
-    }
-
-    resizeCanvas();
-    for (let i = 0; i < MOTE_COUNT; i += 1) {
-      motes.push(createMote());
-    }
-
-    window.addEventListener("resize", resizeCanvas, { passive: true });
-
-    function drawFrame() {
-      ctx.clearRect(0, 0, width, height);
-      for (const m of motes) {
-        m.x += m.vx + Math.sin(m.phase) * 0.1;
-        m.y += m.vy;
-        m.phase += m.speed;
-
-        if (m.y < -10) {
-          m.y = height + 10;
-          m.x = Math.random() * width;
-        }
-        if (m.x < -10) m.x = width + 10;
-        if (m.x > width + 10) m.x = -10;
-
-        const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(m.phase));
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = m.color;
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, m.radius, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-      rafId = window.requestAnimationFrame(drawFrame);
-    }
-
-    drawFrame();
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden && rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = null;
-      } else if (!document.hidden && !rafId) {
-        drawFrame();
-      }
-    });
-  }
 })();

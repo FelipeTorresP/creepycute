@@ -1,31 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CreepyCute emblem">
-  <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="42%" r="58%">
-      <stop offset="0%" stop-color="#261B33"/>
-      <stop offset="100%" stop-color="#0B090E"/>
-    </radialGradient>
-    <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F9DFB8"/>
-      <stop offset="55%" stop-color="#F4A7C3"/>
-      <stop offset="100%" stop-color="#D95B7A"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#bgGlow)"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="rgba(244,167,195,0.28)" stroke-width="1.5"/>
-  <!-- Soft crescent halo -->
-  <path d="M44 12.5a11.5 11.5 0 1 1-14.2 17.5 9.2 9.2 0 1 0 14.2-17.5Z" fill="url(#roseGrad)" opacity="0.28"/>
-  <!-- Minimalist ghost-cat silhouette -->
-  <path d="M18 46.5V30.5c0-4.2 1.2-7.8 3.2-10.4L19.4 13.8a1.4 1.4 0 0 1 2.2-1.5l6.2 4.3a15.8 15.8 0 0 1 8.4 0l6.2-4.3a1.4 1.4 0 0 1 2.2 1.5l-1.8 6.3c2 2.6 3.2 6.2 3.2 10.4v16c0 1.4-1.6 2.1-2.6 1.2l-3.2-2.7a2 2 0 0 0-2.6 0l-3.3 2.8a2 2 0 0 1-2.6 0l-3.3-2.8a2 2 0 0 0-2.6 0l-3.2 2.7c-1 .9-2.6.2-2.6-1.2Z" fill="#F7F1EB"/>
-  <!-- Inner ear accents -->
-  <path d="M22.2 17.4 25.3 19.6l-2.4 2.2Z" fill="#F4A7C3" opacity="0.85"/>
-  <path d="M41.8 17.4 38.7 19.6l2.4 2.2Z" fill="#F4A7C3" opacity="0.85"/>
-  <!-- Button eyes (signature CreepyCute charm) -->
-  <circle cx="25.5" cy="31.5" r="3.6" fill="#0B090E"/>
-  <path d="M24.2 30.2 26.8 32.8M26.8 30.2 24.2 32.8" stroke="#F4A7C3" stroke-width="1.2" stroke-linecap="round"/>
-  <circle cx="38.5" cy="31.5" r="3.6" fill="#0B090E"/>
-  <circle cx="39.6" cy="30.2" r="1.1" fill="#F9DFB8"/>
-  <!-- Tiny stitched mouth and blush -->
-  <ellipse cx="21.5" cy="36.2" rx="2.4" ry="1.3" fill="#F4A7C3" opacity="0.55"/>
-  <ellipse cx="42.5" cy="36.2" rx="2.4" ry="1.3" fill="#F4A7C3" opacity="0.55"/>
-  <path d="M29.4 36.8q1.3 1.4 2.6 0 1.3 1.4 2.6 0" fill="none" stroke="#191423" stroke-width="1.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" role="img" aria-label="CreepyCute pixel emblem">
+  <!-- Background -->
+  <rect width="16" height="16" fill="#0E0A16"/>
+  <rect x="1" y="0" width="14" height="16" fill="#191226"/>
+  <rect x="0" y="1" width="16" height="14" fill="#191226"/>
+  <rect x="1" y="1" width="14" height="14" fill="#0E0A16"/>
+  <!-- Corner pixel border highlights -->
+  <rect x="2" y="1" width="12" height="1" fill="#F7A8C8" opacity="0.45"/>
+  <rect x="1" y="2" width="1" height="12" fill="#F7A8C8" opacity="0.28"/>
+  <rect x="14" y="2" width="1" height="12" fill="#F7A8C8" opacity="0.28"/>
+  <!-- Tiny moon glint -->
+  <rect x="12" y="2" width="1" height="2" fill="#FFE2A8"/>
+  <rect x="13" y="3" width="1" height="1" fill="#FFE2A8"/>
+  <!-- Pixel spirit-cat ears -->
+  <rect x="3" y="3" width="2" height="2" fill="#FFF7F0"/>
+  <rect x="4" y="4" width="1" height="1" fill="#F7A8C8"/>
+  <rect x="11" y="3" width="2" height="2" fill="#FFF7F0"/>
+  <rect x="11" y="4" width="1" height="1" fill="#F7A8C8"/>
+  <!-- Spirit-cat head & ghost skirt -->
+  <rect x="3" y="5" width="10" height="7" fill="#FFF7F0"/>
+  <rect x="2" y="6" width="12" height="5" fill="#FFF7F0"/>
+  <rect x="4" y="4" width="8" height="1" fill="#FFF7F0"/>
+  <!-- Subtle lavender pixel shadow -->
+  <rect x="12" y="6" width="1" height="5" fill="#DEC4D6"/>
+  <rect x="11" y="11" width="2" height="1" fill="#DEC4D6"/>
+  <!-- Scalloped ghost hem -->
+  <rect x="3" y="12" width="2" height="1" fill="#FFF7F0"/>
+  <rect x="7" y="12" width="2" height="1" fill="#FFF7F0"/>
+  <rect x="11" y="12" width="2" height="1" fill="#DEC4D6"/>
+  <!-- Left stitched button eye -->
+  <rect x="4" y="7" width="3" height="3" fill="#0E0A16"/>
+  <rect x="4" y="7" width="1" height="1" fill="#F7A8C8"/>
+  <rect x="6" y="7" width="1" height="1" fill="#F7A8C8"/>
+  <rect x="5" y="8" width="1" height="1" fill="#F7A8C8"/>
+  <rect x="4" y="9" width="1" height="1" fill="#F7A8C8"/>
+  <rect x="6" y="9" width="1" height="1" fill="#F7A8C8"/>
+  <!-- Right glossy moon eye -->
+  <rect x="9" y="7" width="3" height="3" fill="#0E0A16"/>
+  <rect x="10" y="7" width="1" height="1" fill="#FFE2A8"/>
+  <rect x="9" y="9" width="1" height="1" fill="#F7A8C8"/>
+  <!-- Blush cheeks & tiny smile -->
+  <rect x="3" y="10" width="1" height="1" fill="#F7A8C8"/>
+  <rect x="12" y="10" width="1" height="1" fill="#F7A8C8"/>
+  <rect x="7" y="10" width="2" height="1" fill="#2A1D38"/>
 </svg>
