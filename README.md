@@ -1,6 +1,6 @@
 # CreepyCute Studio
 
-Interactive 16-bit pixel-art investor experience for **CreepyCute**, a two-person, AI-native independent game studio founded by Colombian creators **Jessica Bedoya Velasque** (Art Director) and **Felipe Torres** (Lead Programmer, Game Design & Producer), operating from Spain for global PC and console audiences.
+Interactive 16-bit pixel-art investor experience for **CreepyCute**, a two-person, AI-native independent game studio founded by Colombian creators **Jessica Bedoya Velásquez** (Art Director) and **Felipe Torres** (Lead Programmer, Game Design & Producer), operating from Spain for global PC and console audiences.
 
 ## Live Site
 
@@ -13,7 +13,7 @@ Interactive 16-bit pixel-art investor experience for **CreepyCute**, a two-perso
 3. **Scope Console** — Clickable pixel cartridges (*Shots on Goal*, *Human + AI Stack*, *Accessible Pricing*, *Flexible Deals*).
 4. **Wax-Sealed Vault** — Interactive wax seal opening the confidential public summary of our active slate (*Liturgies of the Abyss* in Unity and *El Despertar del Abismo* in UE5 C++).
 5. **Overworld Roadmap** — 4-phase pixel trail navigated by a hopping spirit-cat scout.
-6. **Founding Party** — Collectible pixel cards for Jessica Bedoya Velasque and Felipe Torres.
+6. **Founding Party** — Collectible pixel cards for Jessica Bedoya Velásquez and Felipe Torres.
 7. **Investor Post** — Pitch deck modal, copy-to-clipboard email, and inquiry forms for Pre-Seed, accelerators, publishers, or dedicated In-House AI Game Studio Pod partnerships.
 
 ## Files
