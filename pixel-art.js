@@ -145,7 +145,7 @@
     "Mrrp! Human art direction + AI-accelerated craft!",
     "Colombian duo building global worlds from Spain.",
     "Native UE5 C++ & Unity under one cozy roof!",
-    "Open to Pre-Seed partners & In-House Studio Pods.",
+    "We're raising Pre-Seed to take our studio full-time!",
     "Psst... break the Wax Seal in Room 04 to view our slate!"
   ];
   let catFactIndex = 0;

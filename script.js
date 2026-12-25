@@ -331,11 +331,11 @@ const CONFIG = {
     community: {
       code: "LOADED // CARTRIDGE 04 OF 04",
       horizon: "DEAL FLEXIBILITY",
-      title: "Independent or In-House Pod",
-      desc: "We partner flexibly with Gaming & AI VCs, accelerators, public programs in Spain, or major platforms and publishers seeking a turnkey two-person AI-native game pod operating from Europe.",
+      title: "Seeking Pre-Seed or In-House Pod",
+      desc: "We are actively raising Pre-Seed capital from Gaming & AI VCs, angels, accelerators, and Spanish public innovation programs—and we are equally open to joining a major tech platform or publisher as a dedicated two-person In-House AI Game Studio Pod.",
       bars: [
-        { label: "Independent Studio", tag: "PRE-SEED READY", val: 95 },
-        { label: "Strategic Integration", tag: "IN-HOUSE POD", val: 92 },
+        { label: "Pre-Seed Raise", tag: "SEEKING BACKERS", val: 95 },
+        { label: "In-House Game Pod", tag: "OPEN TO JOIN", val: 92 },
         { label: "Regional Advantage", tag: "SPAIN -> GLOBAL", val: 94 }
       ],
       note: "Let's align on the partnership model that best fits your thesis."
