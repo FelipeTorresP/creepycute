@@ -1,18 +1,20 @@
 /**
- * CreepyCute Studio — Interactive Investor Experience Controller
- * - Optional Web Audio API soft 8-bit music-box chimes (muted by default)
+ * CreepyCute Studio — Interactive Pre-Seed Dossier Controller
+ * - Optional Web Audio API soft 8-bit chimes (muted by default)
  * - Live Mood Switcher (twilight / bloodmoon / ghosthour)
- * - Studio Explorer Curiosity Tracker (0/5 -> Honorary Spirit Scout badge)
- * - Scope Cartridge Console (4 transmedia horizons)
- * - Wax-Sealed Vault interaction
- * - Overworld Roadmap hopping owl scout
- * - Investor Inquiry Forms + Pitch Deck Modal (zero backend required)
+ * - Explorer Curiosity Tracker (0/5 -> Honorary Owl Scout badge)
+ * - Room 02: Legacy vs. CreepyCute Model Simulator
+ * - Room 03: 3-Layer Production Engine + Run Pipeline animation
+ * - Room 04: Dual-World Art Switcher + Wax-Sealed Vault
+ * - Room 05: Post-Funding Overworld Roadmap with hopping owl
+ * - Room 06: Path A / Path B pre-filled inquiry triggers
+ * - Room 07: Async-First Investor Contact & Pitch Deck Modal
  */
 
 const CONFIG = {
   studioName: "CreepyCute Studio",
   studioEmail: "founders@creepycute.games",
-  // Optional: paste a Formspree URL like "https://formspree.io/f/xxxxxxxx"
+  // Optional: paste a Formspree endpoint URL like "https://formspree.io/f/xxxxxxxx"
   formspreeEndpoint: ""
 };
 
@@ -110,7 +112,6 @@ const CONFIG = {
           tone(n, 0.26, "triangle", 0.045, i * 0.09);
         });
         break;
-      case "chime":
       default:
         tone(659.25, 0.11, "triangle", 0.035, 0);
         tone(880, 0.16, "sine", 0.035, 0.07);
@@ -136,7 +137,7 @@ const CONFIG = {
   }
 
   /* ------------------------------------------------------------------------
-     Explorer Curiosity Tracker (0/5 -> Honorary Spirit Scout!)
+     Explorer Curiosity Tracker (0/5 -> Honorary Owl Scout!)
      ------------------------------------------------------------------------ */
   const TOTAL_CURIOSITIES = 5;
   const found = new Set();
@@ -170,15 +171,14 @@ const CONFIG = {
     if (found.size === TOTAL_CURIOSITIES && !scoutShown) {
       scoutShown = true;
       playSfx("badge");
-      showToast("5/5! Honorary Spirit Scout unlocked!");
+      showToast("5/5! Honorary Owl Scout unlocked!");
       window.setTimeout(openScoutModal, 550);
     }
   }
 
-  // Expose tiny safe bridge for pixel-art.js
   window.CreepyCuteApp = { playSfx, unlockCuriosity };
 
-  // Wire Hero Diorama quick-trigger pills (desktop & mobile)
+  // Hero Diorama Quick-Trigger Pills
   document.querySelectorAll("[data-diorama-trigger]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const api = window.CreepyCuteDiorama;
@@ -191,7 +191,7 @@ const CONFIG = {
   });
 
   /* ------------------------------------------------------------------------
-     Live Lighting Mood Switcher (twilight / bloodmoon / ghosthour)
+     Live Lighting Mood Switcher
      ------------------------------------------------------------------------ */
   const moodBtns = Array.from(document.querySelectorAll("[data-mood-btn]"));
   const MOOD_NAMES = {
@@ -233,7 +233,7 @@ const CONFIG = {
       playSfx("chime");
       showToast(msg);
     } catch {
-      showToast("Copy unavailable — select email manually");
+      showToast("Copy unavailable — please select email manually");
     }
   }
 
@@ -290,7 +290,6 @@ const CONFIG = {
     mobileNav.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
   }
-
   if (menuToggle && mobileNav) {
     menuToggle.addEventListener("click", () => {
       setMobileMenu(menuToggle.getAttribute("aria-expanded") !== "true");
@@ -301,93 +300,207 @@ const CONFIG = {
   }
 
   /* ------------------------------------------------------------------------
-     Room 03: Scope Cartridge Console (Studio Reach)
+     Room 02: Studio Economics Simulator (Legacy vs. CreepyCute)
      ------------------------------------------------------------------------ */
-  const CARTRIDGES = {
-    games: {
-      code: "LOADED // CARTRIDGE 01 OF 04",
-      horizon: "PORTFOLIO STRATEGY",
-      title: "Dual-Cadence Portfolio",
-      desc: "Rather than risking everything on one multi-year bet, CreepyCute pairs rapid indie launches for fast validation and community growth with periodic flagship worlds designed for deeper margin and back-catalog longevity.",
-      bars: [
-        { label: "Production Velocity", tag: "AI-ACCELERATED", val: 92 },
-        { label: "Portfolio Balance", tag: "HIGH DIVERSITY", val: 96 },
-        { label: "Back-Catalog Value", tag: "COMPOUNDING", val: 88 }
-      ],
-      note: "Private financial projections & release cadence shared in our investor deck."
+  const MODELS = {
+    creepycute: {
+      canvasLabel: "DUAL-CADENCE OWL STUDIO",
+      canvasStatus: "AGILE • LEAN",
+      code: "MODEL // CREEPYCUTE",
+      badge: "SOFTWARE-LIKE MARGINS",
+      title: "High Craft, Lean Portfolio Velocity",
+      legacy: false,
+      points: [
+        "<strong>Two-founder full-stack core:</strong> Native UE5 C++ / Unity engineering paired with bespoke human Art Direction.",
+        "<strong>AI as force multiplier, not crutch:</strong> Accelerates boilerplate, Blender-to-UE5 Python tooling, shader iteration, and localization.",
+        "<strong>Portfolio velocity:</strong> Frequent indie releases build community and cash flow while periodic flagship titles drive IP upside.",
+        "<strong>Accessible pricing &amp; low recoup:</strong> Impulse-friendly player pricing designed to reach sustainability at modest Steam and console volumes."
+      ]
     },
-    merch: {
-      code: "LOADED // CARTRIDGE 02 OF 04",
-      horizon: "PRODUCTION ENGINE",
-      title: "Human Craft + AI Stack",
-      desc: "Human creative authorship leads every frame and line of architecture while integrated AI and Blender/Python automation compress iteration cycles, prototyping, and localization with clear IP disclosure.",
-      bars: [
-        { label: "Creative Direction", tag: "HUMAN-AUTHORED", val: 100 },
-        { label: "Native Engineering", tag: "UE5 & UNITY", val: 95 },
-        { label: "Workflow Clarity", tag: "TRANSPARENT", val: 94 }
-      ],
-      note: "Designed for Steam transparency guidelines and clean copyright ownership."
-    },
-    audio: {
-      code: "LOADED // CARTRIDGE 03 OF 04",
-      horizon: "PLAYER ACQUISITION",
-      title: "Accessible Pricing Edge",
-      desc: "By building leanly without bloated legacy overhead, CreepyCute brings handcrafted atmosphere and distinct original worlds to players at accessible price points that reduce purchase friction.",
-      bars: [
-        { label: "Buyer Friction", tag: "LOW FRICTION", val: 93 },
-        { label: "Shareable Identity", tag: "ORGANIC REACH", val: 96 },
-        { label: "Platform Reach", tag: "MULTI-PLATFORM", val: 90 }
-      ],
-      note: "Full pricing tiers and scenario modeling are shared privately upon request."
-    },
-    community: {
-      code: "LOADED // CARTRIDGE 04 OF 04",
-      horizon: "DEAL FLEXIBILITY",
-      title: "Seeking Pre-Seed or In-House Pod",
-      desc: "We are actively raising Pre-Seed capital from Gaming & AI VCs, angels, accelerators, and Spanish public innovation programs—and we are equally open to joining a major tech platform or publisher as a dedicated two-person In-House AI Game Studio Pod.",
-      bars: [
-        { label: "Pre-Seed Raise", tag: "SEEKING BACKERS", val: 95 },
-        { label: "In-House Game Pod", tag: "OPEN TO JOIN", val: 92 },
-        { label: "Regional Advantage", tag: "SPAIN -> GLOBAL", val: 94 }
-      ],
-      note: "Let's align on the partnership model that best fits your thesis."
+    legacy: {
+      canvasLabel: "HEAVY LEGACY FORTRESS",
+      canvasStatus: "HIGH BURN • SLOW",
+      code: "MODEL // LEGACY STUDIO",
+      badge: "SINGLE-BET FRAGILITY",
+      title: "High Overhead, Slow Feedback Loops",
+      legacy: true,
+      points: [
+        "<strong>Massive upfront spend:</strong> Heavy capital burned over long silent cycles before receiving real player feedback.",
+        "<strong>Bloated headcount:</strong> Large teams create communication drag and steep fixed monthly overhead.",
+        "<strong>Price-barrier friction:</strong> High retail prices raise acquisition costs and limit organic impulse discovery.",
+        "<strong>All-or-nothing risk:</strong> One underperforming launch can wipe out years of runway and sink the studio."
+      ]
     }
   };
 
-  const cartBtns = Array.from(document.querySelectorAll("[data-cartridge]"));
-  cartBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const key = btn.getAttribute("data-cartridge");
-      const data = CARTRIDGES[key];
+  const modelTabs = Array.from(document.querySelectorAll("[data-model-mode]"));
+  modelTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.getAttribute("data-model-mode");
+      const data = MODELS[key];
       if (!data) return;
 
-      cartBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", String(active));
+      modelTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
       });
 
-      document.getElementById("scope-code").textContent = data.code;
-      document.getElementById("scope-horizon").textContent = data.horizon;
-      document.getElementById("scope-title").textContent = data.title;
-      document.getElementById("scope-desc").textContent = data.desc;
-      document.getElementById("scope-note").textContent = data.note;
+      document.getElementById("model-canvas-label").textContent = data.canvasLabel;
+      document.getElementById("model-canvas-status").textContent = data.canvasStatus;
+      document.getElementById("model-code").textContent = data.code;
+      document.getElementById("model-badge").textContent = data.badge;
+      document.getElementById("model-title").textContent = data.title;
 
-      data.bars.forEach((b, i) => {
-        const idx = i + 1;
-        document.getElementById(`bar-label-${idx}`).textContent = b.label;
-        document.getElementById(`bar-val-${idx}`).textContent = b.tag;
-        document.getElementById(`bar-fill-${idx}`).style.width = `${b.val}%`;
-      });
+      const listEl = document.getElementById("model-points");
+      if (listEl) {
+        listEl.classList.toggle("is-legacy", data.legacy);
+        listEl.innerHTML = data.points
+          .map((pt) => `<li><span class="dot" aria-hidden="true"></span><span>${pt}</span></li>`)
+          .join("");
+      }
 
-      playSfx("cart");
-      unlockCuriosity("scope");
+      if (window.CreepyCuteModel && window.CreepyCuteModel.setMode) {
+        window.CreepyCuteModel.setMode(key);
+      }
+
+      playSfx(key === "legacy" ? "tick" : "cart");
+      unlockCuriosity("model-sim");
     });
   });
 
   /* ------------------------------------------------------------------------
-     Room 04: Wax-Sealed Vault (Confidential Slate)
+     Room 03: Interactive 3-Layer Production Engine
      ------------------------------------------------------------------------ */
+  const LAYERS = {
+    human: {
+      code: "ACTIVE // LAYER 01 OF 03",
+      badge: "HUMAN AUTHORSHIP",
+      title: "Creative & Technical Ownership",
+      items: [
+        "Art direction, silhouettes, color palettes, and custom stylized shaders crafted under Jessica's direction.",
+        "Native Unreal Engine 5 C++ and Unity C# architecture, systems design, and responsive feel engineered by Felipe.",
+        "Original narrative themes, IP design, transparent Steam disclosure practices, and final human QA sign-off."
+      ]
+    },
+    ai: {
+      code: "ACTIVE // LAYER 02 OF 03",
+      badge: "FORCE MULTIPLIER",
+      title: "AI-Accelerated Tooling & Automation",
+      items: [
+        "Code scaffolding, refactoring, and custom Blender-to-UE5 Python editor automation scripts.",
+        "Rapid look-dev prototyping, modular environment variations, and DataAsset pipeline acceleration.",
+        "Multi-language localization (EN / ES / Latin+), audio prototyping, and automated QA testing."
+      ]
+    },
+    catalog: {
+      code: "ACTIVE // LAYER 03 OF 03",
+      badge: "DUAL OUTPUT",
+      title: "Compounding Multi-Title IP Catalog",
+      items: [
+        "Rapid Indie Track: frequent, high-hook original releases for fast audience feedback and cash flow.",
+        "Flagship Track: periodic deeper worlds scaling standout concepts into lasting PC and console IPs.",
+        "Shared C++ and Unity engineering libraries make every subsequent release faster and stronger."
+      ]
+    }
+  };
+
+  const layerOrder = ["human", "ai", "catalog"];
+  const layerCards = Array.from(document.querySelectorAll("[data-layer]"));
+  let pipelineTimer = null;
+
+  function setLayer(key, fromUser = true) {
+    const data = LAYERS[key];
+    if (!data) return;
+    layerCards.forEach((card) => {
+      const act = card.getAttribute("data-layer") === key;
+      card.classList.toggle("is-active", act);
+      card.setAttribute("aria-selected", String(act));
+    });
+    document.getElementById("engine-code").textContent = data.code;
+    document.getElementById("engine-badge").textContent = data.badge;
+    document.getElementById("engine-title").textContent = data.title;
+    const listEl = document.getElementById("engine-list");
+    if (listEl) {
+      listEl.innerHTML = data.items.map((txt) => `<div class="engine-point">${txt}</div>`).join("");
+    }
+    if (fromUser) {
+      playSfx("cart");
+      unlockCuriosity("engine-flow");
+    }
+  }
+
+  layerCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      window.clearInterval(pipelineTimer);
+      setLayer(card.getAttribute("data-layer"), true);
+    });
+  });
+
+  const runPipelineBtn = document.getElementById("run-pipeline-btn");
+  if (runPipelineBtn) {
+    runPipelineBtn.addEventListener("click", () => {
+      window.clearInterval(pipelineTimer);
+      let step = 0;
+      setLayer(layerOrder[step], true);
+      showToast("Running production pipeline...");
+      pipelineTimer = window.setInterval(() => {
+        step += 1;
+        if (step >= layerOrder.length) {
+          window.clearInterval(pipelineTimer);
+          playSfx("chime");
+          showToast("Pipeline complete: Dual Catalog ready!");
+          return;
+        }
+        setLayer(layerOrder[step], false);
+        playSfx("hop");
+      }, 1150);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Room 04: Dual-World Art Switcher & Wax-Sealed Vault
+     ------------------------------------------------------------------------ */
+  const WORLDS = {
+    liturgies: {
+      title: "Liturgies of the Abyss",
+      desc: "Atmospheric gothic maritime horror framed around fog, flickering lantern light, and a striking nocturnal mood built for near-term Steam release.",
+      tags: ["UNITY C#", "NEAR-COMPLETE", "EN / ES / LATIN", "NEAR-TERM LAUNCH"]
+    },
+    despertar: {
+      title: "El Despertar del Abismo",
+      desc: "A warm, hand-painted watercolor reef diorama celebrating emotional storytelling, cozy village charm, and vibrant underwater atmosphere.",
+      tags: ["UE5 C++", "ACTIVE FLAGSHIP", "WATERCOLOR DIORAMA", "STEAM NEXT FEST TARGET"]
+    }
+  };
+
+  const worldTabs = Array.from(document.querySelectorAll("[data-world]"));
+  worldTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.getAttribute("data-world");
+      const data = WORLDS[key];
+      if (!data) return;
+
+      worldTabs.forEach((t) => {
+        const act = t === tab;
+        t.classList.toggle("is-active", act);
+        t.setAttribute("aria-selected", String(act));
+      });
+
+      document.getElementById("world-title").textContent = data.title;
+      document.getElementById("world-desc").textContent = data.desc;
+      const tagsEl = document.getElementById("world-tags");
+      if (tagsEl) tagsEl.innerHTML = data.tags.map((tg) => `<span>${tg}</span>`).join("");
+
+      if (window.CreepyCuteWorlds && window.CreepyCuteWorlds.setWorld) {
+        window.CreepyCuteWorlds.setWorld(key);
+      }
+
+      playSfx("lamp");
+      unlockCuriosity("worlds-vault");
+    });
+  });
+
   const vaultCover = document.getElementById("vault-cover");
   const vaultDossier = document.getElementById("vault-dossier");
   const breakSealBtn = document.getElementById("break-seal-btn");
@@ -397,7 +510,7 @@ const CONFIG = {
   function openVault() {
     if (!vaultCover || !vaultDossier) return;
     playSfx("crack");
-    unlockCuriosity("vault");
+    unlockCuriosity("worlds-vault");
     if (breakSealBtn) breakSealBtn.classList.add("is-cracking");
     window.setTimeout(() => {
       vaultCover.hidden = true;
@@ -405,7 +518,6 @@ const CONFIG = {
       if (breakSealBtn) breakSealBtn.classList.remove("is-cracking");
     }, prefersReducedMotion ? 0 : 320);
   }
-
   if (breakSealBtn) breakSealBtn.addEventListener("click", openVault);
   if (breakSealCta) breakSealCta.addEventListener("click", openVault);
   if (resealBtn) {
@@ -417,32 +529,32 @@ const CONFIG = {
   }
 
   /* ------------------------------------------------------------------------
-     Room 05: Interactive Pixel Overworld Roadmap
+     Room 05: Post-Funding Execution Overworld Roadmap
      ------------------------------------------------------------------------ */
   const PHASES = [
     {
-      status: "PHASE 01 // ACTIVE NOW",
-      title: "Full-Time Transition & Studio Setup",
-      desc: "Equipping the CreepyCute studio in Spain, transitioning both co-founders to full-time dedication, and formalizing strategic Pre-Seed, accelerator, or In-House Pod partnerships.",
-      bullets: ["Dedicated UE5 & AI workstations", "Full-time co-founder commitment", "Aligned early partners"]
+      status: "STAGE 01 // LAUNCH",
+      title: "Full-Time & First Revenue",
+      desc: "Studio workstation setup, Spanish S.L. incorporation, commercial Steam launch of Liturgies of the Abyss, and our opening wave of rapid indie releases.",
+      bullets: ["Studio hardware setup", "Spanish S.L. incorporation", "Liturgies of the Abyss launch", "Opening indie releases"]
     },
     {
-      status: "PHASE 02 // UPCOMING",
-      title: "Debut Slate Delivery",
-      desc: "Finalizing Liturgies of the Abyss (Unity) and advancing El Despertar del Abismo (UE5 C++) toward partner review, localization polish, and global PC storefront launch.",
-      bullets: ["Unity debut completion", "UE5 vertical progression", "Transparent Steam readiness"]
+      status: "STAGE 02 // SHOWCASE",
+      title: "Steam Next Fest & Grants",
+      desc: "Public showcase and Steam Next Fest for El Despertar del Abismo, Epic MegaGrants and Spanish / EU non-dilutive grant milestones, plus ongoing indie drops.",
+      bullets: ["Steam Next Fest showcase", "Epic MegaGrants milestone", "Spain / EU grant applications", "Ongoing indie cadence"]
     },
     {
-      status: "PHASE 03 // PLANNED",
-      title: "Dual-Cadence Portfolio Expansion",
-      desc: "Activating our repeatable studio cadence—combining rapid indie experiments for community learning with periodic flagship original worlds across our unified pipeline.",
-      bullets: ["Repeatable indie cadence", "Periodic flagship releases", "Growing back-catalog"]
+      status: "STAGE 03 // SCALE",
+      title: "Flagship Launch & Consoles",
+      desc: "Full PC launch of El Despertar del Abismo, Xbox / ID@Xbox, Switch and PlayStation porting, and follow-up flagship worlds entering active production.",
+      bullets: ["El Despertar PC launch", "Xbox / Switch / PS porting", "Next flagship titles"]
     },
     {
-      status: "PHASE 04 // PLANNED",
-      title: "Multi-Platform & Franchise Scale",
-      desc: "Extending proven original universes to console ecosystems alongside physical collectibles, soundtracks, artbooks, and long-term licensing collaborations.",
-      bullets: ["Console platform ports", "Collectibles & audio", "Durable studio franchise"]
+      status: "STAGE 04 // COMPOUND",
+      title: "Self-Sustaining Catalog",
+      desc: "A multi-title indie and flagship catalog generating recurring Steam and console back-catalog revenue—positioned for Seed expansion or profitable independence.",
+      bullets: ["Recurring back-catalog", "Console expansion", "Seed or independence optionality"]
     }
   ];
 
@@ -454,21 +566,18 @@ const CONFIG = {
     activePhase = (index + PHASES.length) % PHASES.length;
     const p = PHASES[activePhase];
     mapNodes.forEach((node, i) => {
-      const isAct = i === activePhase;
-      node.classList.toggle("is-active", isAct);
-      node.setAttribute("aria-selected", String(isAct));
+      const act = i === activePhase;
+      node.classList.toggle("is-active", act);
+      node.setAttribute("aria-selected", String(act));
     });
     if (owlRunner) {
-      const positions = ["12.5%", "37.5%", "62.5%", "87.5%"];
-      owlRunner.style.left = positions[activePhase];
+      owlRunner.style.left = ["12.5%", "37.5%", "62.5%", "87.5%"][activePhase];
     }
     document.getElementById("road-status").textContent = p.status;
     document.getElementById("road-title").textContent = p.title;
     document.getElementById("road-desc").textContent = p.desc;
     const bulletsEl = document.getElementById("road-bullets");
-    if (bulletsEl) {
-      bulletsEl.innerHTML = p.bullets.map((b) => `<li>${b}</li>`).join("");
-    }
+    if (bulletsEl) bulletsEl.innerHTML = p.bullets.map((b) => `<li>${b}</li>`).join("");
     if (fromUser) {
       playSfx("hop");
       unlockCuriosity("roadmap");
@@ -476,18 +585,40 @@ const CONFIG = {
   }
 
   mapNodes.forEach((node) => {
-    node.addEventListener("click", () => {
-      setPhase(Number(node.getAttribute("data-phase")), true);
-    });
+    node.addEventListener("click", () => setPhase(Number(node.getAttribute("data-phase")), true));
   });
-
   const roadPrev = document.getElementById("road-prev");
   const roadNext = document.getElementById("road-next");
   if (roadPrev) roadPrev.addEventListener("click", () => setPhase(activePhase - 1, true));
   if (roadNext) roadNext.addEventListener("click", () => setPhase(activePhase + 1, true));
 
   /* ------------------------------------------------------------------------
-     Subtle Collectible Tilt on Founder Cards
+     Room 06: Path A / Path B Quick-Fill Triggers
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll("[data-select-path]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pathKey = btn.getAttribute("data-select-path");
+      const roleSel = document.getElementById("inv-role");
+      const msgArea = document.getElementById("inv-message");
+      if (pathKey === "path-a") {
+        if (roleSel) roleSel.value = "Venture Capital";
+        if (msgArea) msgArea.value = "Hi Felipe & Jessica — I'd love to discuss Path A (Pre-Seed / publishing) and review your full pitch deck and private materials.";
+      } else {
+        if (roleSel) roleSel.value = "Tech Platform / In-House Pod";
+        if (msgArea) msgArea.value = "Hi Felipe & Jessica — I'd love to discuss Path B (dedicated In-House AI Game Studio Pod) and review your private materials.";
+      }
+      playSfx("chime");
+      const target = document.getElementById("investors");
+      if (target) target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      window.setTimeout(() => {
+        const nameInput = document.getElementById("inv-name");
+        if (nameInput) nameInput.focus();
+      }, 450);
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     Collectible Tilt on Founder Cards
      ------------------------------------------------------------------------ */
   if (!prefersReducedMotion) {
     document.querySelectorAll(".founder-card").forEach((card) => {
@@ -495,11 +626,9 @@ const CONFIG = {
         const r = card.getBoundingClientRect();
         const dx = (e.clientX - r.left) / r.width - 0.5;
         const dy = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(600px) rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg) translateY(-4px)`;
+        card.style.transform = `perspective(600px) rotateY(${dx * 7}deg) rotateX(${-dy * 7}deg) translateY(-4px)`;
       });
-      card.addEventListener("pointerleave", () => {
-        card.style.transform = "";
-      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
     });
   }
 
@@ -525,7 +654,7 @@ const CONFIG = {
   }
 
   /* ------------------------------------------------------------------------
-     Pitch Deck Request Modal
+     Pitch Deck Modal
      ------------------------------------------------------------------------ */
   const deckModal = document.getElementById("deck-modal");
   let lastTrigger = null;
@@ -542,7 +671,6 @@ const CONFIG = {
       if (inp) inp.focus();
     }, 60);
   }
-
   function closeDeckModal() {
     if (!deckModal) return;
     deckModal.classList.remove("is-open");
@@ -557,7 +685,6 @@ const CONFIG = {
       openDeckModal(btn);
     });
   });
-
   document.querySelectorAll("[data-close-deck-modal]").forEach((btn) => {
     btn.addEventListener("click", closeDeckModal);
   });
@@ -579,18 +706,16 @@ const CONFIG = {
   });
 
   /* ------------------------------------------------------------------------
-     Investor Inquiry & Deck Form Handling
+     Investor Inquiry & Deck Request Form Handling
      ------------------------------------------------------------------------ */
   function isValidEmail(val) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim());
   }
-
   function escapeHtml(str) {
     const div = document.createElement("div");
     div.textContent = str;
     return div.innerHTML;
   }
-
   function clearErr(input) {
     const field = input.closest(".field");
     if (!field) return;
@@ -598,7 +723,6 @@ const CONFIG = {
     const err = field.querySelector(".field-error");
     if (err) err.textContent = "";
   }
-
   function setErr(input, msg) {
     const field = input.closest(".field");
     if (!field) return;
@@ -609,12 +733,12 @@ const CONFIG = {
 
   function renderConfirm(container, form, data, mode) {
     const subject = encodeURIComponent(
-      `[Investor Inquiry] ${data.name}${data.firm ? ` — ${data.firm}` : ""}`
+      `[CreepyCute Inquiry] ${data.name}${data.firm ? ` — ${data.firm}` : ""}`
     );
     const bodyText = [
-      "Hello CreepyCute Team,",
+      "Hello Felipe & Jessica,",
       "",
-      "I explored the interactive CreepyCute studio dossier and would like to request the investor pitch deck.",
+      "I explored creepycute.games and would like to request your private Pre-Seed pitch deck and materials.",
       "",
       `Name: ${data.name}`,
       data.firm ? `Firm / Fund: ${data.firm}` : null,
@@ -630,7 +754,7 @@ const CONFIG = {
         ? `
           <div class="form-confirmation__badge">&#9679; REQUEST RECEIVED</div>
           <h4>Thank you, ${escapeHtml(data.name)}.</h4>
-          <p>Your deck request has been sent. We typically reply to <strong>${escapeHtml(data.email)}</strong> within one business day.</p>
+          <p>Your request has been sent to Felipe &amp; Jessica. We typically reply to <strong>${escapeHtml(data.email)}</strong> promptly.</p>
           <div class="confirmation-actions">
             <a href="${mailto}" class="px-btn px-btn--secondary px-btn--sm">Open Email Copy</a>
           </div>
@@ -638,8 +762,8 @@ const CONFIG = {
         `
         : `
           <div class="form-confirmation__badge">&#9679; READY TO SEND</div>
-          <h4>Post prepared for ${escapeHtml(data.name)}.</h4>
-          <p>Open your email client below to deliver this directly to <strong>${escapeHtml(CONFIG.studioEmail)}</strong>, or copy the message text.</p>
+          <h4>Note prepared for ${escapeHtml(data.name)}.</h4>
+          <p>Open your email client below to send directly to <strong>${escapeHtml(CONFIG.studioEmail)}</strong>, or copy the message text.</p>
           <div class="confirmation-actions">
             <a href="${mailto}" class="px-btn px-btn--primary px-btn--sm">Open Email Client</a>
             <button type="button" class="px-btn px-btn--secondary px-btn--sm" data-copy-summary>Copy Message</button>
@@ -648,10 +772,7 @@ const CONFIG = {
         `;
 
     const copyBtn = container.querySelector("[data-copy-summary]");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", () => copyText(bodyText, "Inquiry text copied!"));
-    }
-
+    if (copyBtn) copyBtn.addEventListener("click", () => copyText(bodyText, "Message copied!"));
     const resetBtn = container.querySelector(".confirmation-reset");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
@@ -661,7 +782,6 @@ const CONFIG = {
         if (mode === "sent") form.reset();
       });
     }
-
     form.hidden = true;
     container.hidden = false;
   }
@@ -712,11 +832,11 @@ const CONFIG = {
           const res = await fetch(CONFIG.formspreeEndpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ ...data, _subject: `[CreepyCute Investor] ${data.name}` })
+            body: JSON.stringify({ ...data, _subject: `[CreepyCute Inquiry] ${data.name}` })
           });
           if (!res.ok) throw new Error("Endpoint error");
           playSfx("badge");
-          showToast("Deck request sent!");
+          showToast("Request sent to Felipe & Jessica!");
           if (confirmEl) renderConfirm(confirmEl, form, data, "sent");
         } catch {
           playSfx("chime");
@@ -729,7 +849,7 @@ const CONFIG = {
       }
 
       playSfx("chime");
-      showToast("Investor inquiry ready to send");
+      showToast("Inquiry ready to send");
       if (confirmEl) renderConfirm(confirmEl, form, data, "fallback");
     });
   });
