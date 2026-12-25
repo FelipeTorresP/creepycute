@@ -141,14 +141,14 @@
      ------------------------------------------------------------------------ */
   const dioramaCanvas = document.getElementById("hero-diorama");
   const dioramaBubble = document.getElementById("diorama-bubble");
-  const CAT_FACTS = [
-    "Mrrp! Human art direction + AI-accelerated craft!",
+  const OWL_FACTS = [
+    "Hoot! Human art direction + AI-accelerated craft!",
     "Colombian duo building global worlds from Spain.",
     "Native UE5 C++ & Unity under one cozy roof!",
     "We're raising Pre-Seed to take our studio full-time!",
     "Psst... break the Wax Seal in Room 04 to view our slate!"
   ];
-  let catFactIndex = 0;
+  let owlFactIndex = 0;
 
   if (dioramaCanvas) {
     const ctx = dioramaCanvas.getContext("2d");
@@ -164,8 +164,8 @@
     let parallaxX = 0;
     let parallaxY = 0;
     let extraCandleBoost = false;
-    let catBlinkTimer = 0;
-    let catBounceTimer = 0;
+    let owlBlinkTimer = 0;
+    let owlFlapTimer = 0;
     let bubbleTimer = null;
     let tick = 0;
 
@@ -201,7 +201,7 @@
     // Hotspots (in logical 320x180 coordinates)
     const HOTSPOTS = {
       moon: { x: 266, y: 34, r: 24, label: "Launch shooting star" },
-      cat: { x: 174, y: 128, r: 20, label: "Pet the spirit-cat" },
+      owl: { x: 174, y: 128, r: 22, label: "Hoot at the studio owl" },
       cottage: { x: 226, y: 108, r: 34, label: "Brighten cottage lanterns" }
     };
 
@@ -267,50 +267,64 @@
       dioramaCanvas.style.cursor = overHotspot ? "pointer" : "crosshair";
     });
 
+    function triggerOwl() {
+      const p = getMoodPalette();
+      owlBlinkTimer = 24;
+      owlFlapTimer = 28;
+      const fact = OWL_FACTS[owlFactIndex % OWL_FACTS.length];
+      owlFactIndex += 1;
+      spawnSparks(HOTSPOTS.owl.x, HOTSPOTS.owl.y - 6, [p.accent, p.cream, p.mint], 14);
+      showBubble(fact, HOTSPOTS.owl.x - 14, HOTSPOTS.owl.y - 36);
+      triggerSfx("purr");
+      markCuriosity("hero-owl");
+    }
+
+    function triggerMoon() {
+      const p = getMoodPalette();
+      shootingStars.push({
+        x: HOTSPOTS.moon.x - 8,
+        y: HOTSPOTS.moon.y - 6,
+        vx: -3.2 - Math.random() * 1.4,
+        vy: 1.0 + Math.random() * 0.6,
+        life: 1
+      });
+      spawnSparks(HOTSPOTS.moon.x, HOTSPOTS.moon.y, [p.creamBright, p.cream, p.accent], 12);
+      showBubble("Make a wish for original IP!", HOTSPOTS.moon.x - 42, HOTSPOTS.moon.y + 18);
+      triggerSfx("chime");
+      markCuriosity("hero-owl");
+    }
+
+    function triggerCottage() {
+      const p = getMoodPalette();
+      extraCandleBoost = !extraCandleBoost;
+      spawnSparks(HOTSPOTS.cottage.x + 14, HOTSPOTS.cottage.y + 4, [p.creamBright, p.cream, p.accent], 16);
+      showBubble(
+        extraCandleBoost ? "Extra cozy candlelight ON!" : "Soft twilight candlelight mode.",
+        HOTSPOTS.cottage.x - 30,
+        HOTSPOTS.cottage.y - 44
+      );
+      triggerSfx("lamp");
+      markCuriosity("hero-owl");
+    }
+
+    window.CreepyCuteDiorama = { triggerOwl, triggerCottage, triggerMoon };
+
     dioramaCanvas.addEventListener("click", (e) => {
       const pt = getLogicalCoords(e);
       const p = getMoodPalette();
 
-      // Spirit-cat hotspot
-      if (Math.hypot(pt.x - HOTSPOTS.cat.x, pt.y - HOTSPOTS.cat.y) <= HOTSPOTS.cat.r) {
-        catBlinkTimer = 26;
-        catBounceTimer = 22;
-        const fact = CAT_FACTS[catFactIndex % CAT_FACTS.length];
-        catFactIndex += 1;
-        spawnSparks(HOTSPOTS.cat.x, HOTSPOTS.cat.y - 6, [p.accent, p.cream, p.mint], 14);
-        showBubble(fact, HOTSPOTS.cat.x - 14, HOTSPOTS.cat.y - 34);
-        triggerSfx("purr");
-        markCuriosity("hero-cat");
+      if (Math.hypot(pt.x - HOTSPOTS.owl.x, pt.y - HOTSPOTS.owl.y) <= HOTSPOTS.owl.r) {
+        triggerOwl();
         return;
       }
 
-      // Moon hotspot -> shooting star!
       if (Math.hypot(pt.x - HOTSPOTS.moon.x, pt.y - HOTSPOTS.moon.y) <= HOTSPOTS.moon.r) {
-        shootingStars.push({
-          x: HOTSPOTS.moon.x - 8,
-          y: HOTSPOTS.moon.y - 6,
-          vx: -3.2 - Math.random() * 1.4,
-          vy: 1.0 + Math.random() * 0.6,
-          life: 1
-        });
-        spawnSparks(HOTSPOTS.moon.x, HOTSPOTS.moon.y, [p.creamBright, p.cream, p.accent], 12);
-        showBubble("Make a wish for original IP!", HOTSPOTS.moon.x - 42, HOTSPOTS.moon.y + 18);
-        triggerSfx("chime");
-        markCuriosity("hero-cat");
+        triggerMoon();
         return;
       }
 
-      // Cottage / Lantern hotspot -> toggle extra warm candlelight!
       if (Math.hypot(pt.x - HOTSPOTS.cottage.x, pt.y - HOTSPOTS.cottage.y) <= HOTSPOTS.cottage.r) {
-        extraCandleBoost = !extraCandleBoost;
-        spawnSparks(HOTSPOTS.cottage.x + 14, HOTSPOTS.cottage.y + 4, [p.creamBright, p.cream, p.accent], 16);
-        showBubble(
-          extraCandleBoost ? "Extra cozy candlelight ON!" : "Soft twilight candlelight mode.",
-          HOTSPOTS.cottage.x - 30,
-          HOTSPOTS.cottage.y - 44
-        );
-        triggerSfx("lamp");
-        markCuriosity("hero-cat");
+        triggerCottage();
         return;
       }
 
@@ -390,63 +404,81 @@
       pxRect(ctx, lx, ly + 5, 5, 1, p.trim);
     }
 
-    function drawSpiritCat(p, sx, sy) {
-      const bob = Math.round(Math.sin(tick * 0.07) * 1.2);
-      const bounce = catBounceTimer > 0 ? Math.round(-Math.abs(Math.sin(catBounceTimer * 0.45)) * 6) : 0;
+    function drawStudioOwl(p, sx, sy) {
+      const bob = Math.round(Math.sin(tick * 0.06) * 0.8);
+      const flap = owlFlapTimer > 0 ? Math.round(-Math.abs(Math.sin(owlFlapTimer * 0.5)) * 4) : 0;
+      const wingsOut = owlFlapTimer > 0 && Math.floor(owlFlapTimer / 3) % 2 === 0;
       const x = Math.round(sx);
-      const y = Math.round(sy + bob + bounce);
-      const blinking = catBlinkTimer > 0 || (tick % 165 > 158);
+      const y = Math.round(sy + bob + flap);
+      const blinking = owlBlinkTimer > 0 || (tick % 165 > 158);
 
-      // Ground shadow
-      ctx.globalAlpha = 0.45;
-      pxRect(ctx, x - 1, sy + 16, 16, 2, p.dark);
-      ctx.globalAlpha = 1;
+      // Mossy stump perch underneath owl
+      pxRect(ctx, sx - 2, sy + 15, 18, 6, p.trim);
+      pxRect(ctx, sx - 3, sy + 14, 20, 2, p.roofLit);
+      pxRect(ctx, sx, sy + 14, 14, 1, p.mint);
 
-      // Tiny hovering crescent glow behind cat
-      pxRect(ctx, x + 13, y - 4, 2, 1, p.cream);
-      pxRect(ctx, x + 14, y - 3, 1, 2, p.cream);
+      // Tiny hovering crescent glow behind owl
+      pxRect(ctx, x + 14, y - 5, 2, 1, p.cream);
+      pxRect(ctx, x + 15, y - 4, 1, 2, p.cream);
 
-      // Ears
-      pxRect(ctx, x + 1, y - 2, 3, 3, p.porcelain);
-      pxRect(ctx, x + 2, y - 1, 1, 1, p.accent);
-      pxRect(ctx, x + 10, y - 2, 3, 3, p.porcelain);
-      pxRect(ctx, x + 11, y - 1, 1, 1, p.accent);
+      // Feathered ear tufts
+      pxRect(ctx, x + 1, y - 2, 3, 4, p.roofLit);
+      pxRect(ctx, x + 2, y, 1, 1, p.accent);
+      pxRect(ctx, x + 10, y - 2, 3, 4, p.roofLit);
+      pxRect(ctx, x + 11, y, 1, 1, p.accent);
 
-      // Rounded body
-      pxRect(ctx, x + 1, y + 1, 12, 11, p.porcelain);
-      pxRect(ctx, x, y + 2, 14, 9, p.porcelain);
-      pxRect(ctx, x + 12, y + 2, 2, 9, p.porcelainShade);
+      // Outer plum owl silhouette
+      pxRect(ctx, x + 1, y + 1, 12, 12, p.roofLit);
+      pxRect(ctx, x, y + 3, 14, 9, p.roofLit);
 
-      // Scalloped ghost hem
-      const wag = Math.round(Math.sin(tick * 0.1));
-      pxRect(ctx, x + 1, y + 12, 2, wag > 0 ? 2 : 1, p.porcelain);
-      pxRect(ctx, x + 6, y + 12, 2, wag < 0 ? 2 : 1, p.porcelain);
-      pxRect(ctx, x + 11, y + 12, 2, 1, p.porcelainShade);
+      // Wings (flutter out when clicked!)
+      if (wingsOut) {
+        pxRect(ctx, x - 4, y + 4, 4, 5, p.roof);
+        pxRect(ctx, x - 5, y + 3, 2, 3, p.accent);
+        pxRect(ctx, x + 14, y + 4, 4, 5, p.roof);
+        pxRect(ctx, x + 17, y + 3, 2, 3, p.accent);
+      } else {
+        pxRect(ctx, x - 1, y + 6, 2, 6, p.roof);
+        pxRect(ctx, x + 13, y + 6, 2, 6, p.roof);
+        pxRect(ctx, x, y + 11, 1, 1, p.accent);
+        pxRect(ctx, x + 13, y + 11, 1, 1, p.accent);
+      }
+
+      // Porcelain face disc & speckled chest
+      pxRect(ctx, x + 2, y + 2, 10, 6, p.porcelain);
+      pxRect(ctx, x + 1, y + 3, 12, 4, p.porcelain);
+      pxRect(ctx, x + 3, y + 9, 8, 4, p.porcelainShade);
+      pxRect(ctx, x + 4, y + 10, 1, 1, p.accentDark);
+      pxRect(ctx, x + 9, y + 10, 1, 1, p.accentDark);
+      pxRect(ctx, x + 6, y + 11, 2, 1, p.accentDark);
 
       // Eyes
       if (blinking) {
-        pxRect(ctx, x + 2, y + 6, 3, 1, p.eye);
-        pxRect(ctx, x + 9, y + 6, 3, 1, p.eye);
+        pxRect(ctx, x + 2, y + 5, 3, 1, p.eye);
+        pxRect(ctx, x + 9, y + 5, 3, 1, p.eye);
       } else {
-        // Button stitch eye (left)
-        pxRect(ctx, x + 2, y + 4, 3, 3, p.eye);
-        pxRect(ctx, x + 2, y + 4, 1, 1, p.accent);
-        pxRect(ctx, x + 4, y + 4, 1, 1, p.accent);
-        pxRect(ctx, x + 3, y + 5, 1, 1, p.accent);
-        pxRect(ctx, x + 2, y + 6, 1, 1, p.accent);
-        pxRect(ctx, x + 4, y + 6, 1, 1, p.accent);
+        // Stitched button eye (left)
+        pxRect(ctx, x + 2, y + 3, 3, 3, p.eye);
+        pxRect(ctx, x + 2, y + 3, 1, 1, p.accent);
+        pxRect(ctx, x + 4, y + 3, 1, 1, p.accent);
+        pxRect(ctx, x + 3, y + 4, 1, 1, p.accent);
+        pxRect(ctx, x + 2, y + 5, 1, 1, p.accent);
+        pxRect(ctx, x + 4, y + 5, 1, 1, p.accent);
         // Glossy moon eye (right)
-        pxRect(ctx, x + 9, y + 4, 3, 3, p.eye);
-        pxRect(ctx, x + 10, y + 4, 1, 1, p.cream);
-        pxRect(ctx, x + 9, y + 6, 1, 1, p.accent);
+        pxRect(ctx, x + 9, y + 3, 3, 3, p.eye);
+        pxRect(ctx, x + 10, y + 3, 1, 1, p.cream);
+        pxRect(ctx, x + 9, y + 5, 1, 1, p.accent);
       }
 
-      // Blush & smile
-      pxRect(ctx, x + 1, y + 7, 1, 1, p.accent);
-      pxRect(ctx, x + 12, y + 7, 1, 1, p.accent);
-      pxRect(ctx, x + 6, y + 8, 2, 1, p.eye);
+      // Centered golden owl beak
+      pxRect(ctx, x + 6, y + 6, 2, 2, p.cream);
+      pxRect(ctx, x + 6, y + 7, 2, 1, p.accentDark);
 
-      // Tiny prompt sparkle above cat
+      // Tiny cream feet gripping stump
+      pxRect(ctx, x + 3, y + 13, 3, 1, p.cream);
+      pxRect(ctx, x + 8, y + 13, 3, 1, p.cream);
+
+      // Tiny prompt sparkle above owl
       if (tick % 60 < 30) {
         pxRect(ctx, x + 6, y - 8, 2, 2, p.mint);
       } else {
@@ -489,8 +521,8 @@
     function render() {
       const p = getMoodPalette();
       tick += 1;
-      if (catBlinkTimer > 0) catBlinkTimer -= 1;
-      if (catBounceTimer > 0) catBounceTimer -= 1;
+      if (owlBlinkTimer > 0) owlBlinkTimer -= 1;
+      if (owlFlapTimer > 0) owlFlapTimer -= 1;
 
       // Sky
       drawDitherSky(ctx, W, H, p.sky);
@@ -607,8 +639,8 @@
       drawMushroom(p, 286 - parallaxX * 0.85, 144, p.accent, p.accentSoft);
       drawGardenBunny(p, 260 - parallaxX * 0.85, 133);
 
-      // Clickable Spirit-Cat sitting beside path
-      drawSpiritCat(p, 168 - parallaxX * 0.85, 122 - parallaxY * 0.4);
+      // Clickable CreepyCute Studio Owl perched on mossy stump
+      drawStudioOwl(p, 168 - parallaxX * 0.85, 122 - parallaxY * 0.4);
 
       // Soft cursor-following lantern glow
       ctx.globalAlpha = 0.08;
@@ -677,7 +709,7 @@
   const archetypeBtns = Array.from(document.querySelectorAll("[data-archetype]"));
 
   const ARCHETYPE_INFO = {
-    cat: { name: "Lantern Cat", tagline: "Porcelain guide of forgotten hearths" },
+    owl: { name: "Lantern Owl", tagline: "Feathered keeper of twilight hearths" },
     bunny: { name: "Stitched Bunny", tagline: "Patchwork guardian of quiet dreams" },
     moth: { name: "Velvet Moth", tagline: "Midnight collector of warm embers" },
     ghost: { name: "Porcelain Ghost", tagline: "Shy spirit carrying a pocket moon" }
@@ -690,14 +722,14 @@
     alchemyCanvas.height = S;
     ctx.imageSmoothingEnabled = false;
 
-    let currentArchetype = "cat";
+    let currentArchetype = "owl";
     let sliderVal = Number(alchemySlider.value) || 50;
     let aTick = 0;
 
     function updateReadout(val) {
       if (alchemyScore) {
         alchemyScore.textContent =
-          val < 30 ? "COZY BIAS" : val <= 70 ? "CREEPYCUTE BALANCE" : "UNCANNY BIAS";
+          val < 30 ? "COZY BIAS" : val <= 70 ? "CREEPYCUTE BALANCE" : "SPOOKY BIAS";
       }
       if (val < 30) {
         if (alchemyLabel) alchemyLabel.textContent = "Too Cozy";
@@ -717,10 +749,10 @@
         }
         if (alchemyAnalysis) {
           alchemyAnalysis.textContent =
-            "High visual contrast stops the scroll: warm innocence meets uncanny intrigue. Drives organic shares, collector devotion, and crossover audiences.";
+            "High visual contrast stops the scroll: warm innocence meets spooky charm. Drives organic shares, collector devotion, and crossover audiences.";
         }
       } else {
-        if (alchemyLabel) alchemyLabel.textContent = "Pure Dread";
+        if (alchemyLabel) alchemyLabel.textContent = "Pure Horror";
         if (alchemyBadge) {
           alchemyBadge.textContent = "NICHE CEILING";
           alchemyBadge.dataset.zone = "creepy";
@@ -794,20 +826,30 @@
       const bodyCol = creepy > 0.78 ? p.porcelainShade : p.porcelain;
       const shadeCol = creepy > 0.78 ? p.trim : p.porcelainShade;
 
-      if (currentArchetype === "cat") {
-        // Ears
-        pxRect(ctx, cx - 18, cy - 22, 8, 10, bodyCol);
-        pxRect(ctx, cx - 16, cy - 19, 4, 6, p.accent);
-        pxRect(ctx, cx + 10, cy - 22, 8, 10, bodyCol);
-        pxRect(ctx, cx + 12, cy - 19, 4, 6, p.accent);
-        // Body
-        pxRect(ctx, cx - 18, cy - 12, 36, 34, bodyCol);
-        pxRect(ctx, cx - 20, cy - 9, 40, 28, bodyCol);
-        pxRect(ctx, cx + 14, cy - 9, 6, 28, shadeCol);
-        // Scallop hem
-        pxRect(ctx, cx - 17, cy + 22, 8, 3, bodyCol);
-        pxRect(ctx, cx - 4, cy + 22, 8, 3, bodyCol);
-        pxRect(ctx, cx + 9, cy + 22, 8, 3, shadeCol);
+      if (currentArchetype === "owl") {
+        // Feathered ear tufts
+        pxRect(ctx, cx - 19, cy - 26, 9, 12, p.roofLit);
+        pxRect(ctx, cx - 16, cy - 21, 4, 6, p.accent);
+        pxRect(ctx, cx + 10, cy - 26, 9, 12, p.roofLit);
+        pxRect(ctx, cx + 12, cy - 21, 4, 6, p.accent);
+        // Outer plum owl silhouette
+        pxRect(ctx, cx - 18, cy - 16, 36, 40, p.roofLit);
+        pxRect(ctx, cx - 21, cy - 10, 42, 28, p.roofLit);
+        // Folded side wings
+        pxRect(ctx, cx - 26, cy - 2, 7, 22, p.roof);
+        pxRect(ctx, cx - 24, cy + 16, 4, 4, p.accent);
+        pxRect(ctx, cx + 19, cy - 2, 7, 22, p.roof);
+        pxRect(ctx, cx + 20, cy + 16, 4, 4, p.accent);
+        // Porcelain facial disc & cozy speckled chest
+        pxRect(ctx, cx - 16, cy - 12, 32, 18, bodyCol);
+        pxRect(ctx, cx - 18, cy - 8, 36, 12, bodyCol);
+        pxRect(ctx, cx - 12, cy + 8, 24, 15, shadeCol);
+        pxRect(ctx, cx - 8, cy + 12, 4, 3, p.accentDark);
+        pxRect(ctx, cx + 4, cy + 12, 4, 3, p.accentDark);
+        pxRect(ctx, cx - 2, cy + 17, 4, 3, p.accentDark);
+        // Tiny golden owl feet
+        pxRect(ctx, cx - 12, cy + 24, 8, 4, p.cream);
+        pxRect(ctx, cx + 4, cy + 24, 8, 4, p.cream);
       } else if (currentArchetype === "bunny") {
         // Long floppy stitched ears
         pxRect(ctx, cx - 16, cy - 30, 8, 20, bodyCol);
@@ -897,7 +939,7 @@
         pxRect(ctx, cx - 2, cy + 12, 4, 4, p.cream);
         pxRect(ctx, cx, cy + 13, 2, 2, bodyCol);
       } else {
-        // High Uncanny: tall hollow glowing eyes + porcelain cracks + stitched smile
+        // High Spooky: tall hollow glowing eyes + porcelain cracks + stitched smile
         pxRect(ctx, cx - 12, ey - 1, 8, 11, p.dark);
         pxRect(ctx, cx - 9, ey + 3, 2, 3, p.mint);
         pxRect(ctx, cx + 4, ey - 1, 8, 11, p.dark);
@@ -909,11 +951,17 @@
         pxRect(ctx, cx + 13, ey - 10, 2, 5, p.dark);
         pxRect(ctx, cx + 11, ey - 5, 2, 4, p.dark);
 
-        // Stitched uncanny grin
+        // Stitched spooky grin
         pxRect(ctx, cx - 8, ey + 13, 16, 2, p.dark);
         for (let sx = -6; sx <= 6; sx += 4) {
           pxRect(ctx, cx + sx, ey + 11, 1, 6, p.accent);
         }
+      }
+
+      // Centered tiny golden beak for Lantern Owl
+      if (currentArchetype === "owl") {
+        pxRect(ctx, cx - 3, ey + 5, 6, 5, p.cream);
+        pxRect(ctx, cx - 2, ey + 9, 4, 2, p.accentDark);
       }
 
       if (!prefersReducedMotion) {
@@ -965,17 +1013,19 @@
      3. CRISP 16x16 / 20x20 PIXEL MINI-SPRITES ([data-pixel-sprite])
      ------------------------------------------------------------------------ */
   const SPRITE_MAPS = {
-    "mini-cat": [
-      "..W......W......",
-      ".WPW....WPW.....",
-      ".WWWWWWWWWW.....",
-      "WWWWWWWWWWWW....",
-      "WWXWXWWCYCWW....",
-      "WWPXPWWCCCWW....",
-      "WWXWXWWPCWWS....",
-      "WPWWWWWWWWWS....",
-      ".WWWWEEWWWS.....",
-      "..W.WW.W.WS....."
+    "mini-owl": [
+      "..DD......DD....",
+      "..DPD....DPD....",
+      "..DWWWWWWWWD....",
+      ".DWWWWWWWWWWWD..",
+      ".DWEXEWWEWCWWD..",
+      ".DWPXPWWCCCWWD..",
+      ".DWEXEWCCPWWS...",
+      "MDWWWWWWCCWWDM..",
+      "MDWWSSRRRRSSDM..",
+      "MDWWSRSWWSSSDM..",
+      ".MDWSSSSSSSWDM..",
+      "...CC....CC....."
     ],
     "cart-games": [
       ".DDDDDDDDDDDDDD.",

@@ -5,7 +5,7 @@
  * - Studio Explorer Curiosity Tracker (0/5 -> Honorary Spirit Scout badge)
  * - Scope Cartridge Console (4 transmedia horizons)
  * - Wax-Sealed Vault interaction
- * - Overworld Roadmap hopping spirit-cat
+ * - Overworld Roadmap hopping owl scout
  * - Investor Inquiry Forms + Pitch Deck Modal (zero backend required)
  */
 
@@ -177,6 +177,18 @@ const CONFIG = {
 
   // Expose tiny safe bridge for pixel-art.js
   window.CreepyCuteApp = { playSfx, unlockCuriosity };
+
+  // Wire Hero Diorama quick-trigger pills (desktop & mobile)
+  document.querySelectorAll("[data-diorama-trigger]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const api = window.CreepyCuteDiorama;
+      if (!api) return;
+      const action = btn.getAttribute("data-diorama-trigger");
+      if (action === "owl" && api.triggerOwl) api.triggerOwl();
+      else if (action === "cottage" && api.triggerCottage) api.triggerCottage();
+      else if (action === "moon" && api.triggerMoon) api.triggerMoon();
+    });
+  });
 
   /* ------------------------------------------------------------------------
      Live Lighting Mood Switcher (twilight / bloodmoon / ghosthour)
@@ -435,7 +447,7 @@ const CONFIG = {
   ];
 
   const mapNodes = Array.from(document.querySelectorAll("[data-phase]"));
-  const catRunner = document.getElementById("map-cat-runner");
+  const owlRunner = document.getElementById("map-owl-runner");
   let activePhase = 0;
 
   function setPhase(index, fromUser = true) {
@@ -446,9 +458,9 @@ const CONFIG = {
       node.classList.toggle("is-active", isAct);
       node.setAttribute("aria-selected", String(isAct));
     });
-    if (catRunner) {
+    if (owlRunner) {
       const positions = ["12.5%", "37.5%", "62.5%", "87.5%"];
-      catRunner.style.left = positions[activePhase];
+      owlRunner.style.left = positions[activePhase];
     }
     document.getElementById("road-status").textContent = p.status;
     document.getElementById("road-title").textContent = p.title;

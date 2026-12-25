@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CreepyCute Studio">
   <meta property="og:url" content="https://creepycute.games/">
-  <meta property="og:title" content="CreepyCute — Where the Uncanny Feels Like Home">
+  <meta property="og:title" content="CreepyCute — Where Spooky Feels Like Home">
   <meta property="og:description" content="CreepyCute is a two-person, AI-native independent game studio founded by Colombian creators operating from Spain—pairing human art direction and UE5 / Unity engineering with integrated AI workflows to build original PC and console worlds.">
   <meta property="og:image" content="https://creepycute.games/assets/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -40,7 +40,7 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="CreepyCute Studio Home">
-        <canvas class="brand__sprite" data-pixel-sprite="mini-cat" aria-hidden="true"></canvas>
+        <canvas class="brand__sprite" data-pixel-sprite="mini-owl" aria-hidden="true"></canvas>
         <span class="brand__wordmark">Creepy<span>Cute</span></span>
       </a>
 
@@ -107,7 +107,7 @@
          ================================================================ -->
     <section class="hero" id="top" data-room-label="01 // Courtyard Diorama">
       <div class="hero__diorama-wrap">
-        <canvas id="hero-diorama" aria-label="Interactive pixel-art twilight cottage diorama with spirit-cat, moon, and glowing lanterns"></canvas>
+        <canvas id="hero-diorama" aria-label="Interactive pixel-art twilight cottage diorama with CreepyCute owl, moon, and glowing lanterns"></canvas>
         <div class="hero__bubble" id="diorama-bubble" role="status" aria-live="polite"></div>
       </div>
 
@@ -119,8 +119,8 @@
           </div>
 
           <h1 class="hero__title">
-            Where the Uncanny<br>
-            Feels Like <em>Home.</em>
+            Where <em>Spooky</em><br>
+            Feels Like Home.
           </h1>
 
           <p class="hero__subtitle">
@@ -136,8 +136,11 @@
             </a>
           </div>
 
-          <div class="hero__hint">
-            <span>&#10022; TIP: Click the spirit-cat, lantern cottage, or moon in the diorama!</span>
+          <div class="hero__triggers" role="group" aria-label="Interactive diorama controls">
+            <span class="hero__triggers-label">&#10022; PLAY WITH SCENE:</span>
+            <button type="button" class="trigger-chip" data-diorama-trigger="owl">Hoot Owl</button>
+            <button type="button" class="trigger-chip" data-diorama-trigger="cottage">Lanterns</button>
+            <button type="button" class="trigger-chip" data-diorama-trigger="moon">Wish Moon</button>
           </div>
         </div>
 
@@ -183,12 +186,12 @@
         <div class="alchemy-grid">
           <div class="pixel-box alchemy-stage" data-reveal>
             <div class="alchemy-screen">
-              <canvas id="alchemy-canvas" aria-label="Interactive pixel-art character morphing between cozy and uncanny"></canvas>
+              <canvas id="alchemy-canvas" aria-label="Interactive pixel-art character morphing between cozy and spooky"></canvas>
             </div>
             <div class="alchemy-caption">
               <div>
-                <strong id="alchemy-creature-name">Lantern Cat</strong>
-                <span id="alchemy-creature-tag">Porcelain guide of forgotten hearths</span>
+                <strong id="alchemy-creature-name">Lantern Owl</strong>
+                <span id="alchemy-creature-tag">Feathered keeper of twilight hearths</span>
               </div>
               <span class="zone-badge" data-zone="sweet" id="alchemy-badge">OPTIMAL IP ZONE</span>
             </div>
@@ -198,7 +201,7 @@
             <div>
               <div class="archetype-label">1. Swap Studio Creature Archetype</div>
               <div class="archetype-row" role="group" aria-label="Creature archetype">
-                <button type="button" class="arch-btn is-active" data-archetype="cat">Lantern Cat</button>
+                <button type="button" class="arch-btn is-active" data-archetype="owl">Lantern Owl</button>
                 <button type="button" class="arch-btn" data-archetype="bunny">Stitched Bunny</button>
                 <button type="button" class="arch-btn" data-archetype="moth">Velvet Moth</button>
                 <button type="button" class="arch-btn" data-archetype="ghost">Porcelain Ghost</button>
@@ -222,7 +225,7 @@
               <div class="slider-ticks">
                 <span>PURE COZY</span>
                 <span>BALANCED SWEET SPOT</span>
-                <span>PURE UNCANNY</span>
+                <span>PURE SPOOKY</span>
               </div>
             </div>
 
@@ -231,7 +234,7 @@
                 <h3 id="alchemy-label">CreepyCute Sweet Spot</h3>
               </div>
               <p id="alchemy-analysis">
-                High visual contrast stops the scroll: warm innocence meets uncanny intrigue. Drives organic shares, collector devotion, and crossover audiences.
+                High visual contrast stops the scroll: warm innocence meets spooky charm. Drives organic shares, collector devotion, and crossover audiences.
               </p>
             </div>
           </div>
@@ -463,13 +466,13 @@
             Studio <span>Overworld Map</span>
           </h2>
           <p class="room-lead">
-            Click any landmark on the trail to move our spirit-cat scout through CreepyCute&rsquo;s four execution phases.
+            Click any landmark on the trail to move our owl scout through CreepyCute&rsquo;s four execution phases.
           </p>
         </div>
 
         <div class="pixel-box overworld-map" data-reveal>
           <div class="map-track" role="tablist" aria-label="Roadmap phases">
-            <canvas class="map-cat-runner" id="map-cat-runner" data-pixel-sprite="mini-cat" aria-hidden="true"></canvas>
+            <canvas class="map-owl-runner" id="map-owl-runner" data-pixel-sprite="mini-owl" aria-hidden="true"></canvas>
 
             <button type="button" class="map-node is-active" role="tab" aria-selected="true" data-phase="0">
               <span class="map-dot">01</span>
@@ -689,7 +692,7 @@
   <div class="explorer-bar" id="explorer-bar" aria-label="Interactive exploration progress">
     <span class="explorer-bar__room" id="explorer-room">01 // Courtyard Diorama</span>
     <div class="explorer-pips" aria-hidden="true">
-      <span class="explorer-pip" data-pip="hero-cat" title="Hero diorama"></span>
+      <span class="explorer-pip" data-pip="hero-owl" title="Hero diorama"></span>
       <span class="explorer-pip" data-pip="alchemy" title="Alchemy dial"></span>
       <span class="explorer-pip" data-pip="scope" title="Scope cartridge"></span>
       <span class="explorer-pip" data-pip="vault" title="Vault wax seal"></span>
@@ -704,7 +707,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a href="#top" class="brand" aria-label="CreepyCute Studio">
-            <canvas class="brand__sprite" data-pixel-sprite="mini-cat" aria-hidden="true"></canvas>
+            <canvas class="brand__sprite" data-pixel-sprite="mini-owl" aria-hidden="true"></canvas>
             <span class="brand__wordmark">Creepy<span>Cute</span></span>
           </a>
           <p>

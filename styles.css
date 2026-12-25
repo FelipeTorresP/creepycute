@@ -220,6 +220,19 @@ button, input, select, textarea {
     0 0 0 2px var(--accent-primary-soft);
 }
 
+.pixel-box--glow::before,
+.pixel-box--glow::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--accent-cream);
+  pointer-events: none;
+  z-index: 4;
+}
+.pixel-box--glow::before { top: -2px; left: -2px; }
+.pixel-box--glow::after { bottom: -2px; right: -2px; }
+
 /* Room Headers */
 .room-header {
   max-width: 740px;
@@ -418,7 +431,7 @@ button, input, select, textarea {
 
 .brand__sprite {
   width: 34px;
-  height: 22px;
+  height: 34px;
   image-rendering: pixelated;
 }
 
@@ -697,17 +710,44 @@ button, input, select, textarea {
   gap: 12px;
 }
 
-.hero__hint {
+.hero__triggers {
   margin-top: 22px;
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding: 7px 12px;
-  background: rgba(16, 11, 25, 0.78);
+  padding: 8px 12px;
+  background: rgba(16, 11, 25, 0.84);
   border: 2px dashed var(--accent-cream);
+  pointer-events: auto;
+}
+
+.hero__triggers-label {
   font-family: var(--font-hud);
-  font-size: 0.61rem;
+  font-size: 0.58rem;
   color: var(--accent-cream);
+  margin-right: 4px;
+}
+
+.trigger-chip {
+  font-family: var(--font-hud);
+  font-size: 0.58rem;
+  padding: 5px 10px;
+  background: var(--surface-raised);
+  color: var(--ink-primary);
+  border: 2px solid var(--border-pixel-hi);
+  cursor: pointer;
+  transition: transform 90ms ease, border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.trigger-chip:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.trigger-chip:active {
+  transform: translateY(1px);
 }
 
 /* Studio Snapshot HUD Strip */
@@ -1346,16 +1386,23 @@ button, input, select, textarea {
   z-index: 0;
 }
 
-.map-cat-runner {
+.map-owl-runner {
   position: absolute;
-  top: -8px;
+  top: -16px;
   left: 12.5%;
   width: 34px;
-  height: 22px;
+  height: 34px;
   transform: translateX(-50%);
   z-index: 3;
   transition: left 360ms var(--ease-snappy);
   pointer-events: none;
+  image-rendering: pixelated;
+  animation: owlBob 2.2s ease-in-out infinite;
+}
+
+@keyframes owlBob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -4px); }
 }
 
 .map-node {
@@ -2015,7 +2062,7 @@ button, input, select, textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .map-track::before,
-  .map-cat-runner {
+  .map-owl-runner {
     display: none;
   }
   .explorer-bar__room {
