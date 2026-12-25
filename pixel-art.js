@@ -142,11 +142,11 @@
   const dioramaCanvas = document.getElementById("hero-diorama");
   const dioramaBubble = document.getElementById("diorama-bubble");
   const CAT_FACTS = [
-    "Mrrp! We retain 100% of our original IP.",
-    "Button eye + moon glint = stop-the-scroll DNA!",
-    "Psst... scroll down to crack the Wax Seal Vault!",
-    "No spoilers leaked here. Just pure brand magic.",
-    "Try switching the Mood lamp in the top bar!"
+    "Mrrp! Human art direction + AI-accelerated craft!",
+    "Colombian duo building global worlds from Spain.",
+    "Native UE5 C++ & Unity under one cozy roof!",
+    "Open to Pre-Seed partners & In-House Studio Pods.",
+    "Psst... break the Wax Seal in Room 04 to view our slate!"
   ];
   let catFactIndex = 0;
 
@@ -695,7 +695,10 @@
     let aTick = 0;
 
     function updateReadout(val) {
-      if (alchemyScore) alchemyScore.textContent = `${val}% UNCANNY`;
+      if (alchemyScore) {
+        alchemyScore.textContent =
+          val < 30 ? "COZY BIAS" : val <= 70 ? "CREEPYCUTE BALANCE" : "UNCANNY BIAS";
+      }
       if (val < 30) {
         if (alchemyLabel) alchemyLabel.textContent = "Too Cozy";
         if (alchemyBadge) {

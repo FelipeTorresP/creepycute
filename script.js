@@ -294,51 +294,51 @@ const CONFIG = {
   const CARTRIDGES = {
     games: {
       code: "LOADED // CARTRIDGE 01 OF 04",
-      horizon: "CORE REVENUE",
-      title: "Flagship PC & Console IP",
-      desc: "Disciplined, stylized original releases designed to age gracefully and command premium attention without competing on unsustainable photorealistic budgets. Full ownership stays inside the studio.",
+      horizon: "PORTFOLIO STRATEGY",
+      title: "Dual-Cadence Portfolio",
+      desc: "Rather than risking everything on one multi-year bet, CreepyCute pairs rapid indie launches for fast validation and community growth with periodic flagship worlds designed for deeper margin and back-catalog longevity.",
       bars: [
-        { label: "Capital Efficiency", val: 92 },
-        { label: "IP Retention", val: 100 },
-        { label: "Long-Tail Durability", val: 88 }
+        { label: "Production Velocity", tag: "AI-ACCELERATED", val: 92 },
+        { label: "Portfolio Balance", tag: "HIGH DIVERSITY", val: 96 },
+        { label: "Back-Catalog Value", tag: "COMPOUNDING", val: 88 }
       ],
-      note: "Benchmark comparables & unit economics available inside the investor deck."
+      note: "Private financial projections & release cadence shared in our investor deck."
     },
     merch: {
       code: "LOADED // CARTRIDGE 02 OF 04",
-      horizon: "HIGH-MARGIN EXPANSION",
-      title: "Collectibles, Plush & Apparel",
-      desc: "Iconic creature silhouettes designed from day one to translate seamlessly into stitched plushies, vinyl figurines, enamel pins, and capsule apparel collaborations.",
+      horizon: "PRODUCTION ENGINE",
+      title: "Human Craft + AI Stack",
+      desc: "Human creative authorship leads every frame and line of architecture while integrated AI and Blender/Python automation compress iteration cycles, prototyping, and localization with clear IP disclosure.",
       bars: [
-        { label: "Silhouette Memorability", val: 96 },
-        { label: "Merch Translatability", val: 94 },
-        { label: "Licensing Flexibility", val: 85 }
+        { label: "Creative Direction", tag: "HUMAN-AUTHORED", val: 100 },
+        { label: "Native Engineering", tag: "UE5 & UNITY", val: 95 },
+        { label: "Workflow Clarity", tag: "TRANSPARENT", val: 94 }
       ],
-      note: "Physical touchpoints deepen fandom while adding non-dilutive brand revenue."
+      note: "Designed for Steam transparency guidelines and clean copyright ownership."
     },
     audio: {
       code: "LOADED // CARTRIDGE 03 OF 04",
-      horizon: "WORLD EXTENSION",
-      title: "Soundtracks, Artbooks & Lore",
-      desc: "Handcrafted dark-whimsical aesthetics naturally support collector vinyl pressings, hardcover illustration books, seasonal zines, and narrative companions across mediums.",
+      horizon: "PLAYER ACQUISITION",
+      title: "Accessible Pricing Edge",
+      desc: "By building leanly without bloated legacy overhead, CreepyCute brings handcrafted atmosphere and distinct original worlds to players at accessible price points that reduce purchase friction.",
       bars: [
-        { label: "Collector Appeal", val: 90 },
-        { label: "Cross-Media Readiness", val: 93 },
-        { label: "Brand Prestige", val: 95 }
+        { label: "Buyer Friction", tag: "LOW FRICTION", val: 93 },
+        { label: "Shareable Identity", tag: "ORGANIC REACH", val: 96 },
+        { label: "Platform Reach", tag: "MULTI-PLATFORM", val: 90 }
       ],
-      note: "Every universe is architected to outlive a single release window."
+      note: "Full pricing tiers and scenario modeling are shared privately upon request."
     },
     community: {
       code: "LOADED // CARTRIDGE 04 OF 04",
-      horizon: "DISCOVERY ENGINE",
-      title: "Organic Creator & Fan Momentum",
-      desc: "Visual contrast—cute juxtaposed with uncanny—earns organic shares, fan art, and creator curiosity, dramatically reducing dependence on costly paid acquisition.",
+      horizon: "DEAL FLEXIBILITY",
+      title: "Independent or In-House Pod",
+      desc: "We partner flexibly with Gaming & AI VCs, accelerators, public programs in Spain, or major platforms and publishers seeking a turnkey two-person AI-native game pod operating from Europe.",
       bars: [
-        { label: "Scroll-Stop Contrast", val: 97 },
-        { label: "Fan-Art Potential", val: 95 },
-        { label: "Crossover Audience", val: 91 }
+        { label: "Independent Studio", tag: "PRE-SEED READY", val: 95 },
+        { label: "Strategic Integration", tag: "IN-HOUSE POD", val: 92 },
+        { label: "Regional Advantage", tag: "SPAIN -> GLOBAL", val: 94 }
       ],
-      note: "Bridges cozy-community loyalty with atmospheric gothic intrigue."
+      note: "Let's align on the partnership model that best fits your thesis."
     }
   };
 
@@ -364,7 +364,7 @@ const CONFIG = {
       data.bars.forEach((b, i) => {
         const idx = i + 1;
         document.getElementById(`bar-label-${idx}`).textContent = b.label;
-        document.getElementById(`bar-val-${idx}`).textContent = `${b.val}%`;
+        document.getElementById(`bar-val-${idx}`).textContent = b.tag;
         document.getElementById(`bar-fill-${idx}`).style.width = `${b.val}%`;
       });
 
@@ -410,27 +410,27 @@ const CONFIG = {
   const PHASES = [
     {
       status: "PHASE 01 // ACTIVE NOW",
-      title: "Foundation & Capitalization",
-      desc: "Establishing core studio infrastructure, locking the creative bible, and welcoming aligned early-stage investors who share our long-term IP conviction.",
-      bullets: ["Studio governance setup", "Original IP bible lock", "Seed financing round"]
+      title: "Full-Time Transition & Studio Setup",
+      desc: "Equipping the CreepyCute studio in Spain, transitioning both co-founders to full-time dedication, and formalizing strategic Pre-Seed, accelerator, or In-House Pod partnerships.",
+      bullets: ["Dedicated UE5 & AI workstations", "Full-time co-founder commitment", "Aligned early partners"]
     },
     {
       status: "PHASE 02 // UPCOMING",
-      title: "Proof of Craft & Validation",
-      desc: "Locking our stylized art and production pipelines while demonstrating schedule predictability through private milestone reviews with partners.",
-      bullets: ["Pipeline & art target lock", "Internal quality gates", "Private partner briefings"]
+      title: "Debut Slate Delivery",
+      desc: "Finalizing Liturgies of the Abyss (Unity) and advancing El Despertar del Abismo (UE5 C++) toward partner review, localization polish, and global PC storefront launch.",
+      bullets: ["Unity debut completion", "UE5 vertical progression", "Transparent Steam readiness"]
     },
     {
       status: "PHASE 03 // PLANNED",
-      title: "Brand Reveal & Community",
-      desc: "Introducing CreepyCute to global audiences through cohesive visual storytelling, storefront presence, and strategic co-publishing evaluation.",
-      bullets: ["Public studio debut", "Audience & wishlist engine", "Co-publishing optionality"]
+      title: "Dual-Cadence Portfolio Expansion",
+      desc: "Activating our repeatable studio cadence—combining rapid indie experiments for community learning with periodic flagship original worlds across our unified pipeline.",
+      bullets: ["Repeatable indie cadence", "Periodic flagship releases", "Growing back-catalog"]
     },
     {
       status: "PHASE 04 // PLANNED",
-      title: "Full Production & Franchise",
-      desc: "Scaling disciplined production toward multi-platform global launch, followed by measured collectibles, audio, print, and sequel expansion.",
-      bullets: ["Full production & QA", "Global launch campaign", "Transmedia IP extensions"]
+      title: "Multi-Platform & Franchise Scale",
+      desc: "Extending proven original universes to console ecosystems alongside physical collectibles, soundtracks, artbooks, and long-term licensing collaborations.",
+      bullets: ["Console platform ports", "Collectibles & audio", "Durable studio franchise"]
     }
   ];
 
