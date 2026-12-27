@@ -18,7 +18,10 @@ Interactive 16-bit pixel-art Pre-Seed dossier for **CreepyCute**, a two-person, 
 
 ## Legal & Privacy Compliance
 
-- `privacy.html` — Global Privacy Policy (EU GDPR, Spain LOPDGDD, UK GDPR, California CCPA/CPRA, US state laws, Global Privacy Control, Canada PIPEDA, Brazil LGPD, Colombia Ley 1581).
+- `privacy.html` — Global Website Privacy Policy (EU GDPR, Spain LOPDGDD, UK GDPR, California CCPA/CPRA, US state laws, Global Privacy Control, Canada PIPEDA, Brazil LGPD, Colombia Ley 1581).
+- `game-privacy.html` — All-Platform Games & Players Privacy Policy (Android / Google Play, iOS / App Store, Steam, Xbox, PlayStation, Nintendo Switch, Epic) covering mobile ads, IAP, and children's privacy.
+- `eula.html` — Game End User License Agreement (EULA), virtual items / microtransactions, Apple App Store & platform-specific clauses, and creator streaming policy.
+- `account-deletion.html` — Player Data & Account Deletion Portal (mandatory Google Play & Apple App Store URL).
 - `terms.html` — Terms of Use, Confidentiality (Pre-NDA), Intellectual Property & Global Securities Disclaimer.
 - `cookies.html` — Cookie & Local Storage Policy (EU ePrivacy, Spain LSSI-CE Art. 22.2, UK PECR).
 - `legal.html` — Legal Notice (Spain LSSI-CE Art. 10), AI Transparency Statement & WCAG Accessibility Statement.

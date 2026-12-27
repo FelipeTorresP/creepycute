@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-mood="twilight">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Data &amp; Account Deletion — CreepyCute Studio</title>
+  <meta name="description" content="Official account deletion, player data removal, and ad opt-out portal for CreepyCute Studio games across Android (Google Play), iOS (App Store), PC, and consoles.">
+  <meta name="theme-color" content="#0E0A16">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header is-scrolled" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CreepyCute Studio Home">
+        <canvas class="brand__sprite" data-pixel-sprite="mini-owl" aria-hidden="true"></canvas>
+        <span class="brand__wordmark">Creepy<span>Cute</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Legal navigation">
+        <a href="game-privacy.html">Game Privacy</a>
+        <a href="eula.html">Game EULA</a>
+        <a href="account-deletion.html" class="is-active">Data Deletion</a>
+        <a href="privacy.html">Site Privacy</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="mood-switcher" role="group" aria-label="Lighting mood">
+          <button type="button" class="mood-btn mood-btn--twilight is-active" data-mood-btn="twilight" title="Twilight Rose" aria-label="Twilight Rose Mood"></button>
+          <button type="button" class="mood-btn mood-btn--bloodmoon" data-mood-btn="bloodmoon" title="Blood Moon" aria-label="Blood Moon Mood"></button>
+          <button type="button" class="mood-btn mood-btn--ghosthour" data-mood-btn="ghosthour" title="Ghost Hour" aria-label="Ghost Hour Mood"></button>
+        </div>
+        <a href="index.html" class="px-btn px-btn--secondary px-btn--sm">&larr; Back to Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-main" id="main-content">
+    <div class="container">
+      <div class="legal-hero">
+        <div class="room-tag">
+          <span class="room-tag__dot" aria-hidden="true"></span>
+          <span>Google Play &bull; Apple App Store &bull; GDPR &bull; CCPA/CPRA</span>
+        </div>
+        <h1 class="room-title">Player Data &amp; <span>Account Deletion</span></h1>
+        <p class="room-lead">
+          Use this page to remove local or cloud game saves, opt out of personalized mobile ads, or submit a formal request to delete any account or player data associated with <strong>CreepyCute Studio</strong> games on any platform.
+        </p>
+        <nav class="legal-toc" aria-label="Legal and policy documents">
+          <a href="privacy.html">Website Privacy</a>
+          <a href="game-privacy.html">Games Privacy</a>
+          <a href="eula.html">Game EULA &amp; IAP</a>
+          <a href="account-deletion.html" class="is-active">Data Deletion</a>
+          <a href="terms.html">Site Terms</a>
+          <a href="cookies.html">Cookies</a>
+          <a href="legal.html">Legal Notice</a>
+        </nav>
+      </div>
+
+      <div class="legal-stack">
+        <article class="pixel-box legal-card">
+          <h2>1. Instant Self-Service Steps (No Studio Account Games)</h2>
+          <p>
+            Most CreepyCute games do not require creating a separate studio account. You can remove data immediately on your device:
+          </p>
+          <ul>
+            <li><strong>Android (Google Play):</strong> Open <em>Settings &rarr; Apps &rarr; [Game Name] &rarr; Storage &rarr; Clear Storage</em>, then remove cloud progress via <em>Google Play Games &rarr; Settings &rarr; Delete Play Games account &amp; data</em>. To reset/delete your Advertising ID, go to <em>Settings &rarr; Privacy &rarr; Ads</em>.</li>
+            <li><strong>iOS (App Store):</strong> Delete the app from your Home Screen to clear local saves. Remove Game Center / iCloud data via <em>Settings &rarr; [Your Name] &rarr; iCloud &rarr; Manage Storage</em>, and manage tracking via <em>Settings &rarr; Privacy &amp; Security &rarr; Tracking</em>.</li>
+            <li><strong>PC &amp; Consoles (Steam, Xbox, PlayStation, Nintendo Switch, Epic):</strong> Delete local save files or console saved data through your system storage settings, and manage cloud saves inside your storefront account.</li>
+          </ul>
+        </article>
+
+        <article class="pixel-box pixel-box--glow legal-card">
+          <h2>2. Submit a Data or Account Deletion Request</h2>
+          <p>
+            If a game created an optional studio account, support record, or diagnostic profile&mdash;or if you are a parent requesting removal of a child&rsquo;s data&mdash;submit the request below.
+          </p>
+
+          <form id="deletion-form" data-deletion-form novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="del-game">Game Title <span class="req">*</span></label>
+                <input type="text" id="del-game" name="game" placeholder="e.g., Liturgies of the Abyss" required>
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="del-platform">Platform <span class="req">*</span></label>
+                <select id="del-platform" name="platform" required>
+                  <option value="">Select platform...</option>
+                  <option value="Android (Google Play)">Android (Google Play)</option>
+                  <option value="iOS (Apple App Store)">iOS (Apple App Store)</option>
+                  <option value="PC (Steam / Epic / itch.io)">PC (Steam / Epic / itch.io)</option>
+                  <option value="Xbox">Xbox</option>
+                  <option value="PlayStation">PlayStation</option>
+                  <option value="Nintendo Switch">Nintendo Switch</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="del-email">Your Email Address <span class="req">*</span></label>
+                <input type="email" id="del-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="del-id">Optional Player / Support ID</label>
+                <input type="text" id="del-id" name="playerId" placeholder="Optional ID shown in game settings">
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="del-type">Request Type <span class="req">*</span></label>
+              <select id="del-type" name="requestType" required>
+                <option value="">Select request type...</option>
+                <option value="Delete All Account & Player Data">Delete All Account &amp; Player Data</option>
+                <option value="Opt-Out of Personalized Ads / Data Sharing">Opt-Out of Personalized Ads / Data Sharing</option>
+                <option value="Request Data Export / Copy">Request Data Export / Copy</option>
+                <option value="Delete Child's Data (Parent / Guardian)">Delete Child&rsquo;s Data (Parent / Guardian)</option>
+              </select>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="consent-field field">
+              <label class="consent-label" for="del-consent">
+                <input type="checkbox" id="del-consent" name="consent" required>
+                <span>I confirm I am the owner (or parent/legal guardian) of this request and consent to CreepyCute Studio processing this message solely to verify and fulfill my privacy request under the <a href="game-privacy.html">Games Privacy Policy</a>. <span class="req">*</span></span>
+              </label>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="px-btn px-btn--primary px-btn--full">
+              Prepare Deletion Request &rarr;
+            </button>
+          </form>
+
+          <div class="form-confirmation" id="deletion-form-confirmation" hidden></div>
+        </article>
+
+        <article class="pixel-box legal-card">
+          <h2>3. What Is Deleted vs. Retained &amp; Timeline</h2>
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th>Data Type</th>
+                  <th>Action Upon Verified Request</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Studio Account / Profile (if any)</strong></td>
+                  <td>Permanently Deleted</td>
+                  <td>Removed from studio-managed systems</td>
+                </tr>
+                <tr>
+                  <td><strong>Player Support Emails &amp; Bug Logs</strong></td>
+                  <td>Permanently Deleted</td>
+                  <td>Erased except where required by law</td>
+                </tr>
+                <tr>
+                  <td><strong>Platform Purchase Records</strong></td>
+                  <td>Held by Storefront</td>
+                  <td>Google Play, Apple, Steam, Microsoft, Sony &amp; Nintendo retain receipts independently for tax, refund &amp; anti-fraud duties</td>
+                </tr>
+                <tr>
+                  <td><strong>Aggregated / Anonymized Crash Metrics</strong></td>
+                  <td>Retained Anonymously</td>
+                  <td>Cannot be linked back to any individual player</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="legal-note">
+            <strong>Response Timeline:</strong> We verify and complete requests promptly&mdash;typically within <strong>30 calendar days</strong> (GDPR / UK GDPR / LOPDGDD) or <strong>45 calendar days</strong> (California CCPA/CPRA), free of charge. You may also email <a href="mailto:founders@creepycute.games">founders@creepycute.games</a> directly with the subject <code>Data Deletion Request</code>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 CreepyCute Studio. All rights reserved.</p>
+        <div class="legal-footer-links">
+          <a href="index.html">Studio Home</a>
+          <a href="privacy.html">Site Privacy</a>
+          <a href="game-privacy.html">Games Privacy</a>
+          <a href="eula.html">Game EULA</a>
+          <a href="account-deletion.html">Data Deletion</a>
+          <a href="terms.html">Site Terms</a>
+          <a href="cookies.html">Cookies</a>
+          <a href="legal.html">Legal Notice</a>
+          <button type="button" class="footer-link-btn" data-open-privacy-modal>Your Privacy Choices</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Preferences Modal -->
+  <div class="modal" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" aria-hidden="true">
+    <div class="modal__backdrop" data-close-privacy-modal></div>
+    <div class="pixel-box pixel-box--glow modal__dialog" tabindex="-1">
+      <button type="button" class="modal__close" data-close-privacy-modal aria-label="Close privacy settings">X</button>
+      <div class="modal__eyebrow">GDPR &bull; LSSI-CE &bull; CCPA/CPRA</div>
+      <h2 id="privacy-modal-title">Your Privacy Choices</h2>
+      <p class="modal__lead">CreepyCute&rsquo;s website uses zero analytics or ad trackers. Manage optional browser preferences below.</p>
+      <div class="gpc-status" id="gpc-status" hidden>
+        &#9679; GLOBAL PRIVACY CONTROL (GPC) SIGNAL DETECTED &mdash; NON-ESSENTIAL PREFERENCES KEPT OFF
+      </div>
+      <div class="pref-list">
+        <div class="pref-row">
+          <div><strong>Strictly Necessary</strong><span>Remembers your privacy choice locally (<code>cc_privacy_prefs</code>).</span></div>
+          <span class="pref-locked">ALWAYS ON</span>
+        </div>
+        <div class="pref-row">
+          <div><strong>Functional Mood Memory</strong><span>Saves your chosen lighting mood (<code>cc_mood</code>) across visits.</span></div>
+          <label class="px-switch"><input type="checkbox" id="pref-functional"><span class="px-switch__track"></span></label>
+        </div>
+        <div class="pref-row">
+          <div><strong>Analytics &amp; Ad Trackers</strong><span>No third-party analytics, pixels, or cross-site trackers exist on this website.</span></div>
+          <span class="pref-locked pref-locked--off">NONE USED</span>
+        </div>
+        <div class="pref-row">
+          <div><strong>US Do Not Sell or Share</strong><span>Website data is never sold or shared for advertising.</span></div>
+          <span class="pref-locked">HONORED</span>
+        </div>
+      </div>
+      <div class="pref-actions">
+        <button type="button" class="px-btn px-btn--secondary px-btn--sm" id="pref-essential-btn">Essential Only</button>
+        <button type="button" class="px-btn px-btn--primary px-btn--sm" id="pref-save-btn">Save Choices</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="pixel-art.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

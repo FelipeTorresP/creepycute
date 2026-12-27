@@ -1006,4 +1006,89 @@ const CONFIG = {
       if (confirmEl) renderConfirm(confirmEl, form, data, "fallback");
     });
   });
+
+  /* ------------------------------------------------------------------------
+     Player Data & Account Deletion Request Form (account-deletion.html)
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll("[data-deletion-form]").forEach((form) => {
+    const confirmEl = document.getElementById("deletion-form-confirmation");
+
+    form.querySelectorAll("input, select, textarea").forEach((c) => {
+      c.addEventListener("input", () => clearErr(c));
+      c.addEventListener("change", () => clearErr(c));
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const gameIn = form.querySelector("[name='game']");
+      const platformIn = form.querySelector("[name='platform']");
+      const emailIn = form.querySelector("[name='email']");
+      const idIn = form.querySelector("[name='playerId']");
+      const typeIn = form.querySelector("[name='requestType']");
+      const consentIn = form.querySelector("[name='consent']");
+
+      let ok = true;
+      if (!gameIn.value.trim()) { setErr(gameIn, "Please enter the game title."); ok = false; }
+      if (!platformIn.value) { setErr(platformIn, "Please select a platform."); ok = false; }
+      if (!emailIn.value.trim()) { setErr(emailIn, "Please enter your email address."); ok = false; }
+      else if (!isValidEmail(emailIn.value)) { setErr(emailIn, "Please enter a valid email address."); ok = false; }
+      if (!typeIn.value) { setErr(typeIn, "Please select a request type."); ok = false; }
+      if (consentIn && !consentIn.checked) {
+        setErr(consentIn, "Please confirm ownership and consent to proceed.");
+        ok = false;
+      }
+      if (!ok) return;
+
+      const game = gameIn.value.trim();
+      const platform = platformIn.value;
+      const email = emailIn.value.trim();
+      const playerId = idIn ? idIn.value.trim() : "";
+      const requestType = typeIn.value;
+
+      const bodyText = [
+        "Hello CreepyCute Studio Privacy Desk,",
+        "",
+        `I am submitting the following player privacy request under the Games Privacy Policy:`,
+        "",
+        `Request Type: ${requestType}`,
+        `Game Title: ${game}`,
+        `Platform: ${platform}`,
+        `Contact Email: ${email}`,
+        playerId ? `Player / Support ID: ${playerId}` : null,
+        "",
+        "Please confirm receipt and next steps."
+      ].filter((l) => l !== null).join("\n");
+
+      const subject = encodeURIComponent(`[Data Deletion Request] ${game} (${platform})`);
+      const mailto = `mailto:${CONFIG.studioEmail}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+      if (confirmEl) {
+        confirmEl.innerHTML = `
+          <div class="form-confirmation__badge">&#9679; REQUEST PREPARED</div>
+          <h4>Ready to send for ${escapeHtml(game)}.</h4>
+          <p>Open your email client below to submit this request directly to <strong>${escapeHtml(CONFIG.studioEmail)}</strong>, or copy the formatted text.</p>
+          <div class="confirmation-actions">
+            <a href="${mailto}" class="px-btn px-btn--primary px-btn--sm">Open Email Client</a>
+            <button type="button" class="px-btn px-btn--secondary px-btn--sm" data-copy-del-summary>Copy Request</button>
+          </div>
+          <button type="button" class="confirmation-reset">Edit request</button>
+        `;
+        const copyBtn = confirmEl.querySelector("[data-copy-del-summary]");
+        if (copyBtn) copyBtn.addEventListener("click", () => copyText(bodyText, "Deletion request copied!"));
+        const resetBtn = confirmEl.querySelector(".confirmation-reset");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            confirmEl.hidden = true;
+            confirmEl.innerHTML = "";
+            form.hidden = false;
+          });
+        }
+        form.hidden = true;
+        confirmEl.hidden = false;
+      }
+
+      playSfx("chime");
+      showToast("Data request ready to send");
+    });
+  });
 })();
