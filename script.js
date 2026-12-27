@@ -191,8 +191,48 @@ const CONFIG = {
   });
 
   /* ------------------------------------------------------------------------
-     Live Lighting Mood Switcher
+     Privacy Preferences, GPC Signal & Cookie Banner (GDPR / LSSI-CE / CCPA)
      ------------------------------------------------------------------------ */
+  const PREFS_KEY = "cc_privacy_prefs";
+  const MOOD_KEY = "cc_mood";
+  const gpcActive = navigator.globalPrivacyControl === true;
+
+  function loadPrefs() {
+    try {
+      const raw = window.localStorage.getItem(PREFS_KEY);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  }
+
+  function savePrefs(functional) {
+    const record = {
+      necessary: true,
+      functional: Boolean(functional),
+      gpc: gpcActive,
+      updatedAt: new Date().toISOString()
+    };
+    try {
+      window.localStorage.setItem(PREFS_KEY, JSON.stringify(record));
+      if (!record.functional) {
+        window.localStorage.removeItem(MOOD_KEY);
+      } else {
+        const curMood = document.documentElement.getAttribute("data-mood") || "twilight";
+        window.localStorage.setItem(MOOD_KEY, curMood);
+      }
+    } catch {
+      // Storage unavailable (private mode); silently continue
+    }
+    return record;
+  }
+
+  function canStoreMood() {
+    const prefs = loadPrefs();
+    return Boolean(prefs && prefs.functional);
+  }
+
   const moodBtns = Array.from(document.querySelectorAll("[data-mood-btn]"));
   const MOOD_NAMES = {
     twilight: "Twilight Rose",
@@ -200,17 +240,124 @@ const CONFIG = {
     ghosthour: "Ghost Hour"
   };
 
+  function applyMood(mood, persist) {
+    if (!mood || !MOOD_NAMES[mood]) return;
+    document.documentElement.setAttribute("data-mood", mood);
+    moodBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-mood-btn") === mood));
+    document.dispatchEvent(new CustomEvent("creepycute:mood", { detail: { mood } }));
+    if (persist && canStoreMood()) {
+      try {
+        window.localStorage.setItem(MOOD_KEY, mood);
+      } catch {}
+    }
+  }
+
+  // Restore mood only when visitor opted in to functional preferences (and GPC is not blocking)
+  if (!gpcActive && canStoreMood()) {
+    try {
+      const savedMood = window.localStorage.getItem(MOOD_KEY);
+      if (savedMood && MOOD_NAMES[savedMood]) applyMood(savedMood, false);
+    } catch {}
+  }
+
   moodBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const mood = btn.getAttribute("data-mood-btn");
       if (!mood) return;
-      document.documentElement.setAttribute("data-mood", mood);
-      moodBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-      document.dispatchEvent(new CustomEvent("creepycute:mood", { detail: { mood } }));
+      applyMood(mood, true);
       playSfx("lamp");
       showToast(`Mood: ${MOOD_NAMES[mood] || mood}`);
     });
   });
+
+  const cookieBanner = document.getElementById("cookie-banner");
+  const privacyModal = document.getElementById("privacy-modal");
+  const prefFunctional = document.getElementById("pref-functional");
+  const gpcStatusEl = document.getElementById("gpc-status");
+
+  if (gpcStatusEl && gpcActive) {
+    gpcStatusEl.hidden = false;
+  }
+
+  if (cookieBanner) {
+    const existing = loadPrefs();
+    if (!existing && !gpcActive) {
+      cookieBanner.hidden = false;
+    } else if (!existing && gpcActive) {
+      // Automatically honor Global Privacy Control signal
+      savePrefs(false);
+    }
+  }
+
+  function openPrivacyModal() {
+    if (!privacyModal) return;
+    const prefs = loadPrefs();
+    if (prefFunctional) {
+      prefFunctional.checked = prefs ? Boolean(prefs.functional) : false;
+    }
+    privacyModal.classList.add("is-open");
+    privacyModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    playSfx("chime");
+  }
+
+  function closePrivacyModal() {
+    if (!privacyModal) return;
+    privacyModal.classList.remove("is-open");
+    privacyModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+  }
+
+  document.querySelectorAll("[data-open-privacy-modal]").forEach((btn) => {
+    btn.addEventListener("click", openPrivacyModal);
+  });
+  document.querySelectorAll("[data-close-privacy-modal]").forEach((btn) => {
+    btn.addEventListener("click", closePrivacyModal);
+  });
+
+  const cookieAcceptBtn = document.getElementById("cookie-accept-btn");
+  if (cookieAcceptBtn) {
+    cookieAcceptBtn.addEventListener("click", () => {
+      savePrefs(true);
+      if (cookieBanner) cookieBanner.hidden = true;
+      playSfx("chime");
+      showToast("Preferences saved: Functional mood memory ON");
+    });
+  }
+
+  const cookieEssentialBtn = document.getElementById("cookie-essential-btn");
+  if (cookieEssentialBtn) {
+    cookieEssentialBtn.addEventListener("click", () => {
+      savePrefs(false);
+      if (cookieBanner) cookieBanner.hidden = true;
+      playSfx("tick");
+      showToast("Preferences saved: Essential only");
+    });
+  }
+
+  const prefEssentialBtn = document.getElementById("pref-essential-btn");
+  if (prefEssentialBtn) {
+    prefEssentialBtn.addEventListener("click", () => {
+      savePrefs(false);
+      if (prefFunctional) prefFunctional.checked = false;
+      if (cookieBanner) cookieBanner.hidden = true;
+      closePrivacyModal();
+      playSfx("tick");
+      showToast("Essential storage only saved");
+    });
+  }
+
+  const prefSaveBtn = document.getElementById("pref-save-btn");
+  if (prefSaveBtn) {
+    prefSaveBtn.addEventListener("click", () => {
+      const enabled = prefFunctional ? prefFunctional.checked : false;
+      savePrefs(enabled);
+      if (cookieBanner) cookieBanner.hidden = true;
+      closePrivacyModal();
+      playSfx("chime");
+      showToast(enabled ? "Functional mood memory enabled" : "Essential storage only saved");
+    });
+  }
 
   /* ------------------------------------------------------------------------
      Clipboard Helper
@@ -699,7 +846,8 @@ const CONFIG = {
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (deckModal && deckModal.classList.contains("is-open")) closeDeckModal();
+      if (privacyModal && privacyModal.classList.contains("is-open")) closePrivacyModal();
+      else if (deckModal && deckModal.classList.contains("is-open")) closeDeckModal();
       else if (scoutModal && scoutModal.classList.contains("is-open")) closeScoutModal();
       else if (mobileNav && mobileNav.classList.contains("is-open")) setMobileMenu(false);
     }
@@ -804,6 +952,7 @@ const CONFIG = {
       const emailIn = form.querySelector("[name='email']");
       const roleIn = form.querySelector("[name='role']");
       const msgIn = form.querySelector("[name='message']");
+      const consentIn = form.querySelector("[name='consent']");
       const submitBtn = form.querySelector("button[type='submit']");
 
       let ok = true;
@@ -813,6 +962,10 @@ const CONFIG = {
       if (!roleIn.value) { setErr(roleIn, "Select an organization type."); ok = false; }
       if (msgIn && msgIn.hasAttribute("required") && !msgIn.value.trim()) {
         setErr(msgIn, "Please include a short note.");
+        ok = false;
+      }
+      if (consentIn && !consentIn.checked) {
+        setErr(consentIn, "Please accept the Privacy Policy and Terms to continue.");
         ok = false;
       }
       if (!ok) return;

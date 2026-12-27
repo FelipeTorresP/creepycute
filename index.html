@@ -705,10 +705,20 @@
                 <span class="field-error" aria-live="polite"></span>
               </div>
 
+              <div class="consent-field field">
+                <label class="consent-label" for="inv-consent">
+                  <input type="checkbox" id="inv-consent" name="consent" required>
+                  <span>I have read the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>, and I consent to CreepyCute processing my inquiry to respond and share requested materials. <span class="req">*</span></span>
+                </label>
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+
               <button type="submit" class="px-btn px-btn--primary px-btn--full">
                 Request Materials &amp; Briefing &rarr;
               </button>
-              <p class="form-note">All inquiries are handled confidentially by Felipe &amp; Jessica.</p>
+              <p class="form-note form-layer-info">
+                <strong>Data Controller:</strong> CreepyCute Studio (Spain, EU) &bull; <strong>Purpose:</strong> Respond to your inquiry &bull; <strong>Rights:</strong> Access, deletion &amp; more in our <a href="privacy.html">Privacy Policy</a>.
+              </p>
             </form>
 
             <div class="form-confirmation" id="investor-form-confirmation" hidden></div>
@@ -765,6 +775,16 @@
             </ul>
           </div>
           <div class="footer-col">
+            <h4>Legal &amp; Privacy</h4>
+            <ul>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms &amp; Securities</a></li>
+              <li><a href="cookies.html">Cookie Policy</a></li>
+              <li><a href="legal.html">Legal Notice (EU/ES)</a></li>
+              <li><button type="button" class="footer-link-btn" data-open-privacy-modal>Your Privacy Choices</button></li>
+            </ul>
+          </div>
+          <div class="footer-col">
             <h4>Direct</h4>
             <ul>
               <li><a href="mailto:founders@creepycute.games">founders@creepycute.games</a></li>
@@ -777,7 +797,7 @@
 
       <div class="footer-bottom">
         <p>&copy; 2026 CreepyCute Studio. All rights reserved.</p>
-        <p>Informational overview only; does not constitute a public offering of securities.</p>
+        <p>No tracking cookies &bull; We never sell personal data (GDPR / CCPA) &bull; Informational overview only; not an offer of securities.</p>
       </div>
     </div>
   </footer>
@@ -830,9 +850,19 @@
           <textarea id="mod-message" name="message" rows="2" placeholder="Path A (Pre-Seed), Path B (In-House Pod), or private builds?"></textarea>
           <span class="field-error" aria-live="polite"></span>
         </div>
+        <div class="consent-field field">
+          <label class="consent-label" for="mod-consent">
+            <input type="checkbox" id="mod-consent" name="consent" required>
+            <span>I have read the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>, and I consent to CreepyCute processing my request. <span class="req">*</span></span>
+          </label>
+          <span class="field-error" aria-live="polite"></span>
+        </div>
         <button type="submit" class="px-btn px-btn--primary px-btn--full">
           Send Deck Request &rarr;
         </button>
+        <p class="form-note form-layer-info">
+          <strong>Controller:</strong> CreepyCute Studio (Spain) &bull; We never sell or share your data.
+        </p>
       </form>
 
       <div class="form-confirmation" id="modal-deck-confirmation" hidden></div>
@@ -855,6 +885,74 @@
       </button>
     </div>
   </div>
+
+  <!-- Privacy Preferences Modal (GDPR / LSSI-CE / CCPA/CPRA) -->
+  <div class="modal" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" aria-hidden="true">
+    <div class="modal__backdrop" data-close-privacy-modal></div>
+    <div class="pixel-box pixel-box--glow modal__dialog" tabindex="-1">
+      <button type="button" class="modal__close" data-close-privacy-modal aria-label="Close privacy settings">X</button>
+      <div class="modal__eyebrow">GDPR &bull; LSSI-CE &bull; CCPA/CPRA</div>
+      <h2 id="privacy-modal-title">Your Privacy Choices</h2>
+      <p class="modal__lead">
+        CreepyCute uses zero analytics or ad trackers. Manage optional browser preferences below.
+      </p>
+      <div class="gpc-status" id="gpc-status" hidden>
+        &#9679; GLOBAL PRIVACY CONTROL (GPC) SIGNAL DETECTED &mdash; NON-ESSENTIAL PREFERENCES KEPT OFF
+      </div>
+      <div class="pref-list">
+        <div class="pref-row">
+          <div>
+            <strong>Strictly Necessary</strong>
+            <span>Remembers your privacy choice locally (<code>cc_privacy_prefs</code>).</span>
+          </div>
+          <span class="pref-locked">ALWAYS ON</span>
+        </div>
+        <div class="pref-row">
+          <div>
+            <strong>Functional Mood Memory</strong>
+            <span>Saves your chosen lighting mood (<code>cc_mood</code>) across visits.</span>
+          </div>
+          <label class="px-switch">
+            <input type="checkbox" id="pref-functional">
+            <span class="px-switch__track"></span>
+          </label>
+        </div>
+        <div class="pref-row">
+          <div>
+            <strong>Analytics &amp; Ad Trackers</strong>
+            <span>No third-party analytics, pixels, or cross-site trackers exist on this site.</span>
+          </div>
+          <span class="pref-locked pref-locked--off">NONE USED</span>
+        </div>
+        <div class="pref-row">
+          <div>
+            <strong>US Do Not Sell or Share</strong>
+            <span>Personal data is never sold or shared for advertising.</span>
+          </div>
+          <span class="pref-locked">HONORED</span>
+        </div>
+      </div>
+      <div class="pref-actions">
+        <button type="button" class="px-btn px-btn--secondary px-btn--sm" id="pref-essential-btn">Essential Only</button>
+        <button type="button" class="px-btn px-btn--primary px-btn--sm" id="pref-save-btn">Save Choices</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Intrusive Cookie & Privacy Banner (Equal-Prominence Choices) -->
+  <aside class="pixel-box cookie-banner" id="cookie-banner" role="region" aria-label="Privacy and cookie preferences" hidden>
+    <div class="cookie-banner__text">
+      <strong>Privacy First &mdash; Zero Ad Trackers</strong>
+      <p>
+        We only use strictly necessary storage plus optional mood memory. No analytics, profiling, or data selling. See our <a href="privacy.html">Privacy Policy</a> &amp; <a href="cookies.html">Cookie Policy</a>.
+      </p>
+    </div>
+    <div class="cookie-banner__actions">
+      <button type="button" class="px-btn px-btn--secondary px-btn--sm" id="cookie-essential-btn">Essential Only</button>
+      <button type="button" class="px-btn px-btn--secondary px-btn--sm" data-open-privacy-modal>Preferences</button>
+      <button type="button" class="px-btn px-btn--primary px-btn--sm" id="cookie-accept-btn">Accept All</button>
+    </div>
+  </aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

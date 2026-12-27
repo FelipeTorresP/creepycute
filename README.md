@@ -15,3 +15,10 @@ Interactive 16-bit pixel-art Pre-Seed dossier for **CreepyCute**, a two-person, 
 5. **Post-Funding Overworld Roadmap** — 4-stage execution map (*Launch*, *Showcase*, *Scale*, *Compound*) navigated by our hopping owl scout.
 6. **Flexible Paths & Founding Party** — *Path A (Pre-Seed Equity / SAFE or Publishing)* and *Path B (Strategic In-House AI Game Studio Pod)*, plus co-founder profiles.
 7. **Async-First Investor Contact** — Pitch deck request modal, private materials checklist, and direct founder/partner emails (`founders@creepycute.games` · `partners@creepycute.games`).
+
+## Legal & Privacy Compliance
+
+- `privacy.html` — Global Privacy Policy (EU GDPR, Spain LOPDGDD, UK GDPR, California CCPA/CPRA, US state laws, Global Privacy Control, Canada PIPEDA, Brazil LGPD, Colombia Ley 1581).
+- `terms.html` — Terms of Use, Confidentiality (Pre-NDA), Intellectual Property & Global Securities Disclaimer.
+- `cookies.html` — Cookie & Local Storage Policy (EU ePrivacy, Spain LSSI-CE Art. 22.2, UK PECR).
+- `legal.html` — Legal Notice (Spain LSSI-CE Art. 10), AI Transparency Statement & WCAG Accessibility Statement.
