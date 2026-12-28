@@ -800,7 +800,7 @@
 
       <div class="footer-bottom">
         <p>&copy; 2026 CreepyCute Studio. All rights reserved.</p>
-        <p>No tracking cookies &bull; We never sell personal data (GDPR / CCPA) &bull; Informational overview only; not an offer of securities.</p>
+        <p>Opt-in analytics only &bull; Zero ad trackers &bull; We never sell personal data (GDPR / CCPA) &bull; Informational overview only; not an offer of securities.</p>
       </div>
     </div>
   </footer>
@@ -897,7 +897,7 @@
       <div class="modal__eyebrow">GDPR &bull; LSSI-CE &bull; CCPA/CPRA</div>
       <h2 id="privacy-modal-title">Your Privacy Choices</h2>
       <p class="modal__lead">
-        CreepyCute uses zero analytics or ad trackers. Manage optional browser preferences below.
+        Manage optional preferences below. Google Analytics 4 loads only if you opt in; zero advertising trackers are used.
       </p>
       <div class="gpc-status" id="gpc-status" hidden>
         &#9679; GLOBAL PRIVACY CONTROL (GPC) SIGNAL DETECTED &mdash; NON-ESSENTIAL PREFERENCES KEPT OFF
@@ -922,8 +922,18 @@
         </div>
         <div class="pref-row">
           <div>
-            <strong>Analytics &amp; Ad Trackers</strong>
-            <span>No third-party analytics, pixels, or cross-site trackers exist on this site.</span>
+            <strong>Analytics (Google Analytics 4)</strong>
+            <span>Optional aggregate visit &amp; interaction counts (<code>_ga</code>). Disabled until you accept.</span>
+          </div>
+          <label class="px-switch">
+            <input type="checkbox" id="pref-analytics">
+            <span class="px-switch__track"></span>
+          </label>
+        </div>
+        <div class="pref-row">
+          <div>
+            <strong>Advertising &amp; Retargeting</strong>
+            <span>No ad pixels, Google Signals, or cross-site tracking on this website.</span>
           </div>
           <span class="pref-locked pref-locked--off">NONE USED</span>
         </div>
@@ -945,9 +955,9 @@
   <!-- Non-Intrusive Cookie & Privacy Banner (Equal-Prominence Choices) -->
   <aside class="pixel-box cookie-banner" id="cookie-banner" role="region" aria-label="Privacy and cookie preferences" hidden>
     <div class="cookie-banner__text">
-      <strong>Privacy First &mdash; Zero Ad Trackers</strong>
+      <strong>Privacy First &mdash; Opt-In Analytics Only</strong>
       <p>
-        We only use strictly necessary storage plus optional mood memory. No analytics, profiling, or data selling. See our <a href="privacy.html">Privacy Policy</a> &amp; <a href="cookies.html">Cookie Policy</a>.
+        We use strictly necessary storage, plus optional mood memory and opt-in Google Analytics (disabled until you accept). Zero ad trackers or data selling. See our <a href="privacy.html">Privacy Policy</a> &amp; <a href="cookies.html">Cookie Policy</a>.
       </p>
     </div>
     <div class="cookie-banner__actions">

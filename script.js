@@ -14,6 +14,7 @@
 const CONFIG = {
   studioName: "CreepyCute Studio",
   studioEmail: "founders@creepycute.games",
+  gaMeasurementId: "G-NGPPXHV9C3",
   // Optional: paste a Formspree endpoint URL like "https://formspree.io/f/xxxxxxxx"
   formspreeEndpoint: ""
 };
@@ -207,10 +208,73 @@ const CONFIG = {
     }
   }
 
-  function savePrefs(functional) {
+  /* ------------------------------------------------------------------------
+     Optional Opt-In Google Analytics 4 (GDPR / AEPD / PECR / CCPA / GPC)
+     NEVER loads gtag.js until the visitor explicitly enables Analytics.
+     ------------------------------------------------------------------------ */
+  let gaLoaded = false;
+
+  function expireGaCookies() {
+    const hostParts = window.location.hostname.split(".");
+    const domains = ["", window.location.hostname];
+    if (hostParts.length >= 2) {
+      domains.push("." + hostParts.slice(-2).join("."));
+    }
+    document.cookie.split(";").forEach((pair) => {
+      const name = pair.split("=")[0].trim();
+      if (name === "_ga" || name.startsWith("_ga_")) {
+        domains.forEach((d) => {
+          const domAttr = d ? `; domain=${d}` : "";
+          document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domAttr}`;
+        });
+      }
+    });
+  }
+
+  function enableGA4() {
+    const id = CONFIG.gaMeasurementId;
+    if (!id) return;
+    window[`ga-disable-${id}`] = false;
+    if (gaLoaded) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", id, {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(script);
+  }
+
+  function disableGA4() {
+    const id = CONFIG.gaMeasurementId;
+    if (id) window[`ga-disable-${id}`] = true;
+    expireGaCookies();
+  }
+
+  function hasAnalyticsConsent() {
+    const prefs = loadPrefs();
+    return Boolean(prefs && prefs.analytics && !gpcActive);
+  }
+
+  function trackEvent(eventName, params = {}) {
+    if (!hasAnalyticsConsent() || typeof window.gtag !== "function") return;
+    try {
+      window.gtag("event", eventName, params);
+    } catch {}
+  }
+
+  function savePrefs(functional, analytics) {
+    const allowAnalytics = Boolean(analytics) && !gpcActive;
     const record = {
       necessary: true,
       functional: Boolean(functional),
+      analytics: allowAnalytics,
       gpc: gpcActive,
       updatedAt: new Date().toISOString()
     };
@@ -225,6 +289,8 @@ const CONFIG = {
     } catch {
       // Storage unavailable (private mode); silently continue
     }
+    if (allowAnalytics) enableGA4();
+    else disableGA4();
     return record;
   }
 
@@ -273,19 +339,24 @@ const CONFIG = {
   const cookieBanner = document.getElementById("cookie-banner");
   const privacyModal = document.getElementById("privacy-modal");
   const prefFunctional = document.getElementById("pref-functional");
+  const prefAnalytics = document.getElementById("pref-analytics");
   const gpcStatusEl = document.getElementById("gpc-status");
 
   if (gpcStatusEl && gpcActive) {
     gpcStatusEl.hidden = false;
   }
 
+  // Load GA4 ONLY if visitor already granted analytics consent (and GPC is inactive)
+  const initialPrefs = loadPrefs();
+  if (initialPrefs && initialPrefs.analytics && !gpcActive) {
+    enableGA4();
+  }
+
   if (cookieBanner) {
-    const existing = loadPrefs();
-    if (!existing && !gpcActive) {
+    if (!initialPrefs && !gpcActive) {
       cookieBanner.hidden = false;
-    } else if (!existing && gpcActive) {
-      // Automatically honor Global Privacy Control signal
-      savePrefs(false);
+    } else if (!initialPrefs && gpcActive) {
+      savePrefs(false, false);
     }
   }
 
@@ -294,6 +365,10 @@ const CONFIG = {
     const prefs = loadPrefs();
     if (prefFunctional) {
       prefFunctional.checked = prefs ? Boolean(prefs.functional) : false;
+    }
+    if (prefAnalytics) {
+      prefAnalytics.checked = prefs ? Boolean(prefs.analytics && !gpcActive) : false;
+      prefAnalytics.disabled = gpcActive;
     }
     privacyModal.classList.add("is-open");
     privacyModal.setAttribute("aria-hidden", "false");
@@ -318,17 +393,17 @@ const CONFIG = {
   const cookieAcceptBtn = document.getElementById("cookie-accept-btn");
   if (cookieAcceptBtn) {
     cookieAcceptBtn.addEventListener("click", () => {
-      savePrefs(true);
+      savePrefs(true, true);
       if (cookieBanner) cookieBanner.hidden = true;
       playSfx("chime");
-      showToast("Preferences saved: Functional mood memory ON");
+      showToast("All optional preferences enabled");
     });
   }
 
   const cookieEssentialBtn = document.getElementById("cookie-essential-btn");
   if (cookieEssentialBtn) {
     cookieEssentialBtn.addEventListener("click", () => {
-      savePrefs(false);
+      savePrefs(false, false);
       if (cookieBanner) cookieBanner.hidden = true;
       playSfx("tick");
       showToast("Preferences saved: Essential only");
@@ -338,8 +413,9 @@ const CONFIG = {
   const prefEssentialBtn = document.getElementById("pref-essential-btn");
   if (prefEssentialBtn) {
     prefEssentialBtn.addEventListener("click", () => {
-      savePrefs(false);
+      savePrefs(false, false);
       if (prefFunctional) prefFunctional.checked = false;
+      if (prefAnalytics) prefAnalytics.checked = false;
       if (cookieBanner) cookieBanner.hidden = true;
       closePrivacyModal();
       playSfx("tick");
@@ -350,12 +426,13 @@ const CONFIG = {
   const prefSaveBtn = document.getElementById("pref-save-btn");
   if (prefSaveBtn) {
     prefSaveBtn.addEventListener("click", () => {
-      const enabled = prefFunctional ? prefFunctional.checked : false;
-      savePrefs(enabled);
+      const funcOn = prefFunctional ? prefFunctional.checked : false;
+      const anaOn = prefAnalytics ? prefAnalytics.checked : false;
+      savePrefs(funcOn, anaOn);
       if (cookieBanner) cookieBanner.hidden = true;
       closePrivacyModal();
       playSfx("chime");
-      showToast(enabled ? "Functional mood memory enabled" : "Essential storage only saved");
+      showToast(anaOn || funcOn ? "Privacy preferences saved" : "Essential storage only saved");
     });
   }
 
@@ -387,6 +464,7 @@ const CONFIG = {
   document.querySelectorAll("[data-copy-email]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const email = btn.getAttribute("data-copy-email") || CONFIG.studioEmail;
+      trackEvent("copy_email", { target: email });
       copyText(email, `Copied ${email}`);
     });
   });
@@ -512,6 +590,7 @@ const CONFIG = {
       }
 
       playSfx(key === "legacy" ? "tick" : "cart");
+      trackEvent("model_switch", { mode: key });
       unlockCuriosity("model-sim");
     });
   });
@@ -573,6 +652,7 @@ const CONFIG = {
     }
     if (fromUser) {
       playSfx("cart");
+      trackEvent("pipeline_layer", { layer: key });
       unlockCuriosity("engine-flow");
     }
   }
@@ -644,6 +724,7 @@ const CONFIG = {
       }
 
       playSfx("lamp");
+      trackEvent("world_switch", { world: key });
       unlockCuriosity("worlds-vault");
     });
   });
@@ -657,6 +738,7 @@ const CONFIG = {
   function openVault() {
     if (!vaultCover || !vaultDossier) return;
     playSfx("crack");
+    trackEvent("wax_seal_open");
     unlockCuriosity("worlds-vault");
     if (breakSealBtn) breakSealBtn.classList.add("is-cracking");
     window.setTimeout(() => {
@@ -727,6 +809,7 @@ const CONFIG = {
     if (bulletsEl) bulletsEl.innerHTML = p.bullets.map((b) => `<li>${b}</li>`).join("");
     if (fromUser) {
       playSfx("hop");
+      trackEvent("roadmap_step", { stage: activePhase + 1 });
       unlockCuriosity("roadmap");
     }
   }
@@ -755,6 +838,7 @@ const CONFIG = {
         if (msgArea) msgArea.value = "Hi Felipe & Jessica — I'd love to discuss Path B (dedicated In-House AI Game Studio Pod) and review your private materials.";
       }
       playSfx("chime");
+      trackEvent("path_select", { path: pathKey });
       const target = document.getElementById("investors");
       if (target) target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
       window.setTimeout(() => {
@@ -813,6 +897,7 @@ const CONFIG = {
     deckModal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
     playSfx("chime");
+    trackEvent("deck_modal_open");
     window.setTimeout(() => {
       const inp = deckModal.querySelector("input");
       if (inp) inp.focus();
@@ -1002,6 +1087,7 @@ const CONFIG = {
       }
 
       playSfx("chime");
+      trackEvent("inquiry_submit", { org_type: data.role, form_id: form.id });
       showToast("Inquiry ready to send");
       if (confirmEl) renderConfirm(confirmEl, form, data, "fallback");
     });

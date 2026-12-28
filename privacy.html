@@ -79,7 +79,7 @@
         <article class="pixel-box legal-card">
           <h2>2. Personal Data We Process</h2>
           <p>
-            This website is a static informational studio dossier designed for minimal data processing. We do <strong>not</strong> run advertising pixels, third-party analytics trackers, behavioral profiling, or automated decision-making (GDPR Article 22).
+            This website is a static informational studio dossier designed for minimal data processing. We do <strong>not</strong> run advertising pixels, cross-site retargeting, behavioral profiling, or automated decision-making (GDPR Article 22). Optional aggregate website analytics via <strong>Google Analytics 4</strong> load <strong>only after your explicit opt-in consent</strong> (and remain disabled whenever Global Privacy Control is active).
           </p>
           <div class="legal-table-wrap">
             <table class="legal-table">
@@ -115,6 +115,12 @@
                   <td>Consent choice (<code>cc_privacy_prefs</code>) and optional theme mood (<code>cc_mood</code>)</td>
                   <td>Remembering your privacy choices and chosen visual lighting mood locally</td>
                   <td>Stored only in your browser</td>
+                </tr>
+                <tr>
+                  <td><strong>Optional Analytics (Opt-In Only)</strong></td>
+                  <td>Aggregate page views, non-PII interaction events, country, device category (Google Analytics 4, <code>G-NGPPXHV9C3</code>)</td>
+                  <td>Understanding aggregate interest in our studio dossier (IP anonymization enabled; Google Signals &amp; ad personalization disabled)</td>
+                  <td>Only collected if you explicitly accept Analytics</td>
                 </tr>
               </tbody>
             </table>
@@ -239,7 +245,7 @@
       <div class="modal__eyebrow">GDPR &bull; LSSI-CE &bull; CCPA/CPRA</div>
       <h2 id="privacy-modal-title">Your Privacy Choices</h2>
       <p class="modal__lead">
-        CreepyCute uses zero analytics or ad trackers. Manage optional browser preferences below.
+        Manage optional preferences below. Google Analytics 4 loads only if you opt in; zero advertising trackers are used.
       </p>
       <div class="gpc-status" id="gpc-status" hidden>
         &#9679; GLOBAL PRIVACY CONTROL (GPC) SIGNAL DETECTED &mdash; NON-ESSENTIAL PREFERENCES KEPT OFF
@@ -264,8 +270,18 @@
         </div>
         <div class="pref-row">
           <div>
-            <strong>Analytics &amp; Ad Trackers</strong>
-            <span>No third-party analytics, pixels, or cross-site trackers exist on this site.</span>
+            <strong>Analytics (Google Analytics 4)</strong>
+            <span>Optional aggregate visit &amp; interaction counts (<code>_ga</code>). Disabled until you accept.</span>
+          </div>
+          <label class="px-switch">
+            <input type="checkbox" id="pref-analytics">
+            <span class="px-switch__track"></span>
+          </label>
+        </div>
+        <div class="pref-row">
+          <div>
+            <strong>Advertising &amp; Retargeting</strong>
+            <span>No ad pixels, Google Signals, or cross-site tracking on this website.</span>
           </div>
           <span class="pref-locked pref-locked--off">NONE USED</span>
         </div>

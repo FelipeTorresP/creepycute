@@ -49,7 +49,7 @@
         </div>
         <h1 class="room-title">Cookie &amp; <span>Storage Policy</span></h1>
         <p class="room-lead">
-          We believe in clean, respectful browsing. <strong>creepycute.games</strong> uses <strong>zero tracking, analytics, or advertising cookies</strong>. Below is the complete inventory of local browser storage used on this site.
+          We believe in clean, respectful browsing. <strong>creepycute.games</strong> uses <strong>zero advertising or cross-site tracking cookies</strong>. Optional aggregate analytics (<strong>Google Analytics 4</strong>) load <strong>only after your explicit opt-in consent</strong>.
         </p>
         <nav class="legal-toc" aria-label="Legal and policy documents">
           <a href="privacy.html">Website Privacy</a>
@@ -91,11 +91,18 @@
                   <td>Remembers your chosen pixel lighting mood (<em>Twilight</em>, <em>Blood Moon</em>, or <em>Ghost Hour</em>)</td>
                   <td>Only stored if enabled; until cleared</td>
                 </tr>
+                <tr>
+                  <td><code>_ga</code> / <code>_ga_*</code></td>
+                  <td>First-Party Cookie (GA4)</td>
+                  <td>Analytics (Opt-In Only)</td>
+                  <td>Aggregate visit &amp; interaction metrics via Google Analytics 4 (<code>G-NGPPXHV9C3</code>; IP anonymized, Google Signals &amp; ad personalization disabled)</td>
+                  <td>Only set after opt-in; cleared if revoked</td>
+                </tr>
               </tbody>
             </table>
           </div>
           <p class="legal-note">
-            <strong>Analytics, Marketing &amp; Cross-Site Trackers:</strong> None. We do not use Google Analytics, Meta Pixel, retargeting scripts, fingerprinting, or third-party ad networks.
+            <strong>Advertising &amp; Cross-Site Trackers:</strong> None. We do not use Meta Pixel, retargeting scripts, fingerprinting, or third-party ad networks on this website.
           </p>
         </article>
 
@@ -159,7 +166,7 @@
       <button type="button" class="modal__close" data-close-privacy-modal aria-label="Close privacy settings">X</button>
       <div class="modal__eyebrow">GDPR &bull; LSSI-CE &bull; CCPA/CPRA</div>
       <h2 id="privacy-modal-title">Your Privacy Choices</h2>
-      <p class="modal__lead">CreepyCute uses zero analytics or ad trackers. Manage optional browser preferences below.</p>
+      <p class="modal__lead">Manage optional preferences below. Google Analytics 4 loads only if you opt in; zero advertising trackers are used.</p>
       <div class="gpc-status" id="gpc-status" hidden>
         &#9679; GLOBAL PRIVACY CONTROL (GPC) SIGNAL DETECTED &mdash; NON-ESSENTIAL PREFERENCES KEPT OFF
       </div>
@@ -173,7 +180,11 @@
           <label class="px-switch"><input type="checkbox" id="pref-functional"><span class="px-switch__track"></span></label>
         </div>
         <div class="pref-row">
-          <div><strong>Analytics &amp; Ad Trackers</strong><span>No third-party analytics, pixels, or cross-site trackers exist on this site.</span></div>
+          <div><strong>Analytics (Google Analytics 4)</strong><span>Optional aggregate visit &amp; interaction counts (<code>_ga</code>). Disabled until you accept.</span></div>
+          <label class="px-switch"><input type="checkbox" id="pref-analytics"><span class="px-switch__track"></span></label>
+        </div>
+        <div class="pref-row">
+          <div><strong>Advertising &amp; Retargeting</strong><span>No ad pixels, Google Signals, or cross-site tracking on this website.</span></div>
           <span class="pref-locked pref-locked--off">NONE USED</span>
         </div>
         <div class="pref-row">

@@ -226,7 +226,7 @@
       <button type="button" class="modal__close" data-close-privacy-modal aria-label="Close privacy settings">X</button>
       <div class="modal__eyebrow">GDPR &bull; LSSI-CE &bull; CCPA/CPRA</div>
       <h2 id="privacy-modal-title">Your Privacy Choices</h2>
-      <p class="modal__lead">CreepyCute&rsquo;s website uses zero analytics or ad trackers. Manage optional browser preferences below.</p>
+      <p class="modal__lead">Manage optional preferences below. Google Analytics 4 loads only if you opt in; zero advertising trackers are used.</p>
       <div class="gpc-status" id="gpc-status" hidden>
         &#9679; GLOBAL PRIVACY CONTROL (GPC) SIGNAL DETECTED &mdash; NON-ESSENTIAL PREFERENCES KEPT OFF
       </div>
@@ -240,7 +240,11 @@
           <label class="px-switch"><input type="checkbox" id="pref-functional"><span class="px-switch__track"></span></label>
         </div>
         <div class="pref-row">
-          <div><strong>Analytics &amp; Ad Trackers</strong><span>No third-party analytics, pixels, or cross-site trackers exist on this website.</span></div>
+          <div><strong>Analytics (Google Analytics 4)</strong><span>Optional aggregate visit &amp; interaction counts (<code>_ga</code>). Disabled until you accept.</span></div>
+          <label class="px-switch"><input type="checkbox" id="pref-analytics"><span class="px-switch__track"></span></label>
+        </div>
+        <div class="pref-row">
+          <div><strong>Advertising &amp; Retargeting</strong><span>No ad pixels, Google Signals, or cross-site tracking on this website.</span></div>
           <span class="pref-locked pref-locked--off">NONE USED</span>
         </div>
         <div class="pref-row">
