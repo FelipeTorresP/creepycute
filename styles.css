@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CreepyCute Studio — 16-Bit Pixel-Art Pre-Seed Investor Experience
+   Creepycute Games — 16-Bit Pixel-Art Pre-Seed Investor Experience
    3 Live Switchable Moods: twilight | bloodmoon | ghosthour
    ========================================================================== */
 
@@ -353,9 +353,10 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .brand__sprite { width: 34px; height: 34px; }
 .brand__wordmark {
   font-family: var(--font-pixel);
-  font-size: 1.46rem;
+  font-size: clamp(1.06rem, 1.45vw, 1.34rem);
   font-weight: 700;
   line-height: 1;
+  white-space: nowrap;
 }
 .brand__wordmark span { color: var(--accent-primary); }
 

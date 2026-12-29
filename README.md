@@ -1,6 +1,6 @@
-# CreepyCute Studio
+# Creepycute Games
 
-Interactive 16-bit pixel-art Pre-Seed dossier for **CreepyCute**, a two-person, AI-native independent game studio founded by Colombian creators **Jessica Bedoya Velásquez** (Co-Founder & Art Director) and **Felipe Torres** (Co-Founder & Lead Programmer, Game Design & Producer), operating from Spain (EU) for global PC and console audiences.
+Interactive 16-bit pixel-art Pre-Seed dossier for **Creepycute**, a two-person, AI-native independent game studio founded by Colombian creators **Jessica Bedoya Velásquez** (Co-Founder & Art Director) and **Felipe Torres** (Co-Founder & Lead Programmer, Game Design & Producer), operating from Spain (EU) for global PC and console audiences.
 
 ## Live Site
 
@@ -8,8 +8,8 @@ Interactive 16-bit pixel-art Pre-Seed dossier for **CreepyCute**, a two-person, 
 
 ## Interactive Rooms (Aligned With Our Pre-Seed Pitch Deck — Public Overview Only)
 
-1. **Courtyard Diorama** — Live animated pixel-art twilight scene featuring our **CreepyCute Owl** mascot, flickering cottage lanterns, moon shooting stars, and quick-trigger controls.
-2. **Studio Economics Simulator** — Live animated pixel canvas toggling between the *Legacy Studio Model* and the *CreepyCute Model*.
+1. **Courtyard Diorama** — Live animated pixel-art twilight scene featuring our **Creepycute Owl** mascot, flickering cottage lanterns, moon shooting stars, and quick-trigger controls.
+2. **Studio Economics Simulator** — Live animated pixel canvas toggling between the *Legacy Studio Model* and the *Creepycute Model*.
 3. **Production Engine** — Interactive 3-layer workflow (*Human Core* → *AI Acceleration* → *Dual Catalog*) with an animated pipeline runner.
 4. **Dual-World Art Showcase & Wax-Sealed Vault** — Switchable pixel art-direction scenes for *Liturgies of the Abyss* (Unity) and *El Despertar del Abismo* (UE5 C++), paired with a breakable wax-seal executive dossier.
 5. **Post-Funding Overworld Roadmap** — 4-stage execution map (*Launch*, *Showcase*, *Scale*, *Compound*) navigated by our hopping owl scout.
@@ -30,7 +30,7 @@ Interactive 16-bit pixel-art Pre-Seed dossier for **CreepyCute**, a two-person, 
 
 - `robots.txt` — Crawl rules and sitemap location (`https://creepycute.games/sitemap.xml`).
 - `sitemap.xml` — Sitemap 0.9 covering the homepage and all seven public policy pages.
-- `site.webmanifest` — Web app manifest with CreepyCute theme colors and pixel-owl PNG icons.
+- `site.webmanifest` — Web app manifest with Creepycute theme colors and pixel-owl PNG icons.
 - `llms.txt` — Structured AI-discovery summary for search engines and AI deal-flow tools.
 - `404.html` — Branded pixel-art 404 fallback page (`noindex, follow`).
 - **Structured Data (JSON-LD)** — Schema.org `Organization`, `WebSite`, `WebPage`, `VideoGame`, and `BreadcrumbList` graphs across public pages.

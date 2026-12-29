@@ -1,9 +1,9 @@
 /**
- * CreepyCute Studio — Interactive Pre-Seed Dossier Controller
+ * Creepycute Games — Interactive Pre-Seed Dossier Controller
  * - Optional Web Audio API soft 8-bit chimes (muted by default)
  * - Live Mood Switcher (twilight / bloodmoon / ghosthour)
  * - Explorer Curiosity Tracker (0/5 -> Honorary Owl Scout badge)
- * - Room 02: Legacy vs. CreepyCute Model Simulator
+ * - Room 02: Legacy vs. Creepycute Model Simulator
  * - Room 03: 3-Layer Production Engine + Run Pipeline animation
  * - Room 04: Dual-World Art Switcher + Wax-Sealed Vault
  * - Room 05: Post-Funding Overworld Roadmap with hopping owl
@@ -12,7 +12,7 @@
  */
 
 const CONFIG = {
-  studioName: "CreepyCute Studio",
+  studioName: "Creepycute Games",
   studioEmail: "founders@creepycute.games",
   gaMeasurementId: "G-NGPPXHV9C3",
   // Optional: paste a Formspree endpoint URL like "https://formspree.io/f/xxxxxxxx"
@@ -525,7 +525,7 @@ const CONFIG = {
   }
 
   /* ------------------------------------------------------------------------
-     Room 02: Studio Economics Simulator (Legacy vs. CreepyCute)
+     Room 02: Studio Economics Simulator (Legacy vs. Creepycute)
      ------------------------------------------------------------------------ */
   const MODELS = {
     creepycute: {
@@ -966,7 +966,7 @@ const CONFIG = {
 
   function renderConfirm(container, form, data, mode) {
     const subject = encodeURIComponent(
-      `[CreepyCute Inquiry] ${data.name}${data.firm ? ` — ${data.firm}` : ""}`
+      `[Creepycute Games Inquiry] ${data.name}${data.firm ? ` — ${data.firm}` : ""}`
     );
     const bodyText = [
       "Hello Felipe & Jessica,",
@@ -1070,7 +1070,7 @@ const CONFIG = {
           const res = await fetch(CONFIG.formspreeEndpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ ...data, _subject: `[CreepyCute Inquiry] ${data.name}` })
+            body: JSON.stringify({ ...data, _subject: `[Creepycute Games Inquiry] ${data.name}` })
           });
           if (!res.ok) throw new Error("Endpoint error");
           playSfx("badge");
@@ -1132,7 +1132,7 @@ const CONFIG = {
       const requestType = typeIn.value;
 
       const bodyText = [
-        "Hello CreepyCute Studio Privacy Desk,",
+        "Hello Creepycute Games Privacy Desk,",
         "",
         `I am submitting the following player privacy request under the Games Privacy Policy:`,
         "",

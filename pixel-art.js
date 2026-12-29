@@ -1,8 +1,8 @@
 /**
- * CreepyCute Studio — 16-Bit Pixel-Art Canvas Engine
+ * Creepycute Games — 16-Bit Pixel-Art Canvas Engine
  * Pure integer pixel rendering. Zero external image dependencies.
- * 1. Hero Courtyard Diorama (320x180) — perched CreepyCute Owl, cottage, moon
- * 2. Model Economics Simulator Canvas (160x100) — Legacy vs. CreepyCute
+ * 1. Hero Courtyard Diorama (320x180) — perched Creepycute Owl, cottage, moon
+ * 2. Model Economics Simulator Canvas (160x100) — Legacy vs. Creepycute
  * 3. Dual-World Art Direction Canvas (160x100) — Liturgies vs. El Despertar
  * 4. Crisp Pixel Mini-Sprites ([data-pixel-sprite])
  */
@@ -623,7 +623,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. MODEL ECONOMICS SIMULATOR CANVAS (160 x 100) — Legacy vs. CreepyCute
+     2. MODEL ECONOMICS SIMULATOR CANVAS (160 x 100) — Legacy vs. Creepycute
      ------------------------------------------------------------------------ */
   const modelCanvas = document.getElementById("model-canvas");
   if (modelCanvas) {
@@ -684,7 +684,7 @@
           ctx.fillRect(rx, ry, 1, 4);
         }
       } else {
-        // Nimble CreepyCute Owl studio with dual radiant release tracks!
+        // Nimble Creepycute Owl studio with dual radiant release tracks!
         drawDitherSky(ctx, W, H, p.sky);
         // Bright twinkling stars
         for (let s = 0; s < 16; s++) {
