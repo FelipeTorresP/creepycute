@@ -380,61 +380,82 @@
       const y = Math.round(sy + bob + flap);
       const blinking = owlBlinkTimer > 0 || tick % 165 > 158;
 
+      const lavender = "#A882DC";
+      const lavenderShade = "#6E4B9E";
+      const orchid = "#E5A8F7";
+      const bone = "#F2EBDF";
+      const boneShade = "#C9BEA9";
+      const ink = "#140F1C";
+
+      // Pedestal with mint trim
       pxRect(ctx, sx - 2, sy + 15, 18, 6, p.trim);
-      pxRect(ctx, sx - 3, sy + 14, 20, 2, p.roofLit);
+      pxRect(ctx, sx - 3, sy + 14, 20, 2, lavenderShade);
       pxRect(ctx, sx, sy + 14, 14, 1, p.mint);
 
-      pxRect(ctx, x + 14, y - 5, 2, 1, p.cream);
+      // Tiny spark beside head
+      pxRect(ctx, x + 14, y - 5, 2, 1, orchid);
       pxRect(ctx, x + 15, y - 4, 1, 2, p.cream);
 
-      pxRect(ctx, x + 1, y - 2, 3, 4, p.roofLit);
-      pxRect(ctx, x + 2, y, 1, 1, p.accent);
-      pxRect(ctx, x + 10, y - 2, 3, 4, p.roofLit);
-      pxRect(ctx, x + 11, y, 1, 1, p.accent);
+      // Lavender plush ear tufts
+      pxRect(ctx, x + 1, y - 2, 3, 4, lavender);
+      pxRect(ctx, x + 2, y - 1, 1, 1, orchid);
+      pxRect(ctx, x + 10, y - 2, 3, 4, lavender);
+      pxRect(ctx, x + 11, y - 1, 1, 1, orchid);
 
-      pxRect(ctx, x + 1, y + 1, 12, 12, p.roofLit);
-      pxRect(ctx, x, y + 3, 14, 9, p.roofLit);
+      // Outer lavender plush silhouette
+      pxRect(ctx, x + 1, y + 1, 12, 12, lavender);
+      pxRect(ctx, x, y + 3, 14, 9, lavender);
+      pxRect(ctx, x + 1, y + 11, 12, 2, lavenderShade);
 
+      // Plush wings
       if (wingsOut) {
-        pxRect(ctx, x - 4, y + 4, 4, 5, p.roof);
-        pxRect(ctx, x - 5, y + 3, 2, 3, p.accent);
-        pxRect(ctx, x + 14, y + 4, 4, 5, p.roof);
-        pxRect(ctx, x + 17, y + 3, 2, 3, p.accent);
+        pxRect(ctx, x - 4, y + 4, 4, 5, lavenderShade);
+        pxRect(ctx, x - 5, y + 3, 2, 3, orchid);
+        pxRect(ctx, x + 14, y + 4, 4, 5, lavenderShade);
+        pxRect(ctx, x + 17, y + 3, 2, 3, orchid);
       } else {
-        pxRect(ctx, x - 1, y + 6, 2, 6, p.roof);
-        pxRect(ctx, x + 13, y + 6, 2, 6, p.roof);
-        pxRect(ctx, x, y + 11, 1, 1, p.accent);
-        pxRect(ctx, x + 13, y + 11, 1, 1, p.accent);
+        pxRect(ctx, x - 1, y + 6, 2, 6, lavenderShade);
+        pxRect(ctx, x + 13, y + 6, 2, 6, lavenderShade);
+        pxRect(ctx, x, y + 11, 1, 1, orchid);
+        pxRect(ctx, x + 13, y + 11, 1, 1, orchid);
       }
 
-      pxRect(ctx, x + 2, y + 2, 10, 6, p.porcelain);
-      pxRect(ctx, x + 1, y + 3, 12, 4, p.porcelain);
-      pxRect(ctx, x + 3, y + 9, 8, 4, p.porcelainShade);
-      pxRect(ctx, x + 4, y + 10, 1, 1, p.accentDark);
-      pxRect(ctx, x + 9, y + 10, 1, 1, p.accentDark);
-      pxRect(ctx, x + 6, y + 11, 2, 1, p.accentDark);
+      // Cracked right bone-ivory skull face half
+      pxRect(ctx, x + 7, y + 2, 5, 6, bone);
+      pxRect(ctx, x + 8, y + 1, 3, 1, boneShade);
+      pxRect(ctx, x + 7, y + 7, 5, 1, ink);
+
+      // Open dark chest cutout with exposed bone-white ribcage
+      pxRect(ctx, x + 3, y + 9, 8, 4, ink);
+      pxRect(ctx, x + 4, y + 9, 6, 1, bone);
+      pxRect(ctx, x + 6, y + 9, 2, 4, boneShade);
+      pxRect(ctx, x + 4, y + 11, 6, 1, bone);
 
       if (blinking) {
-        pxRect(ctx, x + 2, y + 5, 3, 1, p.eye);
-        pxRect(ctx, x + 9, y + 5, 3, 1, p.eye);
+        pxRect(ctx, x + 2, y + 5, 3, 1, ink);
+        pxRect(ctx, x + 9, y + 5, 3, 1, ink);
       } else {
-        pxRect(ctx, x + 2, y + 3, 3, 3, p.eye);
-        pxRect(ctx, x + 2, y + 3, 1, 1, p.accent);
-        pxRect(ctx, x + 4, y + 3, 1, 1, p.accent);
-        pxRect(ctx, x + 3, y + 4, 1, 1, p.accent);
-        pxRect(ctx, x + 2, y + 5, 1, 1, p.accent);
-        pxRect(ctx, x + 4, y + 5, 1, 1, p.accent);
+        // Left stitched dark X-button eye
+        pxRect(ctx, x + 2, y + 3, 3, 3, ink);
+        pxRect(ctx, x + 2, y + 3, 1, 1, "#CBC0D8");
+        pxRect(ctx, x + 4, y + 3, 1, 1, "#CBC0D8");
+        pxRect(ctx, x + 3, y + 4, 1, 1, "#FFF7F0");
+        pxRect(ctx, x + 2, y + 5, 1, 1, "#CBC0D8");
+        pxRect(ctx, x + 4, y + 5, 1, 1, "#CBC0D8");
 
-        pxRect(ctx, x + 9, y + 3, 3, 3, p.eye);
-        pxRect(ctx, x + 10, y + 3, 1, 1, p.cream);
-        pxRect(ctx, x + 9, y + 5, 1, 1, p.accent);
+        // Right hollow skull eye socket with glowing white iris
+        pxRect(ctx, x + 9, y + 3, 3, 3, ink);
+        pxRect(ctx, x + 10, y + 4, 1, 1, "#FFF7F0");
       }
 
-      pxRect(ctx, x + 6, y + 6, 2, 2, p.cream);
-      pxRect(ctx, x + 6, y + 7, 2, 1, p.accentDark);
-      pxRect(ctx, x + 3, y + 13, 3, 1, p.cream);
-      pxRect(ctx, x + 8, y + 13, 3, 1, p.cream);
-      pxRect(ctx, x + 6, y - (tick % 60 < 30 ? 8 : 9), 2, 2, tick % 60 < 30 ? p.mint : p.cream);
+      // Sharp beak & tiny toothy grin
+      pxRect(ctx, x + 6, y + 5, 2, 2, "#463E4F");
+      pxRect(ctx, x + 8, y + 7, 1, 1, bone);
+      pxRect(ctx, x + 10, y + 7, 1, 1, bone);
+      // Tiny lavender feet
+      pxRect(ctx, x + 3, y + 13, 3, 1, lavender);
+      pxRect(ctx, x + 8, y + 13, 3, 1, lavender);
+      pxRect(ctx, x + 6, y - (tick % 60 < 30 ? 8 : 9), 2, 2, tick % 60 < 30 ? p.mint : orchid);
     }
 
     function drawGardenBunny(p, bx, by) {
@@ -937,18 +958,18 @@
      ------------------------------------------------------------------------ */
   const SPRITE_MAPS = {
     "mini-owl": [
-      "..DD......DD....",
-      "..DPD....DPD....",
-      "..DWWWWWWWWD....",
-      ".DWWWWWWWWWWWD..",
-      ".DWEXEWWEWCWWD..",
-      ".DWPXPWWCCCWWD..",
-      ".DWEXEWCCPWWS...",
-      "MDWWWWWWCCWWDM..",
-      "MDWWSSRRRRSSDM..",
-      "MDWWSRSWWSSSDM..",
-      ".MDWSSSSSSSWDM..",
-      "...CC....CC....."
+      "..LL......LL....",
+      "..LPL....LPL....",
+      "..LLLLLLBBBB....",
+      ".LLLLLLLBBBBB...",
+      ".LEWEELBBEEBB...",
+      ".LEWEELLBWEBB...",
+      ".LEEEELMMBMMS...",
+      "MDLLLLMMBBBBMD..",
+      "MDLLMMBBBBBBMD..",
+      "MDLLMMBMMSBBMD..",
+      ".MDLLMMBBBBMD...",
+      "...LL....LL....."
     ],
     "wax-seal": [
       "....RRRRRRRR....",
@@ -1064,7 +1085,9 @@
       G: p.mint,
       M: p.trim,
       D: p.roof,
-      E: p.eye
+      E: p.eye,
+      L: "#A882DC",
+      B: "#F2EBDF"
     };
   }
 

@@ -34,4 +34,4 @@ Interactive 16-bit pixel-art Pre-Seed dossier for **Creepycute**, a two-person, 
 - `llms.txt` — Structured AI-discovery summary for search engines and AI deal-flow tools.
 - `404.html` — Branded pixel-art 404 fallback page (`noindex, follow`).
 - **Structured Data (JSON-LD)** — Schema.org `Organization`, `WebSite`, `WebPage`, `VideoGame`, and `BreadcrumbList` graphs across public pages.
-- **Icon Assets** — `assets/favicon.svg`, `assets/favicon-48.png`, `assets/apple-touch-icon.png`, `assets/icon-192.png`, `assets/icon-512.png`, and `assets/og-card.png`.
+- **Brand & Icon Assets** — `assets/logo-emblem.png`, `assets/logo-icon.png`, `assets/logo-horizontal.png`, `assets/logo-light.png`, `assets/favicon.svg`, `assets/favicon-48.png`, `assets/apple-touch-icon.png`, `assets/icon-192.png`, `assets/icon-512.png`, and `assets/og-card.png`.
