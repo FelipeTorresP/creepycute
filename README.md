@@ -25,3 +25,13 @@ Interactive 16-bit pixel-art Pre-Seed dossier for **CreepyCute**, a two-person, 
 - `terms.html` — Terms of Use, Confidentiality (Pre-NDA), Intellectual Property & Global Securities Disclaimer.
 - `cookies.html` — Cookie & Local Storage Policy (EU ePrivacy, Spain LSSI-CE Art. 22.2, UK PECR).
 - `legal.html` — Legal Notice (Spain LSSI-CE Art. 10), AI Transparency Statement & WCAG Accessibility Statement.
+
+## SEO & Discoverability
+
+- `robots.txt` — Crawl rules and sitemap location (`https://creepycute.games/sitemap.xml`).
+- `sitemap.xml` — Sitemap 0.9 covering the homepage and all seven public policy pages.
+- `site.webmanifest` — Web app manifest with CreepyCute theme colors and pixel-owl PNG icons.
+- `llms.txt` — Structured AI-discovery summary for search engines and AI deal-flow tools.
+- `404.html` — Branded pixel-art 404 fallback page (`noindex, follow`).
+- **Structured Data (JSON-LD)** — Schema.org `Organization`, `WebSite`, `WebPage`, `VideoGame`, and `BreadcrumbList` graphs across public pages.
+- **Icon Assets** — `assets/favicon.svg`, `assets/favicon-48.png`, `assets/apple-touch-icon.png`, `assets/icon-192.png`, `assets/icon-512.png`, and `assets/og-card.png`.

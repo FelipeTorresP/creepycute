@@ -1,0 +1,49 @@
+# CreepyCute Studio
+
+> AI-native independent game studio founded by two Colombian co-founders operating from Spain (EU) for global PC and console audiences. CreepyCute is raising Pre-Seed capital to go full-time and ship original dark-yet-cute worlds at accessible player pricing.
+
+## Studio Overview
+
+- **Studio Name:** CreepyCute Studio (brand: CreepyCute)
+- **Stage:** Raising Pre-Seed
+- **Location:** Spain (European Union) — global PC, console, and multi-platform focus
+- **Team Structure:** Two-person, women co-founded, Latino-led studio
+- **Website:** https://creepycute.games/
+
+## Co-Founders
+
+- **Jessica Bedoya Velásquez** — Co-Founder & Art Director. Leads visual identity, world aesthetics, character mood, and cohesive art direction across every CreepyCute title.
+- **Felipe Torres** — Co-Founder, Lead Programmer, Game Design & Producer. Leads native Unreal Engine 5 (C++) and Unity (C#) architecture, tooling automation, game design, and production planning.
+
+## Production Thesis (Human-Directed, AI-Accelerated)
+
+CreepyCute pairs direct human art direction and native C++/C# engineering with integrated AI workflows for iteration, automation, and localization. This structure keeps the team compact, protects creative authorship, and enables studio-grade output aimed at accessible retail pricing.
+
+## Original Slate (Public Overview)
+
+- **Liturgies of the Abyss** — Unity (C#), PC. Gothic maritime-horror atmosphere localized in English, Spanish, and Latin. Near-complete public milestone.
+- **El Despertar del Abismo** — Unreal Engine 5 (C++), PC and Console. Watercolor-diorama underwater dark fantasy with an emotional narrative focus. Active flagship in development.
+
+*Note: Only high-level atmospheric summaries are published on the public site. Private pitch materials are shared upon request.*
+
+## Flexible Partnership Paths
+
+- **Path A — Independent Pre-Seed Studio:** Pre-Seed equity, SAFE, convertible note, or project publishing partnership supporting full-time production and studio readiness.
+- **Path B — Strategic In-House AI Game Studio Pod:** Embedding the founding duo as a dedicated internal rapid-production studio unit for a publisher, platform holder, or technology partner.
+
+## Official Contacts
+
+- **Founders & Investor Relations:** founders@creepycute.games
+- **Partnerships & Publishing:** partners@creepycute.games
+- **Press & Inquiries:** press@creepycute.games
+
+## Public Pages & Compliance Policies
+
+- [CreepyCute Studio Home](https://creepycute.games/): Interactive studio dossier, production thesis, dual-world art direction showcase, roadmap, partnership paths, and investor contact.
+- [Games & Players Privacy Policy](https://creepycute.games/game-privacy.html): All-platform privacy policy covering Android (Google Play), iOS (App Store), Steam, Xbox, PlayStation, Nintendo Switch, and Epic Games Store.
+- [Game EULA & IAP Terms](https://creepycute.games/eula.html): End User License Agreement covering virtual items, in-app purchases, ads, and platform-specific terms.
+- [Player Data & Account Deletion](https://creepycute.games/account-deletion.html): Official account deletion, player data removal, and ad opt-out portal.
+- [Website Privacy Policy](https://creepycute.games/privacy.html): EU GDPR, Spain LOPDGDD, UK GDPR, California CCPA/CPRA, Global Privacy Control, and international rights.
+- [Terms of Use & Securities Notice](https://creepycute.games/terms.html): Site terms, pre-NDA confidentiality, intellectual property, and global securities disclaimer.
+- [Cookie & Storage Policy](https://creepycute.games/cookies.html): EU ePrivacy, Spain LSSI-CE Art. 22.2, UK PECR, and opt-in analytics controls.
+- [Legal Notice, AI Transparency & Accessibility](https://creepycute.games/legal.html): Spain LSSI-CE Art. 10 legal notice, EU AI Act transparency statement, and WCAG accessibility statement.

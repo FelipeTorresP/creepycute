@@ -1,0 +1,23 @@
+{
+  "name": "CreepyCute Studio",
+  "short_name": "CreepyCute",
+  "description": "AI-native indie game studio in Spain (EU) pairing human art direction with Unreal Engine 5 C++ and Unity.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0E0A16",
+  "theme_color": "#0E0A16",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
