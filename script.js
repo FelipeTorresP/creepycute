@@ -1177,4 +1177,17 @@ const CONFIG = {
       showToast("Data request ready to send");
     });
   });
+
+  /* ------------------------------------------------------------------------
+     Game Catalog Cards -> Trigger Interactive World Preview & Smooth Scroll
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll("[data-preview-world]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const worldKey = btn.getAttribute("data-preview-world");
+      const targetTab = document.querySelector(`.world-tab[data-world="${worldKey}"]`);
+      if (targetTab) targetTab.click();
+      const previewEl = document.getElementById("worlds");
+      if (previewEl) previewEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 })();

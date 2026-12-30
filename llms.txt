@@ -19,12 +19,24 @@
 
 Creepycute pairs direct human art direction and native C++/C# engineering with integrated AI workflows for iteration, automation, and localization. This structure keeps the team compact, protects creative authorship, and enables studio-grade output aimed at accessible retail pricing.
 
-## Original Slate (Public Overview)
+## Mission & Vision
 
-- **Liturgies of the Abyss** — Unity (C#), PC. Gothic maritime-horror atmosphere localized in English, Spanish, and Latin. Near-complete public milestone.
+- **Mission:** Craft emotionally resonant dark-yet-cute video games by pairing direct human art direction and native Unreal Engine 5 C++ / Unity engineering with AI-accelerated production—delivering studio-grade worlds at accessible prices for players worldwide.
+- **Vision:** Build a globally recognized, self-sustaining European indie studio proving that ultra-lean creative teams can ship a compounding catalog of original PC, console, and mobile worlds.
+
+## Our Games (Public Overview)
+
+- **Liturgies of the Abyss** — Unity (C#), PC (Steam). Gothic maritime-horror atmosphere localized in English, Spanish, and Latin. Near-complete public milestone.
 - **El Despertar del Abismo** — Unreal Engine 5 (C++), PC and Console. Watercolor-diorama underwater dark fantasy with an emotional narrative focus. Active flagship in development.
+- **Indie & Mobile Originals (Upcoming Slate)** — Compact dark-yet-cute original titles planned across PC, Android, and iOS.
 
 *Note: Only high-level atmospheric summaries are published on the public site. Private pitch materials are shared upon request.*
+
+## Who We Are Seeking (For Investors & Partners)
+
+- **Gaming & AI VCs and Accelerators:** Pre-Seed funds, accelerators, and European/global innovation programs backing lean AI-native game studios.
+- **Angel Investors & Industry Operators:** Founders and executives interested in human-directed IP portfolios.
+- **Publishers & Strategic Tech Partners:** Publishing partners for our upcoming multi-platform slate, or platform/AI leaders seeking a dedicated In-House AI Game Studio Pod.
 
 ## Flexible Partnership Paths
 

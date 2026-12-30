@@ -1493,11 +1493,149 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 }
 .legal-footer-links a:hover { color: var(--accent-primary); }
 
+/* ==========================================================================
+   Mission & Vision, Our Games Catalog & Investor Hub
+   ========================================================================== */
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.mission-card {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.mission-card h3 {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.7rem;
+  color: var(--ink-primary);
+}
+.mission-card p {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.mission-card--vision h3 {
+  color: var(--accent-primary);
+}
+
+.values-grid,
+.investor-fit-grid,
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.value-card,
+.fit-card,
+.game-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 180ms var(--ease-snappy), border-color 180ms ease;
+}
+.value-card:hover,
+.fit-card:hover,
+.game-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-primary);
+}
+.value-card__num,
+.fit-card__num,
+.game-card__index {
+  font-family: var(--font-hud);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-cream);
+}
+.value-card h4,
+.fit-card h3,
+.game-card h3 {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.32rem;
+  color: var(--ink-primary);
+}
+.value-card p,
+.fit-card p,
+.game-card__desc {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.game-card {
+  justify-content: space-between;
+}
+.game-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.game-card__status {
+  font-family: var(--font-hud);
+  font-size: 0.54rem;
+  padding: 4px 8px;
+  border: 2px solid var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  white-space: nowrap;
+}
+.game-card__status--mint {
+  border-color: var(--accent-mint);
+  color: var(--accent-mint);
+  background: var(--accent-mint-soft);
+}
+.game-card__status--cream {
+  border-color: var(--accent-cream);
+  color: var(--accent-cream);
+  background: rgba(255, 226, 168, 0.12);
+}
+.game-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.game-card__meta span {
+  font-family: var(--font-hud);
+  font-size: 0.52rem;
+  padding: 4px 7px;
+  background: var(--surface-inset);
+  border: 1px solid var(--border-pixel-hi);
+  color: var(--ink-secondary);
+}
+.game-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.game-card--upcoming {
+  border-style: dashed;
+}
+
+.invest-subblock {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 2px dashed var(--border-pixel);
+}
+
 /* Responsive */
 @media (max-width: 1060px) {
   .nav-links, .header-controls .px-btn { display: none; }
   .menu-toggle { display: inline-flex; }
-  .model-stage, .worlds-layout, .investor-grid, .paths-grid { grid-template-columns: 1fr; }
+  .model-stage, .worlds-layout, .investor-grid, .paths-grid, .mission-grid { grid-template-columns: 1fr; }
+  .values-grid, .investor-fit-grid, .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pipeline-track { grid-template-columns: 1fr; }
   .pipeline-arrow { transform: rotate(90deg); height: 22px; }
   .engine-list { grid-template-columns: 1fr; }
@@ -1509,7 +1647,8 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 @media (max-width: 768px) {
   #hero-diorama { opacity: 0.45; }
   .hero__content { background: rgba(14, 10, 22, 0.78); padding: 18px; border: 2px solid var(--border-pixel-hi); }
-  .team-grid, .form-row, .vault-specs, .world-tabs { grid-template-columns: 1fr; }
+  .team-grid, .form-row, .vault-specs, .world-tabs, .values-grid, .investor-fit-grid, .games-grid { grid-template-columns: 1fr; }
+  .invest-subblock { margin-top: 44px; padding-top: 34px; }
   .dialogue-box { grid-template-columns: 1fr; }
   .dialogue-nav { flex-direction: row; }
   .map-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }

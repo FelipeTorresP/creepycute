@@ -1,6 +1,9 @@
 # Local notes and internal customization guide
 CUSTOMIZE.md
 
+# Local heavy media deliverables (kept out of GitHub Pages repo)
+brand-kit/
+
 # OS files
 .DS_Store
 Thumbs.db

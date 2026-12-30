@@ -6,15 +6,15 @@ Interactive 16-bit pixel-art Pre-Seed dossier for **Creepycute**, a two-person, 
 
 - **Custom Domain:** https://creepycute.games/
 
-## Interactive Rooms (Aligned With Our Pre-Seed Pitch Deck — Public Overview Only)
+## Interactive Rooms (Public Overview Only)
 
-1. **Courtyard Diorama** — Live animated pixel-art twilight scene featuring our **Creepycute Owl** mascot, flickering cottage lanterns, moon shooting stars, and quick-trigger controls.
-2. **Studio Economics Simulator** — Live animated pixel canvas toggling between the *Legacy Studio Model* and the *Creepycute Model*.
-3. **Production Engine** — Interactive 3-layer workflow (*Human Core* → *AI Acceleration* → *Dual Catalog*) with an animated pipeline runner.
-4. **Dual-World Art Showcase & Wax-Sealed Vault** — Switchable pixel art-direction scenes for *Liturgies of the Abyss* (Unity) and *El Despertar del Abismo* (UE5 C++), paired with a breakable wax-seal executive dossier.
-5. **Post-Funding Overworld Roadmap** — 4-stage execution map (*Launch*, *Showcase*, *Scale*, *Compound*) navigated by our hopping owl scout.
-6. **Flexible Paths & Founding Party** — *Path A (Pre-Seed Equity / SAFE or Publishing)* and *Path B (Strategic In-House AI Game Studio Pod)*, plus co-founder profiles.
-7. **Async-First Investor Contact** — Pitch deck request modal, private materials checklist, and direct founder/partner emails (`founders@creepycute.games` · `partners@creepycute.games`).
+1. **Courtyard Diorama (`#top`)** — Live animated pixel-art twilight scene featuring our **Creepycute Owl** mascot, flickering cottage lanterns, moon shooting stars, and quick-trigger controls.
+2. **Mission & Vision (`#mission`)** — Studio purpose, mission statement, vision statement, and three core pillars.
+3. **Our Games (`#games`)** — Multi-platform catalog cards (*Liturgies of the Abyss*, *El Despertar del Abismo*, and *Indie & Mobile Originals*) paired with the switchable pixel art-direction preview (`#worlds`) and breakable wax-seal production vault.
+4. **Production Engine (`#engine`)** — Interactive 3-layer workflow (*Human Core* → *AI Acceleration* → *Dual Catalog*) with an animated pipeline runner.
+5. **Post-Funding Overworld Roadmap (`#roadmap`)** — 4-stage execution map (*Launch*, *Showcase*, *Scale*, *Compound*) navigated by our hopping owl scout.
+6. **The Founding Party (`#team`)** — Co-founder profiles for Felipe Torres and Jessica Bedoya Velásquez.
+7. **For Investors — Seeking Pre-Seed (`#invest`)** — Who we are looking for to invest in us, paired with the *Legacy vs. Creepycute* Studio Economics Simulator (`#model`), *Path A / Path B* Flexible Partnership Paths (`#paths`), and Async-First Founder Contact Form (`#investors`).
 
 ## Legal & Privacy Compliance
 
