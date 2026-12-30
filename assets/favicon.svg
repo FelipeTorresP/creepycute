@@ -1,49 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" role="img" aria-label="Creepycute Games owl emblem">
-  <!-- Twilight Plum Background -->
-  <rect width="16" height="16" fill="#0E0A16"/>
-  <rect x="1" y="1" width="14" height="14" fill="#140F1C"/>
-  <!-- Subtle Crescent Crest -->
-  <rect x="2" y="2" width="1" height="10" fill="#6E4B9E" opacity="0.65"/>
-  <rect x="13" y="2" width="1" height="10" fill="#6E4B9E" opacity="0.65"/>
-  <rect x="3" y="1" width="1" height="1" fill="#E5A8F7" opacity="0.5"/>
-  <rect x="12" y="1" width="1" height="1" fill="#E5A8F7" opacity="0.5"/>
-  <!-- Lavender Owl Ear Tufts -->
-  <rect x="3" y="2" width="2" height="2" fill="#A882DC"/>
-  <rect x="11" y="2" width="2" height="2" fill="#A882DC"/>
-  <rect x="3" y="2" width="1" height="1" fill="#E5A8F7"/>
-  <rect x="12" y="2" width="1" height="1" fill="#E5A8F7"/>
-  <!-- Lavender Plush Outer Head & Body -->
-  <rect x="3" y="3" width="10" height="10" fill="#A882DC"/>
-  <rect x="2" y="5" width="1" height="5" fill="#6E4B9E"/>
-  <rect x="13" y="5" width="1" height="5" fill="#6E4B9E"/>
-  <rect x="4" y="13" width="8" height="1" fill="#6E4B9E"/>
-  <!-- Left Plush Wing & Right Wing -->
-  <rect x="2" y="8" width="2" height="4" fill="#7D58B3"/>
-  <rect x="12" y="8" width="2" height="4" fill="#7D58B3"/>
-  <!-- Right Half Cracked Bone-Ivory Skull -->
-  <rect x="8" y="3" width="4" height="5" fill="#F2EBDF"/>
-  <rect x="7" y="4" width="5" height="4" fill="#F2EBDF"/>
-  <rect x="8" y="8" width="3" height="1" fill="#140F1C"/>
-  <!-- Left Stitched Dark X-Button Eye -->
-  <rect x="4" y="5" width="3" height="3" fill="#140F1C"/>
-  <rect x="4" y="5" width="1" height="1" fill="#CBC0D8"/>
-  <rect x="6" y="5" width="1" height="1" fill="#CBC0D8"/>
-  <rect x="5" y="6" width="1" height="1" fill="#FFF7F0"/>
-  <rect x="4" y="7" width="1" height="1" fill="#CBC0D8"/>
-  <rect x="6" y="7" width="1" height="1" fill="#CBC0D8"/>
-  <!-- Right Hollow Skull Eye with Pale Glow -->
-  <rect x="9" y="4" width="3" height="3" fill="#140F1C"/>
-  <rect x="10" y="5" width="1" height="1" fill="#FFF7F0"/>
-  <!-- Sharp Beak / Toothy Grin -->
-  <rect x="7" y="6" width="2" height="2" fill="#463E4F"/>
-  <rect x="8" y="7" width="1" height="1" fill="#FFF7F0"/>
-  <rect x="10" y="7" width="1" height="1" fill="#FFF7F0"/>
-  <!-- Open Dark Chest Cutout with Bone Ribs -->
-  <rect x="5" y="9" width="6" height="4" fill="#0E0A16"/>
-  <rect x="6" y="9" width="4" height="1" fill="#F2EBDF"/>
-  <rect x="6" y="11" width="4" height="1" fill="#F2EBDF"/>
-  <rect x="7" y="10" width="2" height="3" fill="#D4C9B8"/>
-  <!-- Tiny Lavender Feet -->
-  <rect x="5" y="14" width="2" height="1" fill="#A882DC"/>
-  <rect x="9" y="14" width="2" height="1" fill="#A882DC"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Creepycute Games owl emblem">
+  <defs>
+    <radialGradient id="ccGlow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#6E4B9E" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0E0A16" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="ccHeadClip">
+      <polygon points="9,11 20.5,17 32,14 43.5,17 53.5,7.5 55.5,25 57.5,38.5 48,51.5 32,55.5 16,51.5 6.5,38.5 8.5,25"/>
+    </clipPath>
+    <clipPath id="ccSkullClip">
+      <polygon points="36,16.5 30.5,22 34,25.5 29,30 32.5,35.5 29,42.5 33,47.5 37.5,56.5 52,54 54.5,37 50.5,23.5 44.5,18.5"/>
+    </clipPath>
+  </defs>
+
+  <rect width="64" height="64" fill="#0E0A16"/>
+  <circle cx="32" cy="32" r="24" fill="url(#ccGlow)"/>
+
+  <g transform="translate(32 33.5) rotate(-6) scale(0.87) translate(-32 -33.5)">
+    <polygon points="9,11 20.5,17 32,14 43.5,17 53.5,7.5 55.5,25 57.5,38.5 48,51.5 32,55.5 16,51.5 6.5,38.5 8.5,25"
+             fill="none" stroke="#E5A8F7" stroke-opacity="0.88" stroke-width="5.4" stroke-linejoin="round"/>
+    <polygon points="9,11 20.5,17 32,14 43.5,17 53.5,7.5 55.5,25 57.5,38.5 48,51.5 32,55.5 16,51.5 6.5,38.5 8.5,25"
+             fill="#B48EF0"/>
+
+    <g clip-path="url(#ccHeadClip)">
+      <polygon points="5,5 35,5 30,23 5,25" fill="#CFAEF8"/>
+      <polygon points="4,44.5 18,48.5 32,50 46,48.5 60,44.5 60,60 4,60" fill="#7A55B8"/>
+      <polygon points="11.5,14.5 18.5,18.5 12.2,23" fill="#7A55B8"/>
+      <polygon points="51.5,12 46.5,18.5 52.8,23" fill="#7A55B8"/>
+      <polygon points="36,16.5 30.5,22 34,25.5 29,30 32.5,35.5 29,42.5 33,47.5 37.5,56.5 52,54 54.5,37 50.5,23.5 44.5,18.5"
+               fill="#F5EEE3"/>
+      <g clip-path="url(#ccSkullClip)">
+        <polygon points="46,44 58,34 58,58 36,58" fill="#DDD1BE"/>
+      </g>
+      <polygon points="36,16.5 30.5,22 34,25.5 29,30 32.5,35.5 29,42.5 33,47.5 37.5,56.5 52,54 54.5,37 50.5,23.5 44.5,18.5"
+               fill="none" stroke="#140F1C" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+
+    <polygon points="9,11 20.5,17 32,14 43.5,17 53.5,7.5 55.5,25 57.5,38.5 48,51.5 32,55.5 16,51.5 6.5,38.5 8.5,25"
+             fill="none" stroke="#140F1C" stroke-width="3" stroke-linejoin="round"/>
+
+    <circle cx="20.5" cy="33.2" r="10.6" fill="#140F1C"/>
+    <circle cx="20.5" cy="33.2" r="8.4" fill="#2B223B"/>
+    <circle cx="20.5" cy="33.2" r="6.6" fill="none" stroke="#5A4A78" stroke-width="1.3"/>
+    <line x1="16.4" y1="29.1" x2="24.6" y2="37.3" stroke="#FFF7F0" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="24.6" y1="29.1" x2="16.4" y2="37.3" stroke="#FFF7F0" stroke-width="3.2" stroke-linecap="round"/>
+
+    <circle cx="42.8" cy="32" r="9.6" fill="#140F1C"/>
+    <circle cx="42.8" cy="32" r="6.9" fill="none" stroke="#655873" stroke-width="1.6"/>
+    <circle cx="42.8" cy="32" r="5" fill="#E5A8F7" fill-opacity="0.65"/>
+    <circle cx="42.8" cy="32" r="3.9" fill="#FFFDF9"/>
+
+    <polygon points="24.5,45 32,43 39.8,44.8 37.5,49.8 32,51 26.8,49.8" fill="#140F1C"/>
+    <polygon points="27.2,44.8 29.4,44.8 28.3,47.8" fill="#FFF7EE"/>
+    <polygon points="30.7,44.8 33.1,44.8 31.9,47.8" fill="#FFF7EE"/>
+    <polygon points="34.4,44.8 36.8,44.8 35.6,47.8" fill="#FFF7EE"/>
+
+    <polygon points="32,33.5 37,39.2 32,44.8 27,39.2" fill="#5A5068"/>
+    <polygon points="32,33.5 37,39.2 32,44.8" fill="#847A96"/>
+    <polygon points="32,33.5 37,39.2 32,44.8 27,39.2" fill="none" stroke="#140F1C" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
 </svg>
